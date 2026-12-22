@@ -97,12 +97,15 @@ int main(){
   assert(core.start(clear,1,address,1000,ids,1));
   core.receive(frame(ids[0],{3,0x7f,4,0x78}),1006);
   core.tick(10999);assert(core.busy());core.tick(11000);assert(!core.busy());
+  // Two 149 ms gaps are valid even though the whole VIN takes over 150 ms.
+  sink.events.clear();
   const uint8_t vin[]={9,2};assert(core.start(vin,2,address,12000,ids,1));
   core.receive(frame(ids[0],{0x10,0x14,0x49,2,1,'1','H','G'}),12006);
   core.tick(12070);assert(core.busy());
-  core.receive(frame(ids[0],{0x21,'C','M','8','2','6','3','3'}),12075);
-  core.receive(frame(ids[0],{0x22,'A','0','0','4','3','5','2'}),12090);
-  core.tick(12090);assert(!core.busy());
+  core.receive(frame(ids[0],{0x21,'C','M','8','2','6','3','3'}),12155);
+  core.tick(12200);assert(core.busy());
+  core.receive(frame(ids[0],{0x22,'A','0','0','4','3','5','2'}),12304);
+  core.tick(12304);assert(!core.busy() && sink.saw("POSITIVE") && !sink.saw("ISOTP_TIMEOUT"));
   automatic::Discovery inventory;inventory.observe(ids[0]);inventory.observe(ids[1]);
   uint32_t expected[8];
   assert(inventory.expected(rpm,2,expected,true)==2); // Unknown maps retain both known ECUs.

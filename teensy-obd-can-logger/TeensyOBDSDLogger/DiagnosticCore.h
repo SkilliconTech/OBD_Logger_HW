@@ -50,6 +50,8 @@ public:
   virtual ~Sink() {}
 };
 class DiagnosticCore {
+  // ISO 15765-4:2011 Table 2, N_Cr. Each ECU has its own receive timer.
+  static constexpr uint32_t consecutiveFrameTimeoutUs = 150000u;
   struct Rx {
     uint32_t id=0, last=0;
     uint16_t length=0, have=0;
@@ -87,7 +89,7 @@ class DiagnosticCore {
   }
   void emit(const char *kind, uint32_t id=0) { sink.event(kind,id,nullptr,0); }
   bool expireAssembly(Rx &s, uint32_t now) {
-    if (!s.receiving || uint32_t(now - s.last) < 1000000u) return false;
+    if (!s.receiving || uint32_t(now - s.last) < consecutiveFrameTimeoutUs) return false;
     s.receiving = false;
     emit("ISOTP_TIMEOUT", s.id);
     return true;
