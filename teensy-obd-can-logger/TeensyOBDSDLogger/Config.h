@@ -5,11 +5,11 @@
 namespace automatic {
 enum class OperatingMode { Obd, Can };
 inline const char *modeName(OperatingMode mode){return mode==OperatingMode::Can?"can":"obd";}
-constexpr unsigned MAX_CONFIG_REQUESTS=256;
 // Four one-byte identifier spaces, excluding 00/20/.../E0 support queries.
-// Explicit JSON still has its separate 256-entry limit.
+// Manual and automatic polling share the same job array.
 constexpr unsigned MAX_AUTO_REQUESTS=4*248;
-constexpr size_t MAX_CONFIG_BYTES=32768;
+constexpr unsigned MAX_CONFIG_REQUESTS=MAX_AUTO_REQUESTS;
+constexpr size_t MAX_CONFIG_BYTES=64*1024;
 inline bool configSizeAllowed(size_t bytes){return bytes<=MAX_CONFIG_BYTES;}
 struct Config {
   OperatingMode mode=OperatingMode::Obd;
@@ -75,7 +75,7 @@ inline bool parseConfig(JsonVariantConst input,Config &c,const char *&error){
   if(o["requests"].isUnbound()){c.automaticRequests=true;error=nullptr;return true;}
   if(!o["requests"].is<JsonArrayConst>()){error="requests must be an array or omitted for automatic polling";return false;}
   JsonArrayConst a=o["requests"].as<JsonArrayConst>();
-  if(a.size()>MAX_CONFIG_REQUESTS){error="Use 1 to 256 requests";return false;}
+  if(a.size()>MAX_CONFIG_REQUESTS){error="Maximum 992 OBD requests";return false;}
   if(!a.size()){c.automaticRequests=true;error=nullptr;return true;}
   for(JsonVariantConst v:a){
     if(!v.is<JsonObjectConst>())return false;

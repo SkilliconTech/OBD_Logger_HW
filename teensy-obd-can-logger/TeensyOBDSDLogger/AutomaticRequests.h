@@ -4,6 +4,7 @@
 namespace automatic {
 enum class AutoRequestResult { Ready, NoEvidence, ScanActive, CapacityExceeded };
 inline bool advertisedByAny(const Discovery &discovery,uint8_t mode,uint8_t identifier){
+  if(mode==2&&identifier!=2&&discovery.allSnapshotsEmpty())return false;
   for(size_t i=0;i<discovery.count;++i)
     if(discovery.support(i,mode,identifier,0)==Discovery::Supported)return true;
   return false;
@@ -28,5 +29,22 @@ inline AutoRequestResult buildAutomaticRequests(const Discovery &discovery,
     job.length=mode==2?3:2;
   }
   return AutoRequestResult::Ready;
+}
+// Preserve the cursor and counters of jobs already scheduled.
+inline void enableSnapshotJobs(const Discovery &d,Config &cfg){
+  bool listed[256]={};
+  for(size_t i=0;i<cfg.count;++i){
+    auto &job=cfg.jobs[i];
+    if(job.length!=3||job.bytes[0]!=2||job.bytes[2]!=0)continue;
+    listed[job.bytes[1]]=true;
+    job.enabled=d.requestSupport(job.bytes,3)!=Discovery::Unsupported;
+  }
+  if(!cfg.automaticRequests)return;
+  for(unsigned pid=1;pid<=255;++pid){
+    if(!(pid%32)||listed[pid]||!advertisedByAny(d,2,uint8_t(pid)))continue;
+    // All automatic jobs are unique within the four-service, 992-entry capacity.
+    auto &job=cfg.jobs[cfg.count++];job=Job();
+    job.length=3;job.bytes[0]=2;job.bytes[1]=uint8_t(pid);
+  }
 }
 }

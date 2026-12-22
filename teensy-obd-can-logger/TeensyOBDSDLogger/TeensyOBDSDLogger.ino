@@ -27,6 +27,7 @@
 #include "ExitConfirmation.h"
 #include "ObdLinkStatus.h"
 #include "AutomaticRequests.h"
+#include "ObdRequestSummary.h"
 #include "ObdTextFormat.h"
 #include "src/mtp/SdExitGuard.h"
 #include "TimeoutTiming.h"
@@ -46,7 +47,11 @@ uint32_t lastContact=0;
 const char *stopDisplay="Stopped";
 const char *lastStopReason="none";
 automatic::Discovery discovery;
+automatic::StartupDiscoveryRecovery startupRecovery;
+bool obdClockStarted=false;
 bool discoveryStarted=false;
+bool watchSnapshot=false,snapshotProbe=false,snapshotFound=false;
+uint32_t lastSnapshotCheck=0;
 bool automaticScanWaiting=false;
 uint32_t nextAutomaticScan=0;
 uint8_t traceRequestBytes[7]={};size_t traceRequestLength=0;
@@ -58,6 +63,8 @@ bool traceExchangeShown=false;
 automatic::Config config;
 automatic::Schedule schedule;
 automatic::RoundDelay roundDelay;
+// Keep the per-request ECU lists in RAM2, away from the stack.
+DMAMEM automatic::ObdRequestSummary requestSummary;
 bool scheduledRequest=false,scheduledLast=false;
 uint32_t completedRounds=0;
 bool modeKnown=false,configurationRejected=false;
@@ -227,8 +234,7 @@ void finishTimeoutTiming(uint32_t at,bool hasNext){
   }
   timeoutTiming.tracking=timeoutTiming.timedOut=false;
 }
-void raw(const char *kind,const obd::Frame &f,uint32_t when){
-  const uint64_t captured=captureNowUs();
+void raw(const char *kind,const obd::Frame &f,uint32_t when,uint64_t captured){
   if(!strcmp(kind,"TX_SUBMIT")){logTimebase.start(captured,when);traceRequestAt=when;}
   uint64_t elapsed=0;if(!logElapsed(captured,elapsed))return;
   char line[128];
@@ -393,8 +399,13 @@ void traceExchangeRequest(uint32_t now){
   traceExchangeShown=true;
 }
 class HardwareSink:public obd::Sink{
+  uint32_t requestUs=0;
+  bool timeoutReported=false;
 public:
-  bool send(const obd::Frame &f)override{
+  uint32_t checkedUs=0;
+  bool send(const obd::Frame &f)override{return submit(f,nullptr);}
+  bool sendRequest(const obd::Frame &f,uint32_t &atUs)override{return submit(f,&atUs);}
+  bool submit(const obd::Frame &f,uint32_t *atUs){
     if(canMode() || !configGood || !ready || !sdGood || loggingFault)return false;
     CAN_message_t msg;msg.id=f.id;msg.flags.extended=f.extended;msg.len=f.len;
     memcpy(msg.buf,f.data,8);msg.seq=false;
@@ -408,18 +419,32 @@ public:
         accepted=can.write((FLEXCAN_MAILBOX)i,msg);break;
       }
     }
+    // Same GPT2 sample for the log and the deadline, before RX can interrupt.
+    const uint64_t captured=accepted==1?captureClock.sample(captureTimer.now()):0;
     const uint32_t criticalCycles=ARM_DWT_CYCCNT-criticalStart;
     if(criticalCycles>txCriticalMaxCycles)txCriticalMaxCycles=criticalCycles;
     interrupts();
     if(accepted==1){
       const uint32_t submitted=millis();
-      raw(f.data[0]==0x30?"FLOW_TX_SUBMIT":"TX_SUBMIT",f,submitted);
-      if(f.data[0]!=0x30)finishTimeoutTiming(submitted,true);
+      raw(atUs?"TX_SUBMIT":"FLOW_TX_SUBMIT",f,submitted,captured);
+      if(atUs){
+        *atUs=requestUs=uint32_t(captured);
+        timeoutReported=false;
+        finishTimeoutTiming(submitted,true);
+      }
       return true;
     }
     note("TX_FAILED","No free hardware mailbox");return false;
   }
   void event(const char *kind,uint32_t id,const uint8_t *p,size_t n)override{
+    if(!timeoutReported&&(!strcmp(kind,"NO_RESPONSE_TIMEOUT")||!strcmp(kind,"EXPECTED_RESPONSE_MISSING"))){
+      timeoutReported=true;
+      char timing[110];
+      snprintf(timing,sizeof timing,"OBD_TIMEOUT initial_window_us=%lu elapsed_at_check_us=%lu",
+        (unsigned long)(config.responseTimeout*1000u),(unsigned long)(checkedUs-requestUs));
+      obdStatus(timing);
+    }
+    const bool newResponder=requestSummary.event(kind,id);
     if(n&&(!strcmp(kind,"POSITIVE")||!strcmp(kind,"NEGATIVE")||!strcmp(kind,"RESPONSE_PENDING"))){
       lastContact=millis();missedProbes=0;probeNeeded=false;
       lastObdReplyAt=lastContact;obdReplySeen=true;
@@ -469,15 +494,34 @@ public:
       }
       traceExchangeRequest(millis());
       automatic::traceObdPayload(obdWriteReserved,"RX",id,logMilliseconds(millis()),p,n);
+      if(newResponder){
+        char line[96];
+        if(requestSummary.confirmationLine(line,sizeof line,config,requestSummary.activeKey,true)){
+          char stamped[128];
+          snprintf(stamped,sizeof stamped,"%7lu  %s",(unsigned long)logMilliseconds(millis()),line);
+          obdWrite(stamped);
+        }else {loggingFault=true;note("SUMMARY_ERROR","Cannot format PID confirmation");}
+      }
       exchangeWrite("\n");
     }
     if(discovery.busy()&&n&&(!strcmp(kind,"POSITIVE")||!strcmp(kind,"NEGATIVE")||!strcmp(kind,"RESPONSE_PENDING")))
       if(!discovery.observe(id))recordAt(millis(),"DISCOVERY_OVERFLOW",id,"ECU inventory capacity exceeded");
     if(n==3 && p[0]==0x7F){recordAt(millis(),"NRC",id,nrcName(p[2]));obdStatus(nrcName(p[2]),id);}
     if(!strcmp(kind,"POSITIVE")){
+      // Defer until REQUEST_END so the entire current exchange is collected.
+      if((connectionProbe||scheduledRequest)&&startupRecovery.onPositiveReply()){
+        rediscoveryRequested=true;
+        note("COMM_DISCOVERY_RESTART","First valid reply after empty startup scan; rescan after this transaction");
+      }
+      if(snapshotProbe&&n==5&&p[0]==0x42&&p[1]==2&&p[2]==0){
+        discovery.recordSnapshot(id,p,n);
+        if(p[3]||p[4])snapshotFound=true;
+      }
       obd::traceReadiness(exchangeWrite,id,p,n);
       if(discovery.busy()){
-        if(discovery.receive(id,p,n))recordAt(millis(),"DISCOVERY_MAP",id,"Validated support bitmap stored");
+        if(discovery.probingSnapshot()){
+          if(discovery.receive(id,p,n))recordAt(millis(),"FREEZE_FRAME_00",id,(p[3]||p[4])?"Saved":"No stored frame");
+        }else if(discovery.receive(id,p,n))recordAt(millis(),"DISCOVERY_MAP",id,"Validated support bitmap stored");
         else recordAt(millis(),"DISCOVERY_INVALID",id,"Support bitmap not stored; malformed or ECU capacity exceeded");
       }
     }
@@ -490,6 +534,7 @@ void beginCommunicationRecovery(const char *reason){
   if(closing||finished||communicationRecovery.active())return;
   markCommunicationLost(reason);
   roundDelay.reset();scheduledRequest=scheduledLast=false;
+  snapshotProbe=snapshotFound=false;
   diagnostics.cancel();transactionEnded=false;
   if(mode4Requested){mode4Requested=false;mode4Feedback.finish(millis());note("MODE04_CANCELLED","Communication lost; require a new user hold after recovery");}
   noInterrupts();captureEnabled=false;
@@ -516,13 +561,12 @@ void pollCommunicationRecovery(){
 }
 bool startRequest(const uint8_t *p,size_t n){
   if(canMode()||!configGood)return false;
-  uint32_t now=millis();
-  uint32_t expected[8];size_t count=discovery.expected(p,n,expected,true);
+  uint32_t expected[8];size_t count=snapshotProbe?0:discovery.expected(p,n,expected,true);
   char detail[100];snprintf(detail,sizeof detail,"min_gap_ms=0 initial_timeout_ms=70 expected_ecus=%u early_completion=%u",unsigned(count),unsigned(count>0||addressing.rx!=0));
   note("REQUEST_TIMING",detail);
-  memcpy(traceRequestBytes,p,n);traceRequestLength=n;traceRequestAt=now;traceExchangeShown=false;
-  if(!diagnostics.start(p,n,addressing,now,expected,count))return false;
-  timeoutTiming.begin(now,config.responseTimeout,p,uint8_t(n));
+  memcpy(traceRequestBytes,p,n);traceRequestLength=n;traceExchangeShown=false;
+  if(!diagnostics.startUs(p,n,addressing,uint32_t(captureNowUs()),expected,count))return false;
+  timeoutTiming.begin(traceRequestAt,config.responseTimeout,p,uint8_t(n));
   return true;
 }
 
@@ -693,7 +737,7 @@ void loadConfiguration(const char *configPath,bool enforceMode,bool passiveCan){
           if(ch!=' '&&ch!='\t'&&ch!='\r'&&ch!='\n'){configGood=false;reason="Trailing data after JSON";break;}
         }
       }
-    }else if(file)reason=file.isDirectory()?"config.json is a directory":"config.json exceeds 32768 bytes";
+    }else if(file)reason=file.isDirectory()?"config.json is a directory":"Configuration exceeds 65536 bytes";
     if(file)file.close();
     if(configGood&&enforceMode&&canMode()!=passiveCan){configGood=false;reason="Configuration mode does not match its filename";}
     modeKnown=configGood;
@@ -716,9 +760,12 @@ void resetRunState(){
   exitConfirmation.dismiss();menuAfterClose=false;
   communicationLost=rediscoveryRequested=canQuiet=false;nextConnectionProbe=communicationGaps=0;
   communicationRecovery=automatic::CommunicationRecovery();
+  watchSnapshot=snapshotProbe=snapshotFound=false;
   roundDelay.reset();scheduledRequest=scheduledLast=false;completedRounds=0;
+  new (&requestSummary) automatic::ObdRequestSummary(); // reset in place, no large temporary
   mode4Requested=false;mode4Feedback=automatic::Mode4Feedback();
   discovery=automatic::Discovery();schedule=automatic::Schedule();
+  startupRecovery=automatic::StartupDiscoveryRecovery();obdClockStarted=false;
   canStopGuard=automatic::CanStopGuard();
   discoveryStarted=connectionProbe=probeNeeded=obdReplySeen=responseSeen=transactionEnded=false;
   automaticScanWaiting=false;nextAutomaticScan=0;
@@ -1090,7 +1137,7 @@ void loop(){
       } // OBD keeps matching raw frames, including late/unmatched/malformed ones.
       ++captureDrained;
       if(c.frame.flags.overrun){note("CAN_OVERRUN","Hardware receive overrun");loggingFault=true;}
-      if(!canMode()&&!closing&&!c.frame.flags.remote)diagnostics.receive(f,c.ms);
+      if(!canMode()&&!closing&&!c.frame.flags.remote)diagnostics.receiveUs(f,uint32_t(c.atUs));
     }
     if(captureDrops!=reportedCaptureDrops){reportedCaptureDrops=captureDrops;note("RX_QUEUE_OVERFLOW","Capture lost");loggingFault=true;}
     if(logDrops!=reportedLogDrops){reportedLogDrops=logDrops;queueConsole("LOG_QUEUE_OVERFLOW\n");}
@@ -1133,9 +1180,19 @@ void loop(){
     }
     else {
       if(stopRequested&&!running&&!diagnostics.busy())stopRun(menuAfterClose?"User confirmed exit to menu":switchRequested?"Mode switch requested":"User stopped during startup/discovery");
-      const uint32_t pending=capturePending(),checkedAt=millis();
-      if(timeoutTiming.tracking)timeoutTiming.observeQueue(checkedAt,pending,true);
-      if(!pending)diagnostics.tick(checkedAt);
+      if(diagnostics.busy()){
+        // Sample time BEFORE checking both receive queues and the hardware FIFO.
+        // Anything captured after this snapshot cannot precede an expired deadline.
+        // Keep all callbacks, formatting and SD activity outside the critical section.
+        uint32_t pending;
+        ATOMIC_BLOCK(ATOMIC_RESTORESTATE){
+          sink.checkedUs=uint32_t(captureClock.sample(captureTimer.now()));
+          pending=capturePending();
+          if(FLEXCANb_IFLAG1(CAN1)&FLEXCAN_IFLAG1_BUF5I)++pending;
+        }
+        if(timeoutTiming.tracking)timeoutTiming.observeQueue(millis(),pending,true);
+        if(!pending)diagnostics.tickUs(sink.checkedUs);
+      }
       if(transactionEnded){
         transactionEnded=false;
         if(txPending()){
@@ -1143,7 +1200,32 @@ void loop(){
           // Freeze acknowledgement + complete queue drain/flush still gate ready.
           beginCommunicationRecovery("Transmission unconfirmed");
           note("TX_UNCONFIRMED","Rearming controller; keep current mode/log; not a successful ECU exchange");
-        }else if(discovery.busy()&&!closing)discovery.finishTransaction();
+        }else if(snapshotProbe){
+          snapshotProbe=false;
+          if(snapshotFound&&!closing){
+            watchSnapshot=false;discovery.refreshSnapshotMaps();
+            note("FREEZE_FRAME_FOUND","Stored frame 00 detected; refreshing Mode 02 support");
+          }
+          snapshotFound=false;
+        }else if(discovery.busy()&&!closing){
+          bool refresh=discovery.refreshingMaps();
+          discovery.finishTransaction();
+          // A completely silent start has its own probe and full rescan.
+          // Never add a third base request to that recovery path.
+          if(!refresh&&!discovery.busy()&&!obdClockStarted&&!stopRequested&&discovery.count){
+            uint16_t modes=0;
+            if(config.automaticRequests)modes=(1u<<1)|(1u<<2)|(1u<<6)|(1u<<9);
+            else for(size_t i=0;i<config.count;++i){
+              const uint8_t service=config.jobs[i].bytes[0];
+              if(service<16)modes|=uint16_t(1u<<service);
+            }
+            discovery.retryMissingModes(modes);
+          }
+          if(refresh&&!discovery.busy()){
+            automatic::enableSnapshotJobs(discovery,config);
+            requestSummary.snapshot(config,discovery);
+          }
+        }
         else if(scheduledRequest&&!closing){
           if(scheduledLast){
             ++completedRounds;
@@ -1154,7 +1236,7 @@ void loop(){
           }
           scheduledRequest=scheduledLast=false;
         }
-        if(rediscoveryRequested&&!communicationRecovery.active()&&!closing){
+        if(rediscoveryRequested&&!communicationRecovery.active()&&!closing&&!stopRequested){
           rediscoveryRequested=false;running=false;discoveryStarted=false;discovery=automatic::Discovery();
           automaticScanWaiting=false;nextAutomaticScan=0;
           if(config.automaticRequests)config.count=0;
@@ -1174,16 +1256,18 @@ void loop(){
           if(!diagnostics.busy()&&capturePending()==0){
             uint8_t request[3];size_t length=discovery.request(request);++transaction;
             char b[96];snprintf(b,sizeof b,"mode=%02X range=%02X attempt=%u",request[0],request[1],discovery.attemptNumber());
+            if(discovery.retryingBase()&&!discovery.probingSnapshot())note("COMM_DISCOVERY_RETRY",b);
             note("DISCOVERY_SEND",b);
             if(!startRequest(request,length))beginCommunicationRecovery("Discovery transmission failed");
           }
         }else {
           char b[140];snprintf(b,sizeof b,"ECUs=%u overflow=%u; maps used for early completion and conservative PID filtering",unsigned(discovery.count),unsigned(discovery.overflow));note("DISCOVERY_DONE",b);
           if(!discovery.count)note("DISCOVERY_UNKNOWN","No valid support maps; absence is not proof of unsupported data");
+          watchSnapshot=discovery.allSnapshotsEmpty();
           bool automaticReady=true;
           if(config.automaticRequests){
             const auto result=automatic::buildAutomaticRequests(discovery,config.jobs,automatic::MAX_AUTO_REQUESTS,config.count);
-            automaticReady=result==automatic::AutoRequestResult::Ready;
+            automaticReady=result==automatic::AutoRequestResult::Ready||(watchSnapshot&&result==automatic::AutoRequestResult::NoEvidence);
             if(result==automatic::AutoRequestResult::CapacityExceeded||result==automatic::AutoRequestResult::ScanActive){
               loggingFault=true;note("AUTO_POLL_FAILED","Generated request list could not be built completely; no truncation permitted");
               stopRun("Automatic request generation failed");
@@ -1198,9 +1282,9 @@ void loop(){
             }
           }
           if(automaticReady&&!closing){
-            // Automatic entries already have positive evidence. Avoid emitting an
-            // ECU-by-job debug matrix for a potentially 992-entry generated list.
-            if(!config.automaticRequests)for(size_t e=0;e<discovery.count;++e)for(size_t j=0;j<config.count;++j){
+            // Keep the legacy console matrix only for small manual lists.
+            // Larger lists still log every PID_FILTER decision without flooding USB.
+            if(!config.automaticRequests && config.count<=256)for(size_t e=0;e<discovery.count;++e)for(size_t j=0;j<config.count;++j){
               const auto &job=config.jobs[j];auto support=discovery.support(e,job.bytes[0],job.length>1?job.bytes[1]:0,job.length>2?job.bytes[2]:0);
               snprintf(b,sizeof b,"job=%u mode=%02X identifier=%02X frame=%02X status=%s",unsigned(j+1),job.bytes[0],job.length>1?job.bytes[1]:0,job.length>2?job.bytes[2]:0,automatic::Discovery::name(support));
               recordAt(millis(),"DISCOVERY_SUPPORT",discovery.ecus[e].id,b);
@@ -1208,19 +1292,28 @@ void loop(){
             size_t enabledCount=0;
             for(size_t j=0;j<config.count;++j){
               auto &job=config.jobs[j];auto support=discovery.requestSupport(job.bytes,job.length);
-              job.enabled=support!=automatic::Discovery::Unsupported;
+              const bool emptySnapshot=discovery.skipEmptySnapshot(job.bytes,job.length);
+              const bool periodicCheck=watchSnapshot&&job.length==3&&job.bytes[0]==2&&job.bytes[1]==2&&job.bytes[2]==0;
+              job.enabled=!periodicCheck&&!emptySnapshot&&support!=automatic::Discovery::Unsupported;
               if(job.enabled)++enabledCount;
               snprintf(b,sizeof b,"job=%u mode=%02X identifier=%02X frame=%02X action=%s reason=%s",
                 unsigned(j+1),job.bytes[0],job.length>1?job.bytes[1]:0,job.length>2?job.bytes[2]:0,
-                job.enabled?"KEEP":"SKIP",config.automaticRequests?"AUTO_CONFIRMED_MAP":support==automatic::Discovery::Unsupported?"ALL_DISCOVERED_ECUS_UNSUPPORTED":automatic::Discovery::name(support));
+                job.enabled?"KEEP":"SKIP",periodicCheck?"PERIODIC_FRAME_CHECK":emptySnapshot?"NO_STORED_FRAME_00":config.automaticRequests?"AUTO_CONFIRMED_MAP":support==automatic::Discovery::Unsupported?"ALL_DISCOVERED_ECUS_UNSUPPORTED":automatic::Discovery::name(support));
               note("PID_FILTER",b);
             }
             snprintf(b,sizeof b,"%s=%u enabled=%u skipped=%u; %s",
               config.automaticRequests?"generated":"configured",unsigned(config.count),unsigned(enabledCount),unsigned(config.count-enabledCount),
               config.automaticRequests?"positive bitmap evidence only":"unknown support retained");note("PID_FILTER_SUMMARY",b);
+            requestSummary.snapshot(config,discovery);
             obdStatus(discovery.count?"Discovery complete":"Discovery complete: no ECU detected");
-            if(!enabledCount){stopDisplay="No enabled requests";stopRun(stopDisplay);return;}
-            runStart=millis();lastContact=runStart;running=true;
+            if(!enabledCount&&!watchSnapshot){stopDisplay="No enabled requests";stopRun(stopDisplay);return;}
+            const uint32_t scanFinished=millis();
+            if(!obdClockStarted){runStart=scanFinished;obdClockStarted=true;}
+            lastSnapshotCheck=lastContact=scanFinished;running=true;
+            if(!config.automaticRequests&&startupRecovery.finishScan(discovery.count)){
+              probeNeeded=true;
+              note("COMM_DISCOVERY_WAIT","No ECU detected; probe 01 00 before polling; rescan once on valid positive contact");
+            }
             schedule.begin();note("RUN_START","Sequential polling; one transaction at a time; no interval or extra request gap");
           }
         }
@@ -1247,6 +1340,9 @@ void loop(){
               const uint8_t probe[]={0x01,0x00};connectionProbe=true;probeNeeded=false;++transaction;
               if(!startRequest(probe,sizeof probe))beginCommunicationRecovery("Recovery probe TX failed");
             }
+          }else if(discovery.refreshingMaps()){
+            uint8_t request[3];size_t length=discovery.request(request);++transaction;
+            if(!startRequest(request,length))beginCommunicationRecovery("Freeze-frame support refresh TX failed");
           }else if(probeNeeded&&!roundDelay.paused()){
             const uint8_t probe[]={0x01,0x00};
             connectionProbe=true;probeNeeded=false;++transaction;
@@ -1265,6 +1361,10 @@ void loop(){
               if(mode4Feedback.active){mode4Feedback.finish(millis());note("MODE04_NOT_CONFIRMED","Transmission failed");}
               beginCommunicationRecovery("Manual Mode 04 transmission failed");
             }
+          }else if(watchSnapshot&&uint32_t(now-lastSnapshotCheck)>=30000u){
+            const uint8_t request[]={2,2,0};lastSnapshotCheck=now;snapshotProbe=true;++transaction;
+            note("FREEZE_FRAME_RECHECK","Checking for newly stored frame 00");
+            if(!startRequest(request,sizeof request))beginCommunicationRecovery("Freeze-frame recheck TX failed");
           }else if(!roundDelay.paused()){
             int index=schedule.select(config.jobs,config.count);
             if(index>=0){auto &j=config.jobs[index];++transaction;
@@ -1272,6 +1372,7 @@ void loop(){
                 unsigned(index+1),(unsigned long)j.sent);
               note("SCHEDULE_SEND",b);
               if(startRequest(j.bytes,j.length)){
+                requestSummary.submitted(config,size_t(index));
                 ++j.sent;scheduledRequest=true;scheduledLast=schedule.lastInRound(config.jobs,config.count,size_t(index));
               }
               else beginCommunicationRecovery("Request transmission failed");
@@ -1283,8 +1384,13 @@ void loop(){
     }
   }
   if(timeoutTiming.timedOut && roundDelay.paused())timeoutTiming.roundWait=true;
-  if(closing&&capturePending()==0&&!finalSummary){
+  if(closing&&capturePending()==0&&!finalSummary&&(canMode()||!logCount)){
     finalSummary=true;summary();note("CAPTURE_DRAINED","All queued frames processed; final SD flush follows");
+    if(!canMode()&&obdfile&&sdGood){
+      if(!requestSummary.writeFinal(config,obdWriteReserved)){
+        loggingFault=true;note("SUMMARY_ERROR","Cannot format OBD request summary");
+      }
+    }
   }
   for(unsigned i=0;i<128&&logCount;++i){pumpLog();pumpConsole();}
   pumpConsole();

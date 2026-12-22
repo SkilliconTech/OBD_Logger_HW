@@ -3,15 +3,49 @@
 #include <stddef.h>
 #include "J1979Validation.h"
 namespace automatic {
-// One boot-time scan, up to eight ECUs; Mode 02 maps are for freeze frame 00.
+// One extra scan per recording if the initial inventory was empty. A probe
+// timeout leaves this armed for a later validated polling response.
+class StartupDiscoveryRecovery {
+  enum State { Initial, Waiting, Done } state=Initial;
+public:
+  bool finishScan(size_t responders){
+    state=(state==Initial && responders==0)?Waiting:Done;
+    return state==Waiting;
+  }
+  bool onPositiveReply(){
+    if(state!=Waiting)return false;
+    state=Done;
+    return true;
+  }
+};
+
+// Up to eight ECUs per scan; Mode 02 maps are for freeze frame 00.
 class Discovery {
 public:
   enum Support { Unknown, Unsupported, Supported, NotApplicable };
-  struct Ecu { uint32_t id=0;uint32_t maps[4][8]={};uint8_t known[4]={}; };
+  enum class Snapshot { Unknown, Empty, Saved };
+  struct Ecu { Snapshot snapshot=Snapshot::Unknown; uint32_t id=0;uint32_t maps[4][8]={};uint8_t known[4]={}; };
   Ecu ecus[8];size_t count=0;bool overflow=false;
 private:
   unsigned modeIndex=0,range=0,attempt=0;bool active=false,liveOnly=false;
+  bool checkingSnapshot=false, refreshingSnapshotMaps=false;
+  bool retryPass=false;
+  uint16_t remainingModes=0;
   static uint8_t modeAt(unsigned i){const uint8_t modes[]={1,2,6,9};return modes[i];}
+  bool nextRetry(){
+    for(unsigned i=0;i<4;++i){
+      const uint16_t bit=uint16_t(1u<<modeAt(i));
+      if(!(remainingModes&bit))continue;
+      remainingModes&=~bit;
+      modeIndex=i;range=attempt=0;active=true;
+      return true;
+    }
+    active=false;return false;
+  }
+  bool snapshotAnswered()const{
+    for(size_t i=0;i<count;++i)if(ecus[i].snapshot!=Snapshot::Unknown)return true;
+    return false;
+  }
   bool continuation()const{
     for(size_t i=0;i<count;++i)if((ecus[i].known[modeIndex]&(1u<<range))&&(ecus[i].maps[modeIndex][range]&1u))return true;
     return false;
@@ -26,16 +60,59 @@ private:
 public:
   void begin(bool liveDataOnly=false){*this=Discovery();active=true;liveOnly=liveDataOnly;}
   bool busy()const{return active;}
-  unsigned attemptNumber()const{return attempt+1;}
-  size_t request(uint8_t *p)const{p[0]=modeAt(modeIndex);p[1]=uint8_t(range*32);p[2]=0;return p[0]==2?3:2;}
+  // Bit N selects service N. Run once after the first pass, before filtering.
+  // An all-zero bitmap is valid evidence. Silence from an individual ECU
+  // does not invalidate a service that another ECU successfully answered.
+  bool retryMissingModes(uint16_t requested){
+    if(active||retryPass||!count||liveOnly)return false;
+    for(unsigned m=0;m<4;++m){
+      const uint16_t bit=uint16_t(1u<<modeAt(m));
+      if(!(requested&bit))continue;
+      bool answered=false;
+      for(size_t i=0;i<count;++i)if(ecus[i].known[m]&1u){answered=true;break;}
+      if(!answered)remainingModes|=bit;
+    }
+    retryPass=true;
+    return nextRetry();
+  }
+  bool retryingBase()const{return active&&retryPass&&!refreshingSnapshotMaps&&range==0;}
+  void refreshSnapshotMaps(){
+    modeIndex=1;range=attempt=0;active=true;refreshingSnapshotMaps=true;
+    for(size_t i=0;i<count;++i){
+      ecus[i].known[1]=0;
+      for(auto &map:ecus[i].maps[1])map=0;
+    }
+  }
+  bool refreshingMaps()const{return refreshingSnapshotMaps;}
+  bool probingSnapshot()const{return checkingSnapshot;}
+  bool allSnapshotsEmpty()const{
+    if(!count||overflow)return false;
+    for(size_t i=0;i<count;++i)if(ecus[i].snapshot!=Snapshot::Empty)return false;
+    return true;
+  }
+  bool skipEmptySnapshot(const uint8_t *p,size_t n)const{
+    return !active && n==3 && p[0]==2 && p[2]==0 && p[1]!=2 && allSnapshotsEmpty();
+  }
+  unsigned attemptNumber()const{return retryingBase()?2:attempt+1;}
+  size_t request(uint8_t *p)const{p[0]=modeAt(modeIndex);p[1]=checkingSnapshot?2:uint8_t(range*32);p[2]=0;return p[0]==2?3:2;}
   bool observe(uint32_t id){
     for(size_t i=0;i<count;++i)if(ecus[i].id==id)return true;
     if(count==8){overflow=true;return false;}
     ecus[count++].id=id;return true;
   }
+  bool recordSnapshot(uint32_t id,const uint8_t *p,size_t n){
+    if(!p||n!=5||p[0]!=0x42||p[1]!=2||p[2]!=0||!observe(id))return false;
+    for(size_t i=0;i<count;++i)if(ecus[i].id==id){
+      if(p[3]||p[4])ecus[i].snapshot=Snapshot::Saved;
+      else if(ecus[i].snapshot==Snapshot::Unknown)ecus[i].snapshot=Snapshot::Empty;
+      return true;
+    }
+    return false;
+  }
   // Only feed validated, fully assembled positive responses from the active exchange.
   bool receive(uint32_t id,const uint8_t *p,size_t n){
     if(!active||!p)return false;
+    if(checkingSnapshot)return recordSnapshot(id,p,n);
     unsigned offset=modeAt(modeIndex)==2?3:2;
     if(n!=offset+4||p[0]!=modeAt(modeIndex)+0x40||p[1]!=range*32||(offset==3&&p[2]!=0))return false;
     if(obd::invalidData(obd::validateData(p,n)))return false;
@@ -47,9 +124,14 @@ public:
   }
   void finishTransaction(){
     if(!active)return;
+    if(modeAt(modeIndex)==2 && range==0 && !refreshingSnapshotMaps && !checkingSnapshot &&
+       (!retryPass||!snapshotAnswered())){checkingSnapshot=true;return;}
+    checkingSnapshot=false;
     if(attempt==0&&missingExpected()){++attempt;return;}
     attempt=0;
-    if(range<7&&continuation()){++range;return;}
+    if(range<7&&continuation()&&!(modeAt(modeIndex)==2&&allSnapshotsEmpty())){++range;return;}
+    if(refreshingSnapshotMaps){active=refreshingSnapshotMaps=false;return;}
+    if(retryPass){nextRetry();return;}
     range=0;if(++modeIndex==(liveOnly?1u:4u))active=false;
   }
   Support support(size_t ecu,uint8_t mode,uint8_t pid,uint8_t frame=0)const{
@@ -104,7 +186,9 @@ public:
       return count;
     }
     size_t used=0;
-    for(size_t i=0;i<count;++i){auto status=support(i,p[0],p[1],n>2?p[2]:0);
+    for(size_t i=0;i<count;++i){
+      if(n==3&&p[0]==2&&p[1]!=2&&p[2]==0&&ecus[i].snapshot==Snapshot::Empty)continue;
+      auto status=support(i,p[0],p[1],n>2?p[2]:0);
       if((status==Unknown||status==NotApplicable)&&!includeUncertain)return 0;
       if(status!=Unsupported)ids[used++]=ecus[i].id;
     }return used;

@@ -43,6 +43,9 @@ inline bool parseHex(const char *s, uint8_t *bytes, size_t capacity, size_t &cou
 class Sink {
 public:
   virtual bool send(const Frame &) = 0;
+  // Hardware replaces the caller's sample at successful mailbox submission.
+  // ISO-TP flow control uses send() and never resets the request deadline.
+  virtual bool sendRequest(const Frame &f,uint32_t &){return send(f);}
   virtual void event(const char *, uint32_t, const uint8_t *, size_t) = 0;
   virtual ~Sink() {}
 };
@@ -58,9 +61,11 @@ class DiagnosticCore {
   Address address;
   uint8_t request[7]={};
   size_t requestLen=0;
+  // All internal timestamps are low 32 bits of microseconds. Unsigned
+  // differences span counter rollover; transactions last at most 10 s.
   uint32_t started=0;
   bool active=false, matched=false;
-  uint32_t responseWindow=1500, lastResponse=0;
+  uint32_t responseWindowUs=1500000, lastResponse=0;
   bool fixedInitialWindow=false;
   uint32_t expectedIds[8]={};size_t expectedCount=0;
   bool allExpectedComplete()const {
@@ -82,7 +87,7 @@ class DiagnosticCore {
   }
   void emit(const char *kind, uint32_t id=0) { sink.event(kind,id,nullptr,0); }
   bool expireAssembly(Rx &s, uint32_t now) {
-    if (!s.receiving || uint32_t(now - s.last) < 1000) return false;
+    if (!s.receiving || uint32_t(now - s.last) < 1000000u) return false;
     s.receiving = false;
     emit("ISOTP_TIMEOUT", s.id);
     return true;
@@ -127,10 +132,13 @@ class DiagnosticCore {
 public:
   explicit DiagnosticCore(Sink &s):sink(s) {}
   bool busy() const {return active;}
-  void setResponseWindow(uint32_t ms) { responseWindow=ms; }
+  void setResponseWindow(uint32_t ms) { responseWindowUs=ms*1000u; }
   void setFixedInitialWindow(bool enabled){fixedInitialWindow=enabled;}
   void cancel() {if(active)emit("CANCELLED");active=false;}
   bool start(const uint8_t *p,size_t n,const Address &a,uint32_t now,const uint32_t *expected=nullptr,size_t count=0) {
+    return startUs(p,n,a,now*1000u,expected,count);
+  }
+  bool startUs(const uint8_t *p,size_t n,const Address &a,uint32_t now,const uint32_t *expected=nullptr,size_t count=0) {
     if(count>8||(count&&!expected))return false;
     if(active || !p || !n || n>7 || p[0]<1 || p[0]>10)return false;
     for(auto &s:states) {
@@ -138,17 +146,19 @@ public:
     }
     expectedCount=count;for(size_t i=0;i<count;++i)expectedIds[i]=expected[i];
     if(a.rx){expectedCount=1;expectedIds[0]=a.rx;}
-    lastResponse=now;address=a;memcpy(request,p,n);requestLen=n;started=now;matched=false;
+    address=a;memcpy(request,p,n);requestLen=n;matched=false;
     Frame f={};f.id=a.tx;f.extended=a.extended;f.len=8;f.data[0]=uint8_t(n);
     memcpy(f.data+1,p,n);
-    if(!sink.send(f)){emit("REQUEST_TX_FAILED",a.tx);return false;}
+    if(!sink.sendRequest(f,now)){emit("REQUEST_TX_FAILED",a.tx);return false;}
+    started=lastResponse=now;
     active=true;return true;
   }
-  void receive(const Frame &f,uint32_t now) {
+  void receive(const Frame &f,uint32_t now){receiveUs(f,now*1000u);}
+  void receiveUs(const Frame &f,uint32_t now) {
     if(!active || int32_t(now-started)<0 || !address.accepts(f) || !f.len || f.len>8)return;
     uint8_t pci=f.data[0]>>4;
-    if(fixedInitialWindow&&uint32_t(now-started)>=10000){emit("RESPONSE_DEADLINE",f.id);return;}
-    if(fixedInitialWindow&&(pci==0||pci==1)&&uint32_t(now-started)>=responseWindow){
+    if(fixedInitialWindow&&uint32_t(now-started)>=10000000u){emit("RESPONSE_DEADLINE",f.id);return;}
+    if(fixedInitialWindow&&(pci==0||pci==1)&&uint32_t(now-started)>=responseWindowUs){
       bool continuing=false;
       for(const auto &s:states)if(s.used&&s.id==f.id&&(s.pending||s.receiving))continuing=true;
       if(!continuing){emit("LATE_INITIAL_RESPONSE",f.id);return;}
@@ -157,6 +167,13 @@ public:
       size_t len=f.data[0]&15;
       if(!len || len>7 || len+1>f.len){emit("BAD_SINGLE_FRAME",f.id);return;}
       if(!matches(f.data+1,len))return;
+        // ISO 15031-5:2011 6.2.4.3.6: only 04, 08 and 09 may request
+        // extra time. Preserve the invalid reply without resetting any timer.
+        if(len==3 && f.data[1]==0x7F && f.data[3]==0x78 &&
+           request[0]!=0x04 && request[0]!=0x08 && request[0]!=0x09){
+          sink.event("UNEXPECTED_RESPONSE_PENDING",f.id,f.data+1,len);
+          return;
+        }
       lastResponse=now;
       Rx *s=state(f.id,now);if(!s)return;
       s->length=uint16_t(len);memcpy(s->bytes,f.data+1,len);complete(*s,now);
@@ -184,7 +201,8 @@ public:
       else if(++s->block==8){s->block=0;flow(*s);}
     }
   }
-  void tick(uint32_t now) {
+  void tick(uint32_t now){tickUs(now*1000u);}
+  void tickUs(uint32_t now) {
     if(!active)return;
     bool waiting=false;
     for(auto &s:states)if(s.used){
@@ -193,10 +211,10 @@ public:
     }
     if(allExpectedComplete()&&!waiting){
       endRequest(false);
-    } else if(uint32_t(now-started)>=10000){
+    } else if(uint32_t(now-started)>=10000000u){
       for(auto &s:states)if(s.used && (s.pending || s.receiving))emit("RESPONSE_DEADLINE",s.id);
       endRequest(true);
-    } else if(uint32_t(now-(fixedInitialWindow?started:lastResponse))>=responseWindow && !waiting){
+    } else if(uint32_t(now-(fixedInitialWindow?started:lastResponse))>=responseWindowUs && !waiting){
       endRequest(true);
     }
   }

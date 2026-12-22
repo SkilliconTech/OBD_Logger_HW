@@ -44,28 +44,34 @@ int main(){
   assert(parse(R"({"version":1,"requests":[{"request":"06 00","interval_ms":10}]})"));
   assert(!parse(R"({"version":1,"requests":[{"request":"06","interval_ms":10}]})"));
   for(const char *blocked:{"05 00","08 00"}){JsonDocument bad=d;bad["requests"][0]["request"]=blocked;automatic::Config ignored;assert(!automatic::parseConfig(bad.as<JsonVariantConst>(),ignored,error));}
-  JsonDocument capacity;capacity["version"]=1;auto entries=capacity["requests"].to<JsonArray>();
+  JsonDocument capacity;auto entries=capacity["requests"].to<JsonArray>();
   automatic::Config large;
-  for(unsigned i=0;i<256;++i){
-    char request[8];snprintf(request,sizeof request,"01 %02X",i);
-    auto item=entries.add<JsonObject>();item["request"]=request;item["interval_ms"]=10;
-    if(i+1==64||i+1==200||i+1==256){
+  capacity["version"]=2;capacity["operating_mode"]="obd";
+  const unsigned modes[]={1,2,6,9};
+  for(unsigned i=0;i<992;++i){
+    unsigned mode=modes[i/248],pid=(i%248)/31*32+(i%31)+1;
+    char request[16];snprintf(request,sizeof request,"%02X %02X%s",mode,pid,mode==2?" 00":"");
+    auto item=entries.add<JsonObject>();item["request"]=request;
+    if(i+1==64||i+1==200||i+1==256||i+1==257||i+1==300||i+1==992){
       assert(automatic::parseConfig(capacity.as<JsonVariantConst>(),large,error)&&large.count==i+1);
+      assert(!large.automaticRequests);
     }
   }
   std::string encoded;serializeJsonPretty(capacity,encoded);
-  assert(encoded.size()>8192&&automatic::configSizeAllowed(encoded.size()));
+  assert(encoded.size()>32768&&automatic::configSizeAllowed(encoded.size()));
+  encoded.resize(65536,' ');
+  assert(automatic::configSizeAllowed(encoded.size())&&!automatic::configSizeAllowed(encoded.size()+1));
   JsonDocument reloaded;assert(!deserializeJson(reloaded,encoded,DeserializationOption::NestingLimit(4)));
-  assert(automatic::parseConfig(reloaded.as<JsonVariantConst>(),large,error)&&large.count==256);
+  assert(automatic::parseConfig(reloaded.as<JsonVariantConst>(),large,error)&&large.count==992);
+  assert(large.jobs[991].bytes[0]==9&&large.jobs[991].bytes[1]==0xFF);
   automatic::Schedule full;full.begin();
-  for(int i=0;i<512;++i)assert(full.select(large.jobs,large.count)==i%256);
-  large.jobs[255].enabled=false;full.begin();
-  for(int i=0;i<510;++i)assert(full.select(large.jobs,large.count)==i%255);
-  assert(automatic::configSizeAllowed(32768));assert(!automatic::configSizeAllowed(32769));
-  auto extra=entries.add<JsonObject>();extra["request"]="09 02";extra["interval_ms"]=10;
+  for(int i=0;i<1984;++i)assert(full.select(large.jobs,large.count)==i%992);
+  large.jobs[991].enabled=false;full.begin();
+  for(int i=0;i<1982;++i)assert(full.select(large.jobs,large.count)==i%991);
+  auto extra=entries.add<JsonObject>();extra["request"]="03";
   assert(!automatic::parseConfig(capacity.as<JsonVariantConst>(),large,error));
-  assert(!strcmp(error,"Use 1 to 256 requests"));
-  entries.remove(256);capacity["requests"][255]["request"]="01 00";
+  assert(!strcmp(error,"Maximum 992 OBD requests")&&large.count==0);
+  entries.remove(992);capacity["requests"][991]["request"]="01 01";
   assert(!automatic::parseConfig(capacity.as<JsonVariantConst>(),large,error));
   assert(!strcmp(error,"Duplicate request"));
   entries.clear();assert(automatic::parseConfig(capacity.as<JsonVariantConst>(),large,error));
