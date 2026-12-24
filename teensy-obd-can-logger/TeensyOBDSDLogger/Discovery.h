@@ -29,7 +29,23 @@ public:
 private:
   unsigned modeIndex=0,range=0,attempt=0;bool active=false,liveOnly=false;
   bool checkingSnapshot=false, refreshingSnapshotMaps=false;
+  bool retryPass=false;
+  uint16_t remainingModes=0;
   static uint8_t modeAt(unsigned i){const uint8_t modes[]={1,2,6,9};return modes[i];}
+  bool nextRetry(){
+    for(unsigned i=0;i<4;++i){
+      const uint16_t bit=uint16_t(1u<<modeAt(i));
+      if(!(remainingModes&bit))continue;
+      remainingModes&=~bit;
+      modeIndex=i;range=attempt=0;active=true;
+      return true;
+    }
+    active=false;return false;
+  }
+  bool snapshotAnswered()const{
+    for(size_t i=0;i<count;++i)if(ecus[i].snapshot!=Snapshot::Unknown)return true;
+    return false;
+  }
   bool continuation()const{
     for(size_t i=0;i<count;++i)if((ecus[i].known[modeIndex]&(1u<<range))&&(ecus[i].maps[modeIndex][range]&1u))return true;
     return false;
@@ -44,6 +60,22 @@ private:
 public:
   void begin(bool liveDataOnly=false){*this=Discovery();active=true;liveOnly=liveDataOnly;}
   bool busy()const{return active;}
+  // Bit N selects service N. Run once after the first pass, before filtering.
+  // An all-zero bitmap is valid evidence. Silence from an individual ECU
+  // does not invalidate a service that another ECU successfully answered.
+  bool retryMissingModes(uint16_t requested){
+    if(active||retryPass||!count||liveOnly)return false;
+    for(unsigned m=0;m<4;++m){
+      const uint16_t bit=uint16_t(1u<<modeAt(m));
+      if(!(requested&bit))continue;
+      bool answered=false;
+      for(size_t i=0;i<count;++i)if(ecus[i].known[m]&1u){answered=true;break;}
+      if(!answered)remainingModes|=bit;
+    }
+    retryPass=true;
+    return nextRetry();
+  }
+  bool retryingBase()const{return active&&retryPass&&!refreshingSnapshotMaps&&range==0;}
   void refreshSnapshotMaps(){
     modeIndex=1;range=attempt=0;active=true;refreshingSnapshotMaps=true;
     for(size_t i=0;i<count;++i){
@@ -61,7 +93,7 @@ public:
   bool skipEmptySnapshot(const uint8_t *p,size_t n)const{
     return !active && n==3 && p[0]==2 && p[2]==0 && p[1]!=2 && allSnapshotsEmpty();
   }
-  unsigned attemptNumber()const{return attempt+1;}
+  unsigned attemptNumber()const{return retryingBase()?2:attempt+1;}
   size_t request(uint8_t *p)const{p[0]=modeAt(modeIndex);p[1]=checkingSnapshot?2:uint8_t(range*32);p[2]=0;return p[0]==2?3:2;}
   bool observe(uint32_t id){
     for(size_t i=0;i<count;++i)if(ecus[i].id==id)return true;
@@ -92,12 +124,14 @@ public:
   }
   void finishTransaction(){
     if(!active)return;
-    if(modeAt(modeIndex)==2 && range==0 && !refreshingSnapshotMaps && !checkingSnapshot){checkingSnapshot=true;return;}
+    if(modeAt(modeIndex)==2 && range==0 && !refreshingSnapshotMaps && !checkingSnapshot &&
+       (!retryPass||!snapshotAnswered())){checkingSnapshot=true;return;}
     checkingSnapshot=false;
     if(attempt==0&&missingExpected()){++attempt;return;}
     attempt=0;
     if(range<7&&continuation()&&!(modeAt(modeIndex)==2&&allSnapshotsEmpty())){++range;return;}
     if(refreshingSnapshotMaps){active=refreshingSnapshotMaps=false;return;}
+    if(retryPass){nextRetry();return;}
     range=0;if(++modeIndex==(liveOnly?1u:4u))active=false;
   }
   Support support(size_t ecu,uint8_t mode,uint8_t pid,uint8_t frame=0)const{
