@@ -88,8 +88,9 @@ int main(){
   f.events.clear();assert(c.start(rpm,2,a,2000));
   c.receive(frame(0x7e8,{4,0x41,0x0c,0x0c,0x80}),1999);
   c.tick(3500);assert(f.saw("NO_RESPONSE_TIMEOUT"));
-  f.events.clear();assert(c.start(rpm,2,a,4000));
-  c.receive(frame(0x7e8,{3,0x7f,1,0x78}),4010);c.tick(6000);
+  uint8_t info[]={9,2};
+  f.events.clear();assert(c.start(info,2,a,4000));
+  c.receive(frame(0x7e8,{3,0x7f,9,0x78}),4010);c.tick(6000);
   assert(c.busy()&&f.saw("RESPONSE_PENDING"));c.tick(14000);
   assert(!c.busy()&&f.saw("RESPONSE_DEADLINE"));
   // Reassembly with sequence wrap and multiple block-size handshakes.
@@ -136,7 +137,7 @@ int main(){
   puts("PASS: parser, addressing, matching, negative/pending, timeout, ISO-TP blocks/sequence/wrap, TX failure");
   static Fake pf; static obd::DiagnosticCore pc(pf); obd::Address pa;pa.tx=0x7e0;pa.rx=0x7e8;
   assert(pc.start(rpm,2,pa,100));pc.receive(frame(0x7e8,{4,0x41,0x0c,0,0}),105);pc.tick(105);assert(!pc.busy());
-  assert(pc.start(rpm,2,pa,200));pc.receive(frame(0x7e8,{3,0x7f,1,0x78}),205);pc.tick(205);assert(pc.busy());pc.cancel();
+  assert(pc.start(info,2,pa,200));pc.receive(frame(0x7e8,{3,0x7f,9,0x78}),205);pc.tick(205);assert(pc.busy());pc.cancel();
   pc.setResponseWindow(200);assert(pc.start(rpm,2,pa,1000));pc.tick(1199);assert(pc.busy());pc.tick(1200);assert(!pc.busy());
   // Functional fast polling: complete every expected ECU, or retain collection timeout.
   static Fake fast;static obd::DiagnosticCore fc(fast);obd::Address functional;
@@ -154,9 +155,9 @@ int main(){
   assert(fc.start(rpm,2,functional,300));
   fc.receive(frame(0x7e8,{4,0x41,0x0c,0,0}),369);fc.tick(370);assert(fc.busy());
   fc.tick(439);assert(!fc.busy()); // Unknown population: reload collection timer on response.
-  assert(fc.start(rpm,2,functional,500,ids,1));
-  fc.receive(frame(0x7e8,{3,0x7f,1,0x78}),508);fc.tick(600);assert(fc.busy());
-  fc.receive(frame(0x7e8,{4,0x41,0x0c,0,0}),700);fc.tick(700);assert(!fc.busy());
+  assert(fc.start(info,2,functional,500,ids,1));
+  fc.receive(frame(0x7e8,{3,0x7f,9,0x78}),508);fc.tick(600);assert(fc.busy());
+  fc.receive(frame(0x7e8,{3,0x7f,9,0x12}),700);fc.tick(700);assert(!fc.busy());
   assert(fc.start(vin,2,functional,800,ids,1));
   fc.receive(frame(0x7e8,{0x10,10,0x49,4,1,65,66,67}),808);fc.tick(900);assert(fc.busy());
   fc.receive(frame(0x7e8,{0x21,68,69,70,71}),950);fc.tick(950);assert(!fc.busy());

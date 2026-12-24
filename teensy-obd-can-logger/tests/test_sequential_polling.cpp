@@ -71,11 +71,31 @@ int main(){
   sink.events.clear();assert(core.start(rpm,2,address,300,ids,1));
   core.receive(frame(ids[0],{4,0x41,12,0,0}),370); // Arrival after deadline, before tick.
   assert(sink.saw("LATE_INITIAL_RESPONSE")&&!sink.saw("POSITIVE"));core.tick(370);assert(!core.busy());
-  assert(core.start(rpm,2,address,400,ids,1));
-  core.receive(frame(ids[0],{3,0x7f,1,0x78}),406);core.tick(470);assert(core.busy());
-  core.receive(frame(ids[0],{4,0x41,12,0,0}),900);core.tick(900);assert(!core.busy());
-  assert(core.start(rpm,2,address,1000,ids,1));
-  core.receive(frame(ids[0],{3,0x7f,1,0x78}),1006);
+  for(uint8_t mode: {1,2,3,4,5,6,7,8,9,10}){
+    sink.events.clear();
+    const uint8_t req[]={mode,0,0};
+    const size_t length=mode==2?3:(mode==3||mode==4||mode==7||mode==10?1:2);
+    assert(core.start(req,length,address,400,ids,1));
+    core.receive(frame(ids[0],{3,0x7f,mode,0x78}),406);
+    core.tick(469);assert(core.busy());
+    core.tick(470);
+    const bool allowed=mode==4||mode==8||mode==9;
+    assert(core.busy()==allowed);
+    assert(sink.saw("RESPONSE_PENDING")==allowed);
+    assert(sink.saw("UNEXPECTED_RESPONSE_PENDING")==!allowed);
+    if(allowed)core.cancel();
+  }
+  sink.events.clear();
+  assert(core.start(rpm,2,address,500,ids,1));
+  core.receive(frame(ids[0],{3,0x7f,1,0x78}),506);
+  core.receive(frame(ids[0],{4,0x41,12,0,0}),520);core.tick(520);
+  assert(!core.busy()&&sink.saw("POSITIVE"));
+  const uint8_t clear[]={4};
+  assert(core.start(clear,1,address,600,ids,1));
+  core.receive(frame(ids[0],{3,0x7f,4,0x78}),606);core.tick(670);assert(core.busy());
+  core.receive(frame(ids[0],{1,0x44}),900);core.tick(900);assert(!core.busy());
+  assert(core.start(clear,1,address,1000,ids,1));
+  core.receive(frame(ids[0],{3,0x7f,4,0x78}),1006);
   core.tick(10999);assert(core.busy());core.tick(11000);assert(!core.busy());
   const uint8_t vin[]={9,2};assert(core.start(vin,2,address,12000,ids,1));
   core.receive(frame(ids[0],{0x10,0x14,0x49,2,1,'1','H','G'}),12006);

@@ -167,6 +167,13 @@ public:
       size_t len=f.data[0]&15;
       if(!len || len>7 || len+1>f.len){emit("BAD_SINGLE_FRAME",f.id);return;}
       if(!matches(f.data+1,len))return;
+        // ISO 15031-5:2011 6.2.4.3.6: only 04, 08 and 09 may request
+        // extra time. Preserve the invalid reply without resetting any timer.
+        if(len==3 && f.data[1]==0x7F && f.data[3]==0x78 &&
+           request[0]!=0x04 && request[0]!=0x08 && request[0]!=0x09){
+          sink.event("UNEXPECTED_RESPONSE_PENDING",f.id,f.data+1,len);
+          return;
+        }
       lastResponse=now;
       Rx *s=state(f.id,now);if(!s)return;
       s->length=uint16_t(len);memcpy(s->bytes,f.data+1,len);complete(*s,now);
