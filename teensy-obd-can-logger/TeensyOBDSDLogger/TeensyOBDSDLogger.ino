@@ -27,6 +27,7 @@
 #include "ExitConfirmation.h"
 #include "ObdLinkStatus.h"
 #include "AutomaticRequests.h"
+#include "ObdRequestSummary.h"
 #include "ObdTextFormat.h"
 #include "src/mtp/SdExitGuard.h"
 #include "TimeoutTiming.h"
@@ -60,6 +61,7 @@ bool traceExchangeShown=false;
 automatic::Config config;
 automatic::Schedule schedule;
 automatic::RoundDelay roundDelay;
+automatic::ObdRequestSummary requestSummary;
 bool scheduledRequest=false,scheduledLast=false;
 uint32_t completedRounds=0;
 bool modeKnown=false,configurationRejected=false;
@@ -422,6 +424,7 @@ public:
     note("TX_FAILED","No free hardware mailbox");return false;
   }
   void event(const char *kind,uint32_t id,const uint8_t *p,size_t n)override{
+    requestSummary.event(kind);
     if(n&&(!strcmp(kind,"POSITIVE")||!strcmp(kind,"NEGATIVE")||!strcmp(kind,"RESPONSE_PENDING"))){
       lastContact=millis();missedProbes=0;probeNeeded=false;
       lastObdReplyAt=lastContact;obdReplySeen=true;
@@ -727,6 +730,7 @@ void resetRunState(){
   communicationRecovery=automatic::CommunicationRecovery();
   watchSnapshot=snapshotProbe=snapshotFound=false;
   roundDelay.reset();scheduledRequest=scheduledLast=false;completedRounds=0;
+  requestSummary=automatic::ObdRequestSummary();
   mode4Requested=false;mode4Feedback=automatic::Mode4Feedback();
   discovery=automatic::Discovery();schedule=automatic::Schedule();
   canStopGuard=automatic::CanStopGuard();
@@ -1163,7 +1167,10 @@ void loop(){
         }else if(discovery.busy()&&!closing){
           bool refresh=discovery.refreshingMaps();
           discovery.finishTransaction();
-          if(refresh&&!discovery.busy())automatic::enableSnapshotJobs(discovery,config);
+          if(refresh&&!discovery.busy()){
+            automatic::enableSnapshotJobs(discovery,config);
+            requestSummary.snapshot(config,discovery);
+          }
         }
         else if(scheduledRequest&&!closing){
           if(scheduledLast){
@@ -1242,6 +1249,7 @@ void loop(){
             snprintf(b,sizeof b,"%s=%u enabled=%u skipped=%u; %s",
               config.automaticRequests?"generated":"configured",unsigned(config.count),unsigned(enabledCount),unsigned(config.count-enabledCount),
               config.automaticRequests?"positive bitmap evidence only":"unknown support retained");note("PID_FILTER_SUMMARY",b);
+            requestSummary.snapshot(config,discovery);
             obdStatus(discovery.count?"Discovery complete":"Discovery complete: no ECU detected");
             if(!enabledCount&&!watchSnapshot){stopDisplay="No enabled requests";stopRun(stopDisplay);return;}
             runStart=millis();lastSnapshotCheck=runStart;lastContact=runStart;running=true;
@@ -1303,6 +1311,7 @@ void loop(){
                 unsigned(index+1),(unsigned long)j.sent);
               note("SCHEDULE_SEND",b);
               if(startRequest(j.bytes,j.length)){
+                requestSummary.submitted(config,size_t(index));
                 ++j.sent;scheduledRequest=true;scheduledLast=schedule.lastInRound(config.jobs,config.count,size_t(index));
               }
               else beginCommunicationRecovery("Request transmission failed");
@@ -1314,8 +1323,13 @@ void loop(){
     }
   }
   if(timeoutTiming.timedOut && roundDelay.paused())timeoutTiming.roundWait=true;
-  if(closing&&capturePending()==0&&!finalSummary){
+  if(closing&&capturePending()==0&&!finalSummary&&(canMode()||!logCount)){
     finalSummary=true;summary();note("CAPTURE_DRAINED","All queued frames processed; final SD flush follows");
+    if(!canMode()&&obdfile&&sdGood){
+      char report[768];
+      if(requestSummary.format(report,sizeof report,config))obdWrite(report);
+      else {loggingFault=true;note("SUMMARY_ERROR","OBD request summary exceeds buffer");}
+    }
   }
   for(unsigned i=0;i<128&&logCount;++i){pumpLog();pumpConsole();}
   pumpConsole();

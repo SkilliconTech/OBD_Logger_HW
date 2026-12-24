@@ -51,6 +51,10 @@ try {
   if ($LASTEXITCODE) { throw 'Config test compilation failed' }
   & ./build/test_config.exe
   if ($LASTEXITCODE) { throw 'Config tests failed' }
+  & g++ -std=c++11 -Wall -Wextra -Werror "-I$ArduinoJson" tests/test_obd_summary.cpp -o build/test_obd_summary.exe
+  if ($LASTEXITCODE) { throw 'OBD summary compilation failed' }
+  & ./build/test_obd_summary.exe
+  if ($LASTEXITCODE) { throw 'OBD summary tests failed' }
   & g++ -std=c++11 -Wall -Wextra -Werror "-I$ArduinoJson" tests/test_address_selection.cpp -o build/test_address_selection.exe
   if ($LASTEXITCODE) { throw 'Address selection compilation failed' }
   & ./build/test_address_selection.exe
