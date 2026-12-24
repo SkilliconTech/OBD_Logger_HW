@@ -33,3 +33,13 @@ The first section describes the last completed filter pass. Configured requests 
 From dev37, the first matching positive response during scheduled polling moves an unknown request to Confirmed during polling. Total confirmed supported adds this count to Supported during discovery. Multiple ECUs and repeated replies count only once per request. Negative, pending, rejected or missing replies do not promote a request. A new recording starts fresh. After a map refresh, polling evidence fills only entries still unknown in the latest completed filter pass. The initial PID_FILTER lines and polling schedule are unchanged.
 
 The second section spans all scheduled polling during the run, including rediscovery. Unique counts distinct submitted requests. Total includes repetitions. Submission means acceptance into a CAN transmit mailbox. Discovery, connection probes, separate snapshot checks, flow control and button actions are excluded. Each final positive or negative ECU response counts separately. Pending replies do not count as final. A request with one or more timeout events or missing expected replies counts once under timeouts. Missing expected replies are also counted separately per ECU. One request can receive a positive reply and time out waiting for another ECU. These counts therefore need not add up to the total submissions.
+
+## Individual confirmations from dev38
+
+Search for PID_CONFIRMED to see the first matching positive reply that changed each scheduled request from unknown to supported. The marker follows the assembled RX payload and includes elapsed milliseconds, mode, identifier, freeze-frame number (Mode 02 only) and the first confirming ECU ID. Additional ECU replies remain in the trace. Example:
+
+```text
+   1250  PID_CONFIRMED Mode=01 PID=2F Frame=-- ECU=7E8 UNKNOWN -> SUPPORTED
+```
+
+After a normal stop, search the final segment for PIDs CONFIRMED DURING POLLING. The table contains one row per distinct change in this run, even if later discovery identifies the same request as supported. Its historical total can therefore exceed the summary's Confirmed during polling count after a map refresh. Zero changes produce an empty table and a zero total. The next run starts a new list.

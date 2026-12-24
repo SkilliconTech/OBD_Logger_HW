@@ -10,7 +10,8 @@ struct ObdRequestSummary {
   bool filtered=false,active=false,timedOut=false;
   uint8_t seen[128]={},unknownKeys[128]={},confirmedKeys[128]={};
   size_t activeKey=0;
-  unsigned pollingConfirmed=0;
+  unsigned pollingConfirmed=0,confirmationCount=0;
+  uint32_t firstResponder[1024]={};
 
   static size_t requestKey(const Config &cfg,size_t index){
     if(!cfg.automaticRequests)return index;
@@ -57,14 +58,18 @@ struct ObdRequestSummary {
     ++total;active=true;timedOut=false;
   }
 
-  void event(const char *kind){
-    if(!active)return;
+  // True once per request per run, regardless of repeated or multi-ECU replies.
+  bool event(const char *kind,uint32_t ecu=0){
+    if(!active)return false;
     if(!strcmp(kind,"POSITIVE")){
       ++positive;
       // DiagnosticCore emits POSITIVE only after matching and payload checks.
       if(has(unknownKeys,activeKey)&&!has(confirmedKeys,activeKey)){
         mark(confirmedKeys,activeKey);
+        firstResponder[activeKey]=ecu;
+        ++confirmationCount;
         --unknown;++supported;++pollingConfirmed;
+        return true;
       }
     }
     else if(!strcmp(kind,"NEGATIVE"))++negative;
@@ -78,6 +83,40 @@ struct ObdRequestSummary {
         ++timeouts;timedOut=true;
       }
     }
+    return false;
+  }
+
+  // Manual requests retain their exact frame number. Automatic keys encode
+  // mode and identifier, so the table survives reorder/removal on rediscovery.
+  bool confirmationLine(char *out,size_t capacity,const Config &cfg,size_t key,bool immediate)const{
+    if(key>=1024||!has(confirmedKeys,key))return false;
+    const unsigned modes[]={1,2,6,9};
+    unsigned mode=cfg.automaticRequests?modes[key/256]:cfg.jobs[key].bytes[0];
+    unsigned pid=cfg.automaticRequests?key%256:cfg.jobs[key].bytes[1];
+    char frame[3]="--";
+    if(mode==2)snprintf(frame,sizeof frame,"%02X",cfg.automaticRequests?0u:unsigned(cfg.jobs[key].bytes[2]));
+    int n=snprintf(out,capacity,immediate?
+      "PID_CONFIRMED Mode=%02X PID=%02X Frame=%s ECU=%0*lX UNKNOWN -> SUPPORTED\n":
+      "%02X    %02X    %s     %0*lX  UNKNOWN -> SUPPORTED\n",
+      mode,pid,frame,cfg.address.extended?8:3,(unsigned long)firstResponder[key]);
+    return n>=0&&size_t(n)<capacity;
+  }
+
+  bool writeFinal(const Config &cfg,void (*write)(const char *,size_t))const{
+    char report[768],line[96];
+    if(!format(report,sizeof report,cfg))return false;
+    // Reserve both sections together before the first fragment for file rotation.
+    write(report,strlen(report)+192+confirmationCount*sizeof line);
+    write("\n======= PIDs CONFIRMED DURING POLLING =======\n"
+          "Mode  PID   Frame  First ECU  Change\n",0);
+    for(size_t key=0;key<1024;++key){
+      if(!has(confirmedKeys,key))continue;
+      if(!confirmationLine(line,sizeof line,cfg,key,false))return false;
+      write(line,0);
+    }
+    snprintf(line,sizeof line,"Total newly confirmed requests : %u\n=============================================\n",confirmationCount);
+    write(line,0);
+    return true;
   }
 
   bool format(char *out,size_t capacity,const Config &cfg)const{

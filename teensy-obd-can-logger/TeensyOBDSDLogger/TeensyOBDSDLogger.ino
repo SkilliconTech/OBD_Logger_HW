@@ -424,7 +424,7 @@ public:
     note("TX_FAILED","No free hardware mailbox");return false;
   }
   void event(const char *kind,uint32_t id,const uint8_t *p,size_t n)override{
-    requestSummary.event(kind);
+    const bool newlyConfirmed=requestSummary.event(kind,id);
     if(n&&(!strcmp(kind,"POSITIVE")||!strcmp(kind,"NEGATIVE")||!strcmp(kind,"RESPONSE_PENDING"))){
       lastContact=millis();missedProbes=0;probeNeeded=false;
       lastObdReplyAt=lastContact;obdReplySeen=true;
@@ -474,6 +474,14 @@ public:
       }
       traceExchangeRequest(millis());
       automatic::traceObdPayload(obdWriteReserved,"RX",id,logMilliseconds(millis()),p,n);
+      if(newlyConfirmed){
+        char line[96];
+        if(requestSummary.confirmationLine(line,sizeof line,config,requestSummary.activeKey,true)){
+          char stamped[128];
+          snprintf(stamped,sizeof stamped,"%7lu  %s",(unsigned long)logMilliseconds(millis()),line);
+          obdWrite(stamped);
+        }else {loggingFault=true;note("SUMMARY_ERROR","Cannot format PID confirmation");}
+      }
       exchangeWrite("\n");
     }
     if(discovery.busy()&&n&&(!strcmp(kind,"POSITIVE")||!strcmp(kind,"NEGATIVE")||!strcmp(kind,"RESPONSE_PENDING")))
@@ -1326,9 +1334,9 @@ void loop(){
   if(closing&&capturePending()==0&&!finalSummary&&(canMode()||!logCount)){
     finalSummary=true;summary();note("CAPTURE_DRAINED","All queued frames processed; final SD flush follows");
     if(!canMode()&&obdfile&&sdGood){
-      char report[768];
-      if(requestSummary.format(report,sizeof report,config))obdWrite(report);
-      else {loggingFault=true;note("SUMMARY_ERROR","OBD request summary exceeds buffer");}
+      if(!requestSummary.writeFinal(config,obdWriteReserved)){
+        loggingFault=true;note("SUMMARY_ERROR","Cannot format OBD request summary");
+      }
     }
   }
   for(unsigned i=0;i<128&&logCount;++i){pumpLog();pumpConsole();}
