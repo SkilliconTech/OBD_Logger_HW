@@ -3,7 +3,23 @@
 #include <stddef.h>
 #include "J1979Validation.h"
 namespace automatic {
-// One boot-time scan, up to eight ECUs; Mode 02 maps are for freeze frame 00.
+// One extra scan per recording if the initial inventory was empty. A probe
+// timeout leaves this armed for a later validated polling response.
+class StartupDiscoveryRecovery {
+  enum State { Initial, Waiting, Done } state=Initial;
+public:
+  bool finishScan(size_t responders){
+    state=(state==Initial && responders==0)?Waiting:Done;
+    return state==Waiting;
+  }
+  bool onPositiveReply(){
+    if(state!=Waiting)return false;
+    state=Done;
+    return true;
+  }
+};
+
+// Up to eight ECUs per scan; Mode 02 maps are for freeze frame 00.
 class Discovery {
 public:
   enum Support { Unknown, Unsupported, Supported, NotApplicable };

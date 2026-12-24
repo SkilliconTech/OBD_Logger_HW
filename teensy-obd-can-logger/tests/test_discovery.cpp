@@ -5,6 +5,25 @@ using automatic::Discovery;
 int main(){
   Discovery silent;silent.begin();unsigned silentCount=0;
   while(silent.busy()){silent.finishTransaction();++silentCount;}assert(silentCount==5&&silent.count==0);
+  {
+    automatic::StartupDiscoveryRecovery recovery;
+    assert(!recovery.onPositiveReply()); // During initial discovery.
+    assert(recovery.finishScan(silent.count));
+    assert(recovery.onPositiveReply()); // First in-window 01 00 reply.
+    for(unsigned i=1;i<8;++i)assert(!recovery.onPositiveReply());
+    silent.begin();
+    const uint8_t map[]={0x41,0,0,0x10,0,0}; // RPM supported by all eight.
+    for(unsigned i=0;i<8;++i)assert(silent.receive(0x7e8+i,map,sizeof map));
+    while(silent.busy())silent.finishTransaction();
+    assert(silent.count==8&&!recovery.finishScan(silent.count));
+    uint32_t ids[8];const uint8_t rpm[]={1,12};
+    assert(silent.expected(rpm,2,ids,true)==8);
+    for(unsigned i=0;i<8;++i)assert(ids[i]==0x7e8+i);
+    automatic::StartupDiscoveryRecovery normal,emptyAgain;
+    assert(!normal.finishScan(8)&&!normal.onPositiveReply());
+    assert(emptyAgain.finishScan(0)&&emptyAgain.onPositiveReply());
+    assert(!emptyAgain.finishScan(0)&&!emptyAgain.onPositiveReply());
+  }
   Discovery negative;negative.begin();assert(negative.observe(0x7e8));assert(negative.support(0,1,12)==Discovery::Unknown);
   Discovery d;d.begin();uint8_t request[3];assert(d.request(request)==2&&request[0]==1&&request[1]==0);
   uint8_t a[]={0x41,0,0x80,0x10,0,1}; // PID 01, 0C and next-range support.

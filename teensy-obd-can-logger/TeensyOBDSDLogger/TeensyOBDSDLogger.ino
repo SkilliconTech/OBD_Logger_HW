@@ -47,6 +47,8 @@ uint32_t lastContact=0;
 const char *stopDisplay="Stopped";
 const char *lastStopReason="none";
 automatic::Discovery discovery;
+automatic::StartupDiscoveryRecovery startupRecovery;
+bool obdClockStarted=false;
 bool discoveryStarted=false;
 bool watchSnapshot=false,snapshotProbe=false,snapshotFound=false;
 uint32_t lastSnapshotCheck=0;
@@ -489,6 +491,11 @@ public:
       if(!discovery.observe(id))recordAt(millis(),"DISCOVERY_OVERFLOW",id,"ECU inventory capacity exceeded");
     if(n==3 && p[0]==0x7F){recordAt(millis(),"NRC",id,nrcName(p[2]));obdStatus(nrcName(p[2]),id);}
     if(!strcmp(kind,"POSITIVE")){
+      // Defer until REQUEST_END so the entire current exchange is collected.
+      if((connectionProbe||scheduledRequest)&&startupRecovery.onPositiveReply()){
+        rediscoveryRequested=true;
+        note("COMM_DISCOVERY_RESTART","First valid reply after empty startup scan; rescan after this transaction");
+      }
       if(snapshotProbe&&n==5&&p[0]==0x42&&p[1]==2&&p[2]==0){
         discovery.recordSnapshot(id,p,n);
         if(p[3]||p[4])snapshotFound=true;
@@ -742,6 +749,7 @@ void resetRunState(){
   new (&requestSummary) automatic::ObdRequestSummary(); // reset in place, no large temporary
   mode4Requested=false;mode4Feedback=automatic::Mode4Feedback();
   discovery=automatic::Discovery();schedule=automatic::Schedule();
+  startupRecovery=automatic::StartupDiscoveryRecovery();obdClockStarted=false;
   canStopGuard=automatic::CanStopGuard();
   discoveryStarted=connectionProbe=probeNeeded=obdReplySeen=responseSeen=transactionEnded=false;
   automaticScanWaiting=false;nextAutomaticScan=0;
@@ -1191,7 +1199,7 @@ void loop(){
           }
           scheduledRequest=scheduledLast=false;
         }
-        if(rediscoveryRequested&&!communicationRecovery.active()&&!closing){
+        if(rediscoveryRequested&&!communicationRecovery.active()&&!closing&&!stopRequested){
           rediscoveryRequested=false;running=false;discoveryStarted=false;discovery=automatic::Discovery();
           automaticScanWaiting=false;nextAutomaticScan=0;
           if(config.automaticRequests)config.count=0;
@@ -1261,7 +1269,13 @@ void loop(){
             requestSummary.snapshot(config,discovery);
             obdStatus(discovery.count?"Discovery complete":"Discovery complete: no ECU detected");
             if(!enabledCount&&!watchSnapshot){stopDisplay="No enabled requests";stopRun(stopDisplay);return;}
-            runStart=millis();lastSnapshotCheck=runStart;lastContact=runStart;running=true;
+            const uint32_t scanFinished=millis();
+            if(!obdClockStarted){runStart=scanFinished;obdClockStarted=true;}
+            lastSnapshotCheck=lastContact=scanFinished;running=true;
+            if(!config.automaticRequests&&startupRecovery.finishScan(discovery.count)){
+              probeNeeded=true;
+              note("COMM_DISCOVERY_WAIT","No ECU detected; probe 01 00 before polling; rescan once on valid positive contact");
+            }
             schedule.begin();note("RUN_START","Sequential polling; one transaction at a time; no interval or extra request gap");
           }
         }
