@@ -19,6 +19,21 @@ public:
   }
 };
 
+// Relative to the first discovery. Coalesce missed checks after a long round pause.
+class InventoryTimer {
+  uint32_t origin=0,next=1000;
+public:
+  void begin(uint32_t now){origin=now;next=1000;}
+  bool due(uint32_t now){
+    const uint32_t elapsed=now-origin;
+    if(elapsed<next)return false;
+    if(elapsed<3000)next=3000;
+    else if(elapsed<5000)next=5000;
+    else {origin=now;next=60000;}
+    return true;
+  }
+};
+
 // Up to eight ECUs per scan; Mode 02 maps are for freeze frame 00.
 class Discovery {
 public:
@@ -29,7 +44,8 @@ public:
 private:
   unsigned modeIndex=0,range=0,attempt=0;bool active=false,liveOnly=false;
   bool checkingSnapshot=false, refreshingSnapshotMaps=false;
-  bool retryPass=false;
+  bool retryPass=false,inventory=false,expanded=false;
+  size_t originalCount=0;
   uint16_t remainingModes=0;
   static uint8_t modeAt(unsigned i){const uint8_t modes[]={1,2,6,9};return modes[i];}
   bool nextRetry(){
@@ -60,6 +76,15 @@ private:
 public:
   void begin(bool liveDataOnly=false){*this=Discovery();active=true;liveOnly=liveDataOnly;}
   bool busy()const{return active;}
+  // Reuse the full-window base request as the first step of a refresh.
+  // Retain prior maps so a silent responder cannot erase known support.
+  void checkInventory(){
+    originalCount=count;inventory=active=true;expanded=false;
+    modeIndex=range=attempt=remainingModes=0;
+    retryPass=liveOnly=checkingSnapshot=refreshingSnapshotMaps=false;
+  }
+  bool checkingInventory()const{return inventory;}
+  bool expandedInventory()const{return expanded;}
   // Bit N selects service N. Run once after the first pass, before filtering.
   // An all-zero bitmap is valid evidence. Silence from an individual ECU
   // does not invalidate a service that another ECU successfully answered.
@@ -124,6 +149,10 @@ public:
   }
   void finishTransaction(){
     if(!active)return;
+    if(inventory&&!expanded){
+      if(count==originalCount){active=inventory=false;return;}
+      expanded=true;
+    }
     if(modeAt(modeIndex)==2 && range==0 && !refreshingSnapshotMaps && !checkingSnapshot &&
        (!retryPass||!snapshotAnswered())){checkingSnapshot=true;return;}
     checkingSnapshot=false;
@@ -132,7 +161,7 @@ public:
     if(range<7&&continuation()&&!(modeAt(modeIndex)==2&&allSnapshotsEmpty())){++range;return;}
     if(refreshingSnapshotMaps){active=refreshingSnapshotMaps=false;return;}
     if(retryPass){nextRetry();return;}
-    range=0;if(++modeIndex==(liveOnly?1u:4u))active=false;
+    range=0;if(++modeIndex==(liveOnly?1u:4u))active=inventory=false;
   }
   Support support(size_t ecu,uint8_t mode,uint8_t pid,uint8_t frame=0)const{
     unsigned m=0;for(;m<4&&modeAt(m)!=mode;++m){}

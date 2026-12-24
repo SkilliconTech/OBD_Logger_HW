@@ -51,6 +51,7 @@ const char *stopDisplay="Stopped";
 const char *lastStopReason="none";
 automatic::Discovery discovery;
 automatic::StartupDiscoveryRecovery startupRecovery;
+automatic::InventoryTimer inventoryTimer;
 bool obdClockStarted=false;
 bool discoveryStarted=false;
 bool watchSnapshot=false,snapshotProbe=false,snapshotFound=false;
@@ -523,7 +524,7 @@ public:
       }
       exchangeWrite("\n");
     }
-    if(discovery.busy()&&n&&(!strcmp(kind,"POSITIVE")||!strcmp(kind,"NEGATIVE")||!strcmp(kind,"RESPONSE_PENDING")))
+    if(discovery.busy()&&!discovery.checkingInventory()&&n&&(!strcmp(kind,"POSITIVE")||!strcmp(kind,"NEGATIVE")||!strcmp(kind,"RESPONSE_PENDING")))
       if(!discovery.observe(id))recordAt(millis(),"DISCOVERY_OVERFLOW",id,"ECU inventory capacity exceeded");
     if(n==3 && p[0]==0x7F){recordAt(millis(),"NRC",id,nrcName(p[2]));obdStatus(nrcName(p[2]),id);}
     if(!strcmp(kind,"POSITIVE")){
@@ -819,7 +820,10 @@ void startSelectedMode(bool passiveCan){
       configGood=false;configurationRejected=true;loggingFault=true;
       lastStopReason="Recovery refused: configuration changed";
       queueConsole("RECOVERY_BLOCKED CONFIG_CHANGED\n");
-    }else nextLogIndex=previous.index+1;
+    }else {
+      nextLogIndex=previous.index+1;
+      config.startup=0; // Resume immediately. Leave the SD file and fingerprint intact.
+    }
   }
   if(configGood && sdMounted && storageDirectoriesGood && openLogSegment()){
     sdGood=writeHeaders();
@@ -867,6 +871,7 @@ void startSelectedMode(bool passiveCan){
     diagnostics.setResponseWindow(config.responseTimeout);
     diagnostics.setFixedInitialWindow(true);
     captureEnabled=!canMode();configureCan(config.bitrate,canMode());canStarted=true;
+    recordingGuard.recordingReady();
     note("CAPTURE_START",canMode()?"Listen-only; capture begins after startup delay; no diagnostic traffic":
       "ACK enabled; diagnostic requests delayed; no resets during polling");
     note("CONFIG_OK","SD configuration accepted; stop/close supported; startup delay begins");
@@ -1276,6 +1281,7 @@ void loop(){
           }
           snapshotFound=false;
         }else if(discovery.busy()&&!closing){
+          const bool inventory=discovery.checkingInventory();
           bool refresh=discovery.refreshingMaps();
           discovery.finishTransaction();
           // A completely silent start has its own probe and full rescan.
@@ -1288,6 +1294,15 @@ void loop(){
               if(service<16)modes|=uint16_t(1u<<service);
             }
             discovery.retryMissingModes(modes);
+          }
+          if(inventory&&!discovery.busy()&&discovery.expandedInventory()){
+            watchSnapshot=discovery.allSnapshotsEmpty();
+            lastSnapshotCheck=millis();
+            automatic::mergeInventory(discovery,config);
+            requestSummary.snapshot(config,discovery);
+            char message[96];
+            snprintf(message,sizeof message,"ECUs=%u jobs=%u",unsigned(discovery.count),unsigned(config.count));
+            note("ECU_REFRESH_DONE",message);
           }
           if(refresh&&!discovery.busy()){
             automatic::enableSnapshotJobs(discovery,config);
@@ -1317,6 +1332,7 @@ void loop(){
          (!automaticScanWaiting||int32_t(now-nextAutomaticScan)>=0)){
         if(!discoveryStarted){
           automaticScanWaiting=false;
+          inventoryTimer.begin(now);
           discoveryStarted=true;discovery.begin(false);obdStatus("Connecting...");
           note("DISCOVERY_START","Modes 01/02(frame 00)/06/09; at most two attempts per range; collecting expected-responder maps");
         }
@@ -1374,7 +1390,10 @@ void loop(){
               config.automaticRequests?"positive bitmap evidence only":"unknown support retained");note("PID_FILTER_SUMMARY",b);
             requestSummary.snapshot(config,discovery);
             obdStatus(discovery.count?"Discovery complete":"Discovery complete: no ECU detected");
-            if(!enabledCount&&!watchSnapshot){stopDisplay="No enabled requests";stopRun(stopDisplay);return;}
+            if(!enabledCount&&!watchSnapshot){
+              if(addressing.rx||discovery.count==8){stopDisplay="No enabled requests";stopRun(stopDisplay);return;}
+              note("ECU_WAIT","No enabled requests yet, checking for late responders");
+            }
             const uint32_t scanFinished=millis();
             if(!obdClockStarted){runStart=scanFinished;obdClockStarted=true;}
             lastSnapshotCheck=lastContact=scanFinished;running=true;
@@ -1408,6 +1427,9 @@ void loop(){
               const uint8_t probe[]={0x01,0x00};connectionProbe=true;probeNeeded=false;++transaction;
               if(!startRequest(probe,sizeof probe))beginCommunicationRecovery("Recovery probe TX failed");
             }
+          }else if(discovery.checkingInventory()){
+            uint8_t request[3];size_t length=discovery.request(request);++transaction;
+            if(!startRequest(request,length))beginCommunicationRecovery("ECU inventory refresh TX failed");
           }else if(discovery.refreshingMaps()){
             uint8_t request[3];size_t length=discovery.request(request);++transaction;
             if(!startRequest(request,length))beginCommunicationRecovery("Freeze-frame support refresh TX failed");
@@ -1433,6 +1455,11 @@ void loop(){
             const uint8_t request[]={2,2,0};lastSnapshotCheck=now;snapshotProbe=true;++transaction;
             note("FREEZE_FRAME_RECHECK","Checking for newly stored frame 00");
             if(!startRequest(request,sizeof request))beginCommunicationRecovery("Freeze-frame recheck TX failed");
+          }else if(!roundDelay.paused()&&!addressing.rx&&discovery.count<8&&inventoryTimer.due(now)){
+            discovery.checkInventory();
+            const uint8_t request[]={1,0};++transaction;
+            note("ECU_CHECK","Collecting 01 00 replies for late ECUs");
+            if(!startRequest(request,sizeof request))beginCommunicationRecovery("ECU inventory probe TX failed");
           }else if(!roundDelay.paused()){
             int index=schedule.select(config.jobs,config.count);
             if(index>=0){auto &j=config.jobs[index];++transaction;

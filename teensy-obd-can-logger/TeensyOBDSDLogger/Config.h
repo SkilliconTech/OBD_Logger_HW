@@ -13,7 +13,7 @@ constexpr size_t MAX_CONFIG_BYTES=64*1024;
 inline bool configSizeAllowed(size_t bytes){return bytes<=MAX_CONFIG_BYTES;}
 struct Config {
   OperatingMode mode=OperatingMode::Obd;
-  uint32_t bitrate=500000,startup=5000,duration=0,responseTimeout=70,roundDelaySec=0;
+  uint32_t bitrate=500000,startup=500,duration=0,responseTimeout=70,roundDelaySec=0;
   bool automaticRequests=false;
   obd::Address address; Job jobs[MAX_AUTO_REQUESTS];size_t count=0;
 };

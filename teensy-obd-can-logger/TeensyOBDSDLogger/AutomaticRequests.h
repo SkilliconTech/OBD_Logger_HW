@@ -30,6 +30,26 @@ inline AutoRequestResult buildAutomaticRequests(const Discovery &discovery,
   }
   return AutoRequestResult::Ready;
 }
+// Append new automatic jobs without renumbering old ones or resetting sent counts.
+inline void mergeInventory(const Discovery &scan,Config &cfg){
+  const uint8_t modes[]={1,2,6,9};
+  if(cfg.automaticRequests)for(uint8_t mode:modes){
+    bool listed[256]={};
+    for(size_t i=0;i<cfg.count;++i)
+      if(cfg.jobs[i].bytes[0]==mode)listed[cfg.jobs[i].bytes[1]]=true;
+    for(unsigned pid=1;pid<=255;++pid){
+      if(!(pid&31u)||listed[pid]||!advertisedByAny(scan,mode,uint8_t(pid)))continue;
+      // Four services with 248 non-map identifiers each fit exactly.
+      Job &j=cfg.jobs[cfg.count++];j=Job();
+      j.bytes[0]=mode;j.bytes[1]=uint8_t(pid);j.length=mode==2?3:2;
+    }
+  }
+  for(size_t i=0;i<cfg.count;++i){
+    Job &j=cfg.jobs[i];
+    if(j.length==3&&j.bytes[0]==2&&j.bytes[2]==0&&scan.allSnapshotsEmpty())j.enabled=false;
+    else j.enabled=scan.requestSupport(j.bytes,j.length)!=Discovery::Unsupported;
+  }
+}
 // Preserve the cursor and counters of jobs already scheduled.
 inline void enableSnapshotJobs(const Discovery &d,Config &cfg){
   bool listed[256]={};

@@ -13,6 +13,29 @@ static void reply(Discovery &d,uint32_t ecu,const uint8_t *request,uint32_t bits
   assert(d.receive(ecu,p,offset+4));
 }
 int main(){
+  {
+    InventoryTimer t;const uint32_t start=0xffffff00u;t.begin(start);
+    for(unsigned ms:{1000u,3000u,5000u,65000u,125000u}){
+      assert(!t.due(start+ms-1));assert(t.due(start+ms));assert(!t.due(start+ms));
+    }
+    Discovery scan;scan.begin();uint8_t request[3]={1,0,0};uint32_t ids[8];
+    for(unsigned i=0;i<2;i++)reply(scan,0x7e8+i,request,0x00100000);
+    while(scan.busy())scan.finishTransaction();
+    Config cfg;assert(cfg.startup==500);cfg.automaticRequests=true;
+    mergeInventory(scan,cfg);assert(cfg.count==1);cfg.jobs[0].sent=9;
+    scan.checkInventory();assert(scan.expected(request,2,ids,true)==0);
+    reply(scan,0x7e8,request,0x00100000);scan.finishTransaction();
+    assert(!scan.busy()&&!scan.expandedInventory()&&scan.count==2);
+    scan.checkInventory();
+    for(unsigned i=2;i<8;i++)reply(scan,0x7e8+i,request,0x00080000);
+    scan.finishTransaction();assert(scan.busy());
+    while(scan.busy())scan.finishTransaction();
+    assert(scan.expandedInventory()&&scan.count==8);
+    mergeInventory(scan,cfg);mergeInventory(scan,cfg);
+    assert(cfg.count==2&&cfg.jobs[0].sent==9&&cfg.jobs[1].bytes[1]==13);
+    cfg.automaticRequests=false;cfg.jobs[1].enabled=false;
+    mergeInventory(scan,cfg);assert(cfg.jobs[1].enabled&&cfg.count==2);
+  }
   static Config config;const char *why;JsonDocument json;
   assert(!deserializeJson(json,R"({"version":2,"operating_mode":"obd","round_delay_sec":100,"requests":[]})"));
   assert(parseConfig(json.as<JsonVariantConst>(),config,why));

@@ -14,7 +14,9 @@ DMAMEM static WarmSlot warmSlot;
 
 class RecordingGuard {
   Session session;
-  bool armed=false,enabled=false,fast=false;
+  enum class Phase { Idle, Initializing, Recording };
+  Phase phase=Phase::Idle;
+  bool armed=false,enabled=false;
   uint32_t serviced=0;
   static Record readBack(){
     arm_dcache_delete(&warmSlot,sizeof warmSlot);
@@ -41,13 +43,15 @@ class RecordingGuard {
     }
     serviced=millis();
   }
-  void setTimeout(bool recording){
+  void setTimeout(Phase next){
     // WDOG1 cannot be turned off after enable. Use its maximum timeout outside
     // recording for slow host transfers. No recovery token exists in that state.
-    if(enabled&&fast==recording)return;
-    fast=recording;
+    if(enabled&&phase==next)return;
+    phase=next;
+    // WDOG1 WT encodes half seconds minus one. Keep slow USB transfers at 128 s.
+    const unsigned seconds=next==Phase::Recording?3u:next==Phase::Initializing?6u:128u;
     WDOG1_WMCR=0;
-    WDOG1_WCR=WDOG_WCR_WT(recording?23:255)|WDOG_WCR_WDA|WDOG_WCR_SRS|WDOG_WCR_WDE;
+    WDOG1_WCR=WDOG_WCR_WT((seconds*2u-1u))|WDOG_WCR_WDA|WDOG_WCR_SRS|WDOG_WCR_WDE;
     enabled=true;
     kick();
   }
@@ -62,16 +66,17 @@ public:
     if(action==Action::Resume){
       if(!store())return Action::Invalid;
       armed=true; // count this boot before SD/OLED initialization can hang again
-      setTimeout(true);
+      setTimeout(Phase::Initializing);
     }else clearSlot();
     return action;
   }
   bool start(bool can,uint32_t hash,uint32_t file){
     session.passive=can;session.fingerprint=hash;session.index=file;
     if(!store()){cancel();return false;}
-    armed=true;setTimeout(true);
+    armed=true; // Keep the recovery budget through controller initialization.
     return true;
   }
+  void recordingReady(){if(armed)setTimeout(Phase::Recording);}
   bool rotated(uint32_t file){
     if(!armed)return true; // final drain after cancellation
     session.index=file;
@@ -86,7 +91,7 @@ public:
     if(!armed)return;
     clearSlot();
     armed=false;
-    setTimeout(false);
+    setTimeout(Phase::Idle);
   }
   void service(){
     if(enabled&&uint32_t(millis()-serviced)>=250)kick();
