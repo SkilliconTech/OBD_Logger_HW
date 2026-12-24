@@ -1,0 +1,314 @@
+{
+  "version": 2,
+  "operating_mode": "obd",
+  "bitrate": 500000,
+  "address_bits": 11,
+  "tx_id": "7DF",
+  "rx_id": "0",
+  "startup_delay_ms": 500,
+  "run_duration_ms": 0,
+  "response_timeout_ms": 70,
+  "round_delay_sec": 0,
+  "requests": [
+    {
+      "request": "01 01"
+    },
+    {
+      "request": "01 02"
+    },
+    {
+      "request": "01 03"
+    },
+    {
+      "request": "01 04"
+    },
+    {
+      "request": "01 05"
+    },
+    {
+      "request": "01 06"
+    },
+    {
+      "request": "01 07"
+    },
+    {
+      "request": "01 08"
+    },
+    {
+      "request": "01 09"
+    },
+    {
+      "request": "01 0A"
+    },
+    {
+      "request": "01 0B"
+    },
+    {
+      "request": "01 0C"
+    },
+    {
+      "request": "01 0D"
+    },
+    {
+      "request": "01 0E"
+    },
+    {
+      "request": "01 0F"
+    },
+    {
+      "request": "01 10"
+    },
+    {
+      "request": "01 11"
+    },
+    {
+      "request": "01 12"
+    },
+    {
+      "request": "01 13"
+    },
+    {
+      "request": "01 14"
+    },
+    {
+      "request": "01 15"
+    },
+    {
+      "request": "01 18"
+    },
+    {
+      "request": "01 19"
+    },
+    {
+      "request": "01 1C"
+    },
+    {
+      "request": "01 1F"
+    },
+    {
+      "request": "01 21"
+    },
+    {
+      "request": "01 2C"
+    },
+    {
+      "request": "01 2D"
+    },
+    {
+      "request": "01 2E"
+    },
+    {
+      "request": "01 2F"
+    },
+    {
+      "request": "01 30"
+    },
+    {
+      "request": "01 31"
+    },
+    {
+      "request": "01 32"
+    },
+    {
+      "request": "01 33"
+    },
+    {
+      "request": "01 3C"
+    },
+    {
+      "request": "01 3D"
+    },
+    {
+      "request": "01 3E"
+    },
+    {
+      "request": "01 3F"
+    },
+    {
+      "request": "01 42"
+    },
+    {
+      "request": "01 43"
+    },
+    {
+      "request": "01 44"
+    },
+    {
+      "request": "01 45"
+    },
+    {
+      "request": "01 46"
+    },
+    {
+      "request": "01 47"
+    },
+    {
+      "request": "01 48"
+    },
+    {
+      "request": "01 49"
+    },
+    {
+      "request": "01 4A"
+    },
+    {
+      "request": "01 4B"
+    },
+    {
+      "request": "01 4C"
+    },
+    {
+      "request": "01 4D"
+    },
+    {
+      "request": "01 4E"
+    },
+    {
+      "request": "02 02 00"
+    },
+    {
+      "request": "02 03 00"
+    },
+    {
+      "request": "02 04 00"
+    },
+    {
+      "request": "02 05 00"
+    },
+    {
+      "request": "02 06 00"
+    },
+    {
+      "request": "02 07 00"
+    },
+    {
+      "request": "02 08 00"
+    },
+    {
+      "request": "02 09 00"
+    },
+    {
+      "request": "02 0A 00"
+    },
+    {
+      "request": "02 0B 00"
+    },
+    {
+      "request": "02 0C 00"
+    },
+    {
+      "request": "02 0D 00"
+    },
+    {
+      "request": "02 0E 00"
+    },
+    {
+      "request": "02 0F 00"
+    },
+    {
+      "request": "02 10 00"
+    },
+    {
+      "request": "02 11 00"
+    },
+    {
+      "request": "02 12 00"
+    },
+    {
+      "request": "02 13 00"
+    },
+    {
+      "request": "02 14 00"
+    },
+    {
+      "request": "02 15 00"
+    },
+    {
+      "request": "02 18 00"
+    },
+    {
+      "request": "02 19 00"
+    },
+    {
+      "request": "02 1F 00"
+    },
+    {
+      "request": "02 21 00"
+    },
+    {
+      "request": "02 2C 00"
+    },
+    {
+      "request": "02 2D 00"
+    },
+    {
+      "request": "02 2E 00"
+    },
+    {
+      "request": "02 2F 00"
+    },
+    {
+      "request": "02 30 00"
+    },
+    {
+      "request": "02 31 00"
+    },
+    {
+      "request": "02 32 00"
+    },
+    {
+      "request": "02 33 00"
+    },
+    {
+      "request": "02 3C 00"
+    },
+    {
+      "request": "02 3D 00"
+    },
+    {
+      "request": "02 3E 00"
+    },
+    {
+      "request": "02 3F 00"
+    },
+    {
+      "request": "02 42 00"
+    },
+    {
+      "request": "02 43 00"
+    },
+    {
+      "request": "02 44 00"
+    },
+    {
+      "request": "02 45 00"
+    },
+    {
+      "request": "02 46 00"
+    },
+    {
+      "request": "02 47 00"
+    },
+    {
+      "request": "02 48 00"
+    },
+    {
+      "request": "02 49 00"
+    },
+    {
+      "request": "02 4A 00"
+    },
+    {
+      "request": "02 4B 00"
+    },
+    {
+      "request": "02 4C 00"
+    },
+    {
+      "request": "02 4D 00"
+    },
+    {
+      "request": "02 4E 00"
+    }
+  ]
+}

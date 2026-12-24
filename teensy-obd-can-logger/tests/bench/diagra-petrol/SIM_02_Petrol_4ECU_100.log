@@ -1,0 +1,3040 @@
+DiagRA D   Version 26.7.2+65868
+Synthetic SkiDrive petrol bench fixture
+00011
+
+
+Windows 11
+
+Date:             12/15/2026, 12:00:00 pm
+Protocol-ID:      4
+Protocol-Name:    ISO 15765-4 (CAN)
+                  Send CAN frames activated
+Interface:        Lite XS
+
+XtdMask = 1FFFFFFF
+XtdCode = 00000000
+StdMask = 7F8
+StdCode = 7E8
+
+InterfaceType:    2
+Address:          0
+PortNumber:       0
+BoardCode:        29;31
+ShortBoardName:   ATXS
+LongBoardName:    Lite XS;Lite XS IP
+
+    100  Connecting...
+TX-CAN:  Std: 7DF   Time:    100   Len:  8   02 01 00 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:    105   Len:  8   06 41 00 C8 98 88 03 00
+    105  ECU 0 detected, Identifier 7E8
+    105  Mode 1, PID 00
+    100  TX:  7DF   Len:   2   01 00
+    105  RX:  7E8   Len:   6   41 00 C8 98 88 03
+
+RX-CAN:  Std: 7E9   Time:    108   Len:  8   06 41 00 C4 5C 41 01 00
+    108  ECU 1 detected, Identifier 7E9
+    108  Mode 1, PID 00
+    100  TX:  7DF   Len:   2   01 00
+    108  RX:  7E9   Len:   6   41 00 C4 5C 41 01
+
+RX-CAN:  Std: 7EA   Time:    111   Len:  8   06 41 00 E2 3A 20 81 00
+    111  ECU 2 detected, Identifier 7EA
+    111  Mode 1, PID 00
+    100  TX:  7DF   Len:   2   01 00
+    111  RX:  7EA   Len:   6   41 00 E2 3A 20 81
+
+RX-CAN:  Std: 7EB   Time:    114   Len:  8   06 41 00 D1 19 10 11 00
+    114  ECU 3 detected, Identifier 7EB
+    114  Mode 1, PID 00
+    100  TX:  7DF   Len:   2   01 00
+    114  RX:  7EB   Len:   6   41 00 D1 19 10 11
+
+TX-CAN:  Std: 7DF   Time:    200   Len:  8   02 01 20 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:    205   Len:  8   06 41 20 00 04 40 05 00
+    205  Mode 1, PID 20
+    200  TX:  7DF   Len:   2   01 20
+    205  RX:  7E8   Len:   6   41 20 00 04 40 05
+
+RX-CAN:  Std: 7E9   Time:    208   Len:  8   06 41 20 80 02 20 03 00
+    208  Mode 1, PID 20
+    200  TX:  7DF   Len:   2   01 20
+    208  RX:  7E9   Len:   6   41 20 80 02 20 03
+
+RX-CAN:  Std: 7EA   Time:    211   Len:  8   06 41 20 00 11 00 11 00
+    211  Mode 1, PID 20
+    200  TX:  7DF   Len:   2   01 20
+    211  RX:  7EA   Len:   6   41 20 00 11 00 11
+
+RX-CAN:  Std: 7EB   Time:    214   Len:  8   06 41 20 00 08 80 09 00
+    214  Mode 1, PID 20
+    200  TX:  7DF   Len:   2   01 20
+    214  RX:  7EB   Len:   6   41 20 00 08 80 09
+
+TX-CAN:  Std: 7DF   Time:    300   Len:  8   02 01 40 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:    305   Len:  8   06 41 40 11 10 00 00 00
+    305  Mode 1, PID 40
+    300  TX:  7DF   Len:   2   01 40
+    305  RX:  7E8   Len:   6   41 40 11 10 00 00
+
+RX-CAN:  Std: 7E9   Time:    308   Len:  8   06 41 40 08 88 00 00 00
+    308  Mode 1, PID 40
+    300  TX:  7DF   Len:   2   01 40
+    308  RX:  7E9   Len:   6   41 40 08 88 00 00
+
+RX-CAN:  Std: 7EA   Time:    311   Len:  8   06 41 40 44 44 00 00 00
+    311  Mode 1, PID 40
+    300  TX:  7DF   Len:   2   01 40
+    311  RX:  7EA   Len:   6   41 40 44 44 00 00
+
+RX-CAN:  Std: 7EB   Time:    314   Len:  8   06 41 40 22 20 00 00 00
+    314  Mode 1, PID 40
+    300  TX:  7DF   Len:   2   01 40
+    314  RX:  7EB   Len:   6   41 40 22 20 00 00
+
+TX-CAN:  Std: 7DF   Time:    400   Len:  8   03 02 00 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:    405   Len:  8   07 42 00 00 62 3A 20 81
+    405  Mode 2, PID 00, Frame 0
+    400  TX:  7DF   Len:   3   02 00 00
+    405  RX:  7E8   Len:   7   42 00 00 62 3A 20 81
+
+RX-CAN:  Std: 7E9   Time:    408   Len:  8   07 42 00 00 51 19 10 03
+    408  Mode 2, PID 00, Frame 0
+    400  TX:  7DF   Len:   3   02 00 00
+    408  RX:  7E9   Len:   7   42 00 00 51 19 10 03
+
+RX-CAN:  Std: 7EA   Time:    411   Len:  8   07 42 00 00 48 98 88 01
+    411  Mode 2, PID 00, Frame 0
+    400  TX:  7DF   Len:   3   02 00 00
+    411  RX:  7EA   Len:   7   42 00 00 48 98 88 01
+
+RX-CAN:  Std: 7EB   Time:    414   Len:  8   07 42 00 00 44 5C 41 01
+    414  Mode 2, PID 00, Frame 0
+    400  TX:  7DF   Len:   3   02 00 00
+    414  RX:  7EB   Len:   7   42 00 00 44 5C 41 01
+
+TX-CAN:  Std: 7DF   Time:    500   Len:  8   03 02 02 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:    505   Len:  8   05 42 02 00 03 01 00 00
+    505  Mode 2, PID 02, Frame 0
+    500  TX:  7DF   Len:   3   02 02 00
+    505  RX:  7E8   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7E9   Time:    508   Len:  8   05 42 02 00 03 01 00 00
+    508  Mode 2, PID 02, Frame 0
+    500  TX:  7DF   Len:   3   02 02 00
+    508  RX:  7E9   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7EA   Time:    511   Len:  8   05 42 02 00 03 01 00 00
+    511  Mode 2, PID 02, Frame 0
+    500  TX:  7DF   Len:   3   02 02 00
+    511  RX:  7EA   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7EB   Time:    514   Len:  8   05 42 02 00 03 01 00 00
+    514  Mode 2, PID 02, Frame 0
+    500  TX:  7DF   Len:   3   02 02 00
+    514  RX:  7EB   Len:   5   42 02 00 03 01
+
+TX-CAN:  Std: 7DF   Time:    600   Len:  8   03 02 20 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:    605   Len:  8   07 42 20 00 00 08 80 09
+    605  Mode 2, PID 20, Frame 0
+    600  TX:  7DF   Len:   3   02 20 00
+    605  RX:  7E8   Len:   7   42 20 00 00 08 80 09
+
+RX-CAN:  Std: 7E9   Time:    608   Len:  8   07 42 20 00 00 04 40 05
+    608  Mode 2, PID 20, Frame 0
+    600  TX:  7DF   Len:   3   02 20 00
+    608  RX:  7E9   Len:   7   42 20 00 00 04 40 05
+
+RX-CAN:  Std: 7EA   Time:    611   Len:  8   07 42 20 00 80 02 20 03
+    611  Mode 2, PID 20, Frame 0
+    600  TX:  7DF   Len:   3   02 20 00
+    611  RX:  7EA   Len:   7   42 20 00 80 02 20 03
+
+RX-CAN:  Std: 7EB   Time:    614   Len:  8   07 42 20 00 00 11 00 11
+    614  Mode 2, PID 20, Frame 0
+    600  TX:  7DF   Len:   3   02 20 00
+    614  RX:  7EB   Len:   7   42 20 00 00 11 00 11
+
+TX-CAN:  Std: 7DF   Time:    700   Len:  8   03 02 40 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:    705   Len:  8   07 42 40 00 22 20 00 00
+    705  Mode 2, PID 40, Frame 0
+    700  TX:  7DF   Len:   3   02 40 00
+    705  RX:  7E8   Len:   7   42 40 00 22 20 00 00
+
+RX-CAN:  Std: 7E9   Time:    708   Len:  8   07 42 40 00 11 10 00 00
+    708  Mode 2, PID 40, Frame 0
+    700  TX:  7DF   Len:   3   02 40 00
+    708  RX:  7E9   Len:   7   42 40 00 11 10 00 00
+
+RX-CAN:  Std: 7EA   Time:    711   Len:  8   07 42 40 00 08 88 00 00
+    711  Mode 2, PID 40, Frame 0
+    700  TX:  7DF   Len:   3   02 40 00
+    711  RX:  7EA   Len:   7   42 40 00 08 88 00 00
+
+RX-CAN:  Std: 7EB   Time:    714   Len:  8   07 42 40 00 44 44 00 00
+    714  Mode 2, PID 40, Frame 0
+    700  TX:  7DF   Len:   3   02 40 00
+    714  RX:  7EB   Len:   7   42 40 00 44 44 00 00
+
+TX-CAN:  Std: 7DF   Time:    800   Len:  8   02 06 00 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:    805   Len:  8   06 46 00 00 00 00 00 00
+    805  Mode 6, PID 00
+    800  TX:  7DF   Len:   2   06 00
+    805  RX:  7E8   Len:   6   46 00 00 00 00 00
+
+RX-CAN:  Std: 7E9   Time:    808   Len:  8   06 46 00 00 00 00 00 00
+    808  Mode 6, PID 00
+    800  TX:  7DF   Len:   2   06 00
+    808  RX:  7E9   Len:   6   46 00 00 00 00 00
+
+RX-CAN:  Std: 7EA   Time:    811   Len:  8   06 46 00 00 00 00 00 00
+    811  Mode 6, PID 00
+    800  TX:  7DF   Len:   2   06 00
+    811  RX:  7EA   Len:   6   46 00 00 00 00 00
+
+RX-CAN:  Std: 7EB   Time:    814   Len:  8   06 46 00 00 00 00 00 00
+    814  Mode 6, PID 00
+    800  TX:  7DF   Len:   2   06 00
+    814  RX:  7EB   Len:   6   46 00 00 00 00 00
+
+TX-CAN:  Std: 7DF   Time:    900   Len:  8   02 09 00 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:    905   Len:  8   06 49 00 00 00 00 00 00
+    905  Mode 9, PID 00
+    900  TX:  7DF   Len:   2   09 00
+    905  RX:  7E8   Len:   6   49 00 00 00 00 00
+
+RX-CAN:  Std: 7E9   Time:    908   Len:  8   06 49 00 00 00 00 00 00
+    908  Mode 9, PID 00
+    900  TX:  7DF   Len:   2   09 00
+    908  RX:  7E9   Len:   6   49 00 00 00 00 00
+
+RX-CAN:  Std: 7EA   Time:    911   Len:  8   06 49 00 00 00 00 00 00
+    911  Mode 9, PID 00
+    900  TX:  7DF   Len:   2   09 00
+    911  RX:  7EA   Len:   6   49 00 00 00 00 00
+
+RX-CAN:  Std: 7EB   Time:    914   Len:  8   06 49 00 00 00 00 00 00
+    914  Mode 9, PID 00
+    900  TX:  7DF   Len:   2   09 00
+    914  RX:  7EB   Len:   6   49 00 00 00 00 00
+
+TX-CAN:  Std: 7DF   Time:   1000   Len:  8   02 01 01 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   1005   Len:  8   06 41 01 01 87 07 00 00
+   1005  Mode 1, PID 01
+   1000  TX:  7DF   Len:   2   01 01
+   1005  RX:  7E8   Len:   6   41 01 01 87 07 00
+
+RX-CAN:  Std: 7E9   Time:   1008   Len:  8   06 41 01 01 87 07 00 00
+   1008  Mode 1, PID 01
+   1000  TX:  7DF   Len:   2   01 01
+   1008  RX:  7E9   Len:   6   41 01 01 87 07 00
+
+RX-CAN:  Std: 7EA   Time:   1011   Len:  8   06 41 01 01 87 07 00 00
+   1011  Mode 1, PID 01
+   1000  TX:  7DF   Len:   2   01 01
+   1011  RX:  7EA   Len:   6   41 01 01 87 07 00
+
+RX-CAN:  Std: 7EB   Time:   1014   Len:  8   06 41 01 01 87 07 00 00
+   1014  Mode 1, PID 01
+   1000  TX:  7DF   Len:   2   01 01
+   1014  RX:  7EB   Len:   6   41 01 01 87 07 00
+
+TX-CAN:  Std: 7DF   Time:   1100   Len:  8   02 01 02 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   1105   Len:  8   04 41 02 03 01 00 00 00
+   1105  Mode 1, PID 02
+   1100  TX:  7DF   Len:   2   01 02
+   1105  RX:  7E8   Len:   4   41 02 03 01
+
+RX-CAN:  Std: 7E9   Time:   1108   Len:  8   04 41 02 03 01 00 00 00
+   1108  Mode 1, PID 02
+   1100  TX:  7DF   Len:   2   01 02
+   1108  RX:  7E9   Len:   4   41 02 03 01
+
+RX-CAN:  Std: 7EA   Time:   1111   Len:  8   04 41 02 03 01 00 00 00
+   1111  Mode 1, PID 02
+   1100  TX:  7DF   Len:   2   01 02
+   1111  RX:  7EA   Len:   4   41 02 03 01
+
+RX-CAN:  Std: 7EB   Time:   1114   Len:  8   04 41 02 03 01 00 00 00
+   1114  Mode 1, PID 02
+   1100  TX:  7DF   Len:   2   01 02
+   1114  RX:  7EB   Len:   4   41 02 03 01
+
+TX-CAN:  Std: 7DF   Time:   1200   Len:  8   02 01 03 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   1211   Len:  8   04 41 03 02 00 00 00 00
+   1211  Mode 1, PID 03
+   1200  TX:  7DF   Len:   2   01 03
+   1211  RX:  7EA   Len:   4   41 03 02 00
+
+TX-CAN:  Std: 7DF   Time:   1300   Len:  8   02 01 04 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   1314   Len:  8   03 41 04 1E 00 00 00 00
+   1314  Mode 1, PID 04
+   1300  TX:  7DF   Len:   2   01 04
+   1314  RX:  7EB   Len:   3   41 04 1E
+
+TX-CAN:  Std: 7DF   Time:   1400   Len:  8   02 01 05 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   1405   Len:  8   03 41 05 78 00 00 00 00
+   1405  Mode 1, PID 05
+   1400  TX:  7DF   Len:   2   01 05
+   1405  RX:  7E8   Len:   3   41 05 78
+
+TX-CAN:  Std: 7DF   Time:   1500   Len:  8   02 01 06 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   1508   Len:  8   03 41 06 80 00 00 00 00
+   1508  Mode 1, PID 06
+   1500  TX:  7DF   Len:   2   01 06
+   1508  RX:  7E9   Len:   3   41 06 80
+
+TX-CAN:  Std: 7DF   Time:   1600   Len:  8   02 01 07 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   1611   Len:  8   03 41 07 7F 00 00 00 00
+   1611  Mode 1, PID 07
+   1600  TX:  7DF   Len:   2   01 07
+   1611  RX:  7EA   Len:   3   41 07 7F
+
+TX-CAN:  Std: 7DF   Time:   1700   Len:  8   02 01 08 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   1714   Len:  8   03 41 08 81 00 00 00 00
+   1714  Mode 1, PID 08
+   1700  TX:  7DF   Len:   2   01 08
+   1714  RX:  7EB   Len:   3   41 08 81
+
+TX-CAN:  Std: 7DF   Time:   1800   Len:  8   02 01 09 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   1805   Len:  8   03 41 09 80 00 00 00 00
+   1805  Mode 1, PID 09
+   1800  TX:  7DF   Len:   2   01 09
+   1805  RX:  7E8   Len:   3   41 09 80
+
+TX-CAN:  Std: 7DF   Time:   1900   Len:  8   02 01 0A 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   1908   Len:  8   03 41 0A 64 00 00 00 00
+   1908  Mode 1, PID 0A
+   1900  TX:  7DF   Len:   2   01 0A
+   1908  RX:  7E9   Len:   3   41 0A 64
+
+TX-CAN:  Std: 7DF   Time:   2000   Len:  8   02 01 0B 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   2011   Len:  8   03 41 0B 24 00 00 00 00
+   2011  Mode 1, PID 0B
+   2000  TX:  7DF   Len:   2   01 0B
+   2011  RX:  7EA   Len:   3   41 0B 24
+
+TX-CAN:  Std: 7DF   Time:   2100   Len:  8   02 01 0C 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   2105   Len:  8   04 41 0C 0C 80 00 00 00
+   2105  Mode 1, PID 0C
+   2100  TX:  7DF   Len:   2   01 0C
+   2105  RX:  7E8   Len:   4   41 0C 0C 80
+
+RX-CAN:  Std: 7E9   Time:   2108   Len:  8   04 41 0C 0C 80 00 00 00
+   2108  Mode 1, PID 0C
+   2100  TX:  7DF   Len:   2   01 0C
+   2108  RX:  7E9   Len:   4   41 0C 0C 80
+
+RX-CAN:  Std: 7EA   Time:   2111   Len:  8   04 41 0C 0C 80 00 00 00
+   2111  Mode 1, PID 0C
+   2100  TX:  7DF   Len:   2   01 0C
+   2111  RX:  7EA   Len:   4   41 0C 0C 80
+
+RX-CAN:  Std: 7EB   Time:   2114   Len:  8   04 41 0C 0C 80 00 00 00
+   2114  Mode 1, PID 0C
+   2100  TX:  7DF   Len:   2   01 0C
+   2114  RX:  7EB   Len:   4   41 0C 0C 80
+
+TX-CAN:  Std: 7DF   Time:   2200   Len:  8   02 01 0D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   2205   Len:  8   03 41 0D 00 00 00 00 00
+   2205  Mode 1, PID 0D
+   2200  TX:  7DF   Len:   2   01 0D
+   2205  RX:  7E8   Len:   3   41 0D 00
+
+RX-CAN:  Std: 7E9   Time:   2208   Len:  8   03 41 0D 00 00 00 00 00
+   2208  Mode 1, PID 0D
+   2200  TX:  7DF   Len:   2   01 0D
+   2208  RX:  7E9   Len:   3   41 0D 00
+
+RX-CAN:  Std: 7EA   Time:   2211   Len:  8   03 41 0D 00 00 00 00 00
+   2211  Mode 1, PID 0D
+   2200  TX:  7DF   Len:   2   01 0D
+   2211  RX:  7EA   Len:   3   41 0D 00
+
+RX-CAN:  Std: 7EB   Time:   2214   Len:  8   03 41 0D 00 00 00 00 00
+   2214  Mode 1, PID 0D
+   2200  TX:  7DF   Len:   2   01 0D
+   2214  RX:  7EB   Len:   3   41 0D 00
+
+TX-CAN:  Std: 7DF   Time:   2300   Len:  8   02 01 0E 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   2308   Len:  8   03 41 0E 94 00 00 00 00
+   2308  Mode 1, PID 0E
+   2300  TX:  7DF   Len:   2   01 0E
+   2308  RX:  7E9   Len:   3   41 0E 94
+
+TX-CAN:  Std: 7DF   Time:   2400   Len:  8   02 01 0F 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   2411   Len:  8   03 41 0F 41 00 00 00 00
+   2411  Mode 1, PID 0F
+   2400  TX:  7DF   Len:   2   01 0F
+   2411  RX:  7EA   Len:   3   41 0F 41
+
+TX-CAN:  Std: 7DF   Time:   2500   Len:  8   02 01 10 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   2514   Len:  8   04 41 10 01 90 00 00 00
+   2514  Mode 1, PID 10
+   2500  TX:  7DF   Len:   2   01 10
+   2514  RX:  7EB   Len:   4   41 10 01 90
+
+TX-CAN:  Std: 7DF   Time:   2600   Len:  8   02 01 11 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   2605   Len:  8   03 41 11 1F 00 00 00 00
+   2605  Mode 1, PID 11
+   2600  TX:  7DF   Len:   2   01 11
+   2605  RX:  7E8   Len:   3   41 11 1F
+
+TX-CAN:  Std: 7DF   Time:   2700   Len:  8   02 01 12 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   2708   Len:  8   03 41 12 01 00 00 00 00
+   2708  Mode 1, PID 12
+   2700  TX:  7DF   Len:   2   01 12
+   2708  RX:  7E9   Len:   3   41 12 01
+
+TX-CAN:  Std: 7DF   Time:   2800   Len:  8   02 01 13 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   2811   Len:  8   03 41 13 33 00 00 00 00
+   2811  Mode 1, PID 13
+   2800  TX:  7DF   Len:   2   01 13
+   2811  RX:  7EA   Len:   3   41 13 33
+
+TX-CAN:  Std: 7DF   Time:   2900   Len:  8   02 01 14 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   2914   Len:  8   04 41 14 90 80 00 00 00
+   2914  Mode 1, PID 14
+   2900  TX:  7DF   Len:   2   01 14
+   2914  RX:  7EB   Len:   4   41 14 90 80
+
+TX-CAN:  Std: 7DF   Time:   3000   Len:  8   02 01 15 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   3005   Len:  8   04 41 15 85 80 00 00 00
+   3005  Mode 1, PID 15
+   3000  TX:  7DF   Len:   2   01 15
+   3005  RX:  7E8   Len:   4   41 15 85 80
+
+TX-CAN:  Std: 7DF   Time:   3100   Len:  8   02 01 18 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   3108   Len:  8   04 41 18 90 80 00 00 00
+   3108  Mode 1, PID 18
+   3100  TX:  7DF   Len:   2   01 18
+   3108  RX:  7E9   Len:   4   41 18 90 80
+
+TX-CAN:  Std: 7DF   Time:   3200   Len:  8   02 01 19 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   3211   Len:  8   04 41 19 85 80 00 00 00
+   3211  Mode 1, PID 19
+   3200  TX:  7DF   Len:   2   01 19
+   3211  RX:  7EA   Len:   4   41 19 85 80
+
+TX-CAN:  Std: 7DF   Time:   3300   Len:  8   02 01 1C 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   3314   Len:  8   03 41 1C 06 00 00 00 00
+   3314  Mode 1, PID 1C
+   3300  TX:  7DF   Len:   2   01 1C
+   3314  RX:  7EB   Len:   3   41 1C 06
+
+TX-CAN:  Std: 7DF   Time:   3400   Len:  8   02 01 1F 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   3405   Len:  8   04 41 1F 01 2C 00 00 00
+   3405  Mode 1, PID 1F
+   3400  TX:  7DF   Len:   2   01 1F
+   3405  RX:  7E8   Len:   4   41 1F 01 2C
+
+TX-CAN:  Std: 7DF   Time:   3500   Len:  8   02 01 21 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   3508   Len:  8   04 41 21 00 02 00 00 00
+   3508  Mode 1, PID 21
+   3500  TX:  7DF   Len:   2   01 21
+   3508  RX:  7E9   Len:   4   41 21 00 02
+
+TX-CAN:  Std: 7DF   Time:   3600   Len:  8   02 01 2C 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   3611   Len:  8   03 41 2C 00 00 00 00 00
+   3611  Mode 1, PID 2C
+   3600  TX:  7DF   Len:   2   01 2C
+   3611  RX:  7EA   Len:   3   41 2C 00
+
+TX-CAN:  Std: 7DF   Time:   3700   Len:  8   02 01 2D 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   3714   Len:  8   03 41 2D 80 00 00 00 00
+   3714  Mode 1, PID 2D
+   3700  TX:  7DF   Len:   2   01 2D
+   3714  RX:  7EB   Len:   3   41 2D 80
+
+TX-CAN:  Std: 7DF   Time:   3800   Len:  8   02 01 2E 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   3805   Len:  8   03 41 2E 10 00 00 00 00
+   3805  Mode 1, PID 2E
+   3800  TX:  7DF   Len:   2   01 2E
+   3805  RX:  7E8   Len:   3   41 2E 10
+
+TX-CAN:  Std: 7DF   Time:   3900   Len:  8   02 01 2F 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   3908   Len:  8   03 41 2F A0 00 00 00 00
+   3908  Mode 1, PID 2F
+   3900  TX:  7DF   Len:   2   01 2F
+   3908  RX:  7E9   Len:   3   41 2F A0
+
+TX-CAN:  Std: 7DF   Time:   4000   Len:  8   02 01 30 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   4011   Len:  8   03 41 30 00 00 00 00 00
+   4011  Mode 1, PID 30
+   4000  TX:  7DF   Len:   2   01 30
+   4011  RX:  7EA   Len:   3   41 30 00
+
+TX-CAN:  Std: 7DF   Time:   4100   Len:  8   02 01 31 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   4114   Len:  8   04 41 31 00 10 00 00 00
+   4114  Mode 1, PID 31
+   4100  TX:  7DF   Len:   2   01 31
+   4114  RX:  7EB   Len:   4   41 31 00 10
+
+TX-CAN:  Std: 7DF   Time:   4200   Len:  8   02 01 32 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   4205   Len:  8   04 41 32 00 00 00 00 00
+   4205  Mode 1, PID 32
+   4200  TX:  7DF   Len:   2   01 32
+   4205  RX:  7E8   Len:   4   41 32 00 00
+
+TX-CAN:  Std: 7DF   Time:   4300   Len:  8   02 01 33 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   4308   Len:  8   03 41 33 64 00 00 00 00
+   4308  Mode 1, PID 33
+   4300  TX:  7DF   Len:   2   01 33
+   4308  RX:  7E9   Len:   3   41 33 64
+
+TX-CAN:  Std: 7DF   Time:   4400   Len:  8   02 01 3C 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   4411   Len:  8   04 41 3C 17 70 00 00 00
+   4411  Mode 1, PID 3C
+   4400  TX:  7DF   Len:   2   01 3C
+   4411  RX:  7EA   Len:   4   41 3C 17 70
+
+TX-CAN:  Std: 7DF   Time:   4500   Len:  8   02 01 3D 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   4514   Len:  8   04 41 3D 17 70 00 00 00
+   4514  Mode 1, PID 3D
+   4500  TX:  7DF   Len:   2   01 3D
+   4514  RX:  7EB   Len:   4   41 3D 17 70
+
+TX-CAN:  Std: 7DF   Time:   4600   Len:  8   02 01 3E 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   4605   Len:  8   04 41 3E 17 00 00 00 00
+   4605  Mode 1, PID 3E
+   4600  TX:  7DF   Len:   2   01 3E
+   4605  RX:  7E8   Len:   4   41 3E 17 00
+
+TX-CAN:  Std: 7DF   Time:   4700   Len:  8   02 01 3F 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   4708   Len:  8   04 41 3F 17 00 00 00 00
+   4708  Mode 1, PID 3F
+   4700  TX:  7DF   Len:   2   01 3F
+   4708  RX:  7E9   Len:   4   41 3F 17 00
+
+TX-CAN:  Std: 7DF   Time:   4800   Len:  8   02 01 42 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   4811   Len:  8   04 41 42 36 B0 00 00 00
+   4811  Mode 1, PID 42
+   4800  TX:  7DF   Len:   2   01 42
+   4811  RX:  7EA   Len:   4   41 42 36 B0
+
+TX-CAN:  Std: 7DF   Time:   4900   Len:  8   02 01 43 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   4914   Len:  8   04 41 43 00 32 00 00 00
+   4914  Mode 1, PID 43
+   4900  TX:  7DF   Len:   2   01 43
+   4914  RX:  7EB   Len:   4   41 43 00 32
+
+TX-CAN:  Std: 7DF   Time:   5000   Len:  8   02 01 44 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   5005   Len:  8   04 41 44 80 00 00 00 00
+   5005  Mode 1, PID 44
+   5000  TX:  7DF   Len:   2   01 44
+   5005  RX:  7E8   Len:   4   41 44 80 00
+
+TX-CAN:  Std: 7DF   Time:   5100   Len:  8   02 01 45 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   5108   Len:  8   03 41 45 15 00 00 00 00
+   5108  Mode 1, PID 45
+   5100  TX:  7DF   Len:   2   01 45
+   5108  RX:  7E9   Len:   3   41 45 15
+
+TX-CAN:  Std: 7DF   Time:   5200   Len:  8   02 01 46 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   5211   Len:  8   03 41 46 41 00 00 00 00
+   5211  Mode 1, PID 46
+   5200  TX:  7DF   Len:   2   01 46
+   5211  RX:  7EA   Len:   3   41 46 41
+
+TX-CAN:  Std: 7DF   Time:   5300   Len:  8   02 01 47 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   5314   Len:  8   03 41 47 25 00 00 00 00
+   5314  Mode 1, PID 47
+   5300  TX:  7DF   Len:   2   01 47
+   5314  RX:  7EB   Len:   3   41 47 25
+
+TX-CAN:  Std: 7DF   Time:   5400   Len:  8   02 01 48 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   5405   Len:  8   03 41 48 25 00 00 00 00
+   5405  Mode 1, PID 48
+   5400  TX:  7DF   Len:   2   01 48
+   5405  RX:  7E8   Len:   3   41 48 25
+
+TX-CAN:  Std: 7DF   Time:   5500   Len:  8   02 01 49 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   5508   Len:  8   03 41 49 20 00 00 00 00
+   5508  Mode 1, PID 49
+   5500  TX:  7DF   Len:   2   01 49
+   5508  RX:  7E9   Len:   3   41 49 20
+
+TX-CAN:  Std: 7DF   Time:   5600   Len:  8   02 01 4A 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   5611   Len:  8   03 41 4A 20 00 00 00 00
+   5611  Mode 1, PID 4A
+   5600  TX:  7DF   Len:   2   01 4A
+   5611  RX:  7EA   Len:   3   41 4A 20
+
+TX-CAN:  Std: 7DF   Time:   5700   Len:  8   02 01 4B 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   5714   Len:  8   03 41 4B 20 00 00 00 00
+   5714  Mode 1, PID 4B
+   5700  TX:  7DF   Len:   2   01 4B
+   5714  RX:  7EB   Len:   3   41 4B 20
+
+TX-CAN:  Std: 7DF   Time:   5800   Len:  8   02 01 4C 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   5805   Len:  8   03 41 4C 22 00 00 00 00
+   5805  Mode 1, PID 4C
+   5800  TX:  7DF   Len:   2   01 4C
+   5805  RX:  7E8   Len:   3   41 4C 22
+
+TX-CAN:  Std: 7DF   Time:   5900   Len:  8   02 01 4D 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   5908   Len:  8   04 41 4D 00 05 00 00 00
+   5908  Mode 1, PID 4D
+   5900  TX:  7DF   Len:   2   01 4D
+   5908  RX:  7E9   Len:   4   41 4D 00 05
+
+TX-CAN:  Std: 7DF   Time:   6000   Len:  8   02 01 4E 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   6011   Len:  8   04 41 4E 00 10 00 00 00
+   6011  Mode 1, PID 4E
+   6000  TX:  7DF   Len:   2   01 4E
+   6011  RX:  7EA   Len:   4   41 4E 00 10
+
+TX-CAN:  Std: 7DF   Time:   6100   Len:  8   03 02 02 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   6105   Len:  8   05 42 02 00 03 01 00 00
+   6105  Mode 2, PID 02, Frame 0
+   6100  TX:  7DF   Len:   3   02 02 00
+   6105  RX:  7E8   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7E9   Time:   6108   Len:  8   05 42 02 00 03 01 00 00
+   6108  Mode 2, PID 02, Frame 0
+   6100  TX:  7DF   Len:   3   02 02 00
+   6108  RX:  7E9   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7EA   Time:   6111   Len:  8   05 42 02 00 03 01 00 00
+   6111  Mode 2, PID 02, Frame 0
+   6100  TX:  7DF   Len:   3   02 02 00
+   6111  RX:  7EA   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7EB   Time:   6114   Len:  8   05 42 02 00 03 01 00 00
+   6114  Mode 2, PID 02, Frame 0
+   6100  TX:  7DF   Len:   3   02 02 00
+   6114  RX:  7EB   Len:   5   42 02 00 03 01
+
+TX-CAN:  Std: 7DF   Time:   6200   Len:  8   03 02 03 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   6205   Len:  8   05 42 03 00 02 00 00 00
+   6205  Mode 2, PID 03, Frame 0
+   6200  TX:  7DF   Len:   3   02 03 00
+   6205  RX:  7E8   Len:   5   42 03 00 02 00
+
+TX-CAN:  Std: 7DF   Time:   6300   Len:  8   03 02 04 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   6308   Len:  8   04 42 04 00 41 00 00 00
+   6308  Mode 2, PID 04, Frame 0
+   6300  TX:  7DF   Len:   3   02 04 00
+   6308  RX:  7E9   Len:   4   42 04 00 41
+
+TX-CAN:  Std: 7DF   Time:   6400   Len:  8   03 02 05 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   6411   Len:  8   04 42 05 00 7B 00 00 00
+   6411  Mode 2, PID 05, Frame 0
+   6400  TX:  7DF   Len:   3   02 05 00
+   6411  RX:  7EA   Len:   4   42 05 00 7B
+
+TX-CAN:  Std: 7DF   Time:   6500   Len:  8   03 02 06 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   6514   Len:  8   04 42 06 00 80 00 00 00
+   6514  Mode 2, PID 06, Frame 0
+   6500  TX:  7DF   Len:   3   02 06 00
+   6514  RX:  7EB   Len:   4   42 06 00 80
+
+TX-CAN:  Std: 7DF   Time:   6600   Len:  8   03 02 07 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   6605   Len:  8   04 42 07 00 7F 00 00 00
+   6605  Mode 2, PID 07, Frame 0
+   6600  TX:  7DF   Len:   3   02 07 00
+   6605  RX:  7E8   Len:   4   42 07 00 7F
+
+TX-CAN:  Std: 7DF   Time:   6700   Len:  8   03 02 08 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   6708   Len:  8   04 42 08 00 81 00 00 00
+   6708  Mode 2, PID 08, Frame 0
+   6700  TX:  7DF   Len:   3   02 08 00
+   6708  RX:  7E9   Len:   4   42 08 00 81
+
+TX-CAN:  Std: 7DF   Time:   6800   Len:  8   03 02 09 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   6811   Len:  8   04 42 09 00 80 00 00 00
+   6811  Mode 2, PID 09, Frame 0
+   6800  TX:  7DF   Len:   3   02 09 00
+   6811  RX:  7EA   Len:   4   42 09 00 80
+
+TX-CAN:  Std: 7DF   Time:   6900   Len:  8   03 02 0A 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   6914   Len:  8   04 42 0A 00 64 00 00 00
+   6914  Mode 2, PID 0A, Frame 0
+   6900  TX:  7DF   Len:   3   02 0A 00
+   6914  RX:  7EB   Len:   4   42 0A 00 64
+
+TX-CAN:  Std: 7DF   Time:   7000   Len:  8   03 02 0B 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   7005   Len:  8   04 42 0B 00 24 00 00 00
+   7005  Mode 2, PID 0B, Frame 0
+   7000  TX:  7DF   Len:   3   02 0B 00
+   7005  RX:  7E8   Len:   4   42 0B 00 24
+
+TX-CAN:  Std: 7DF   Time:   7100   Len:  8   03 02 0C 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   7105   Len:  8   05 42 0C 00 19 00 00 00
+   7105  Mode 2, PID 0C, Frame 0
+   7100  TX:  7DF   Len:   3   02 0C 00
+   7105  RX:  7E8   Len:   5   42 0C 00 19 00
+
+RX-CAN:  Std: 7E9   Time:   7108   Len:  8   05 42 0C 00 19 00 00 00
+   7108  Mode 2, PID 0C, Frame 0
+   7100  TX:  7DF   Len:   3   02 0C 00
+   7108  RX:  7E9   Len:   5   42 0C 00 19 00
+
+RX-CAN:  Std: 7EA   Time:   7111   Len:  8   05 42 0C 00 19 00 00 00
+   7111  Mode 2, PID 0C, Frame 0
+   7100  TX:  7DF   Len:   3   02 0C 00
+   7111  RX:  7EA   Len:   5   42 0C 00 19 00
+
+RX-CAN:  Std: 7EB   Time:   7114   Len:  8   05 42 0C 00 19 00 00 00
+   7114  Mode 2, PID 0C, Frame 0
+   7100  TX:  7DF   Len:   3   02 0C 00
+   7114  RX:  7EB   Len:   5   42 0C 00 19 00
+
+TX-CAN:  Std: 7DF   Time:   7200   Len:  8   03 02 0D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   7205   Len:  8   04 42 0D 00 19 00 00 00
+   7205  Mode 2, PID 0D, Frame 0
+   7200  TX:  7DF   Len:   3   02 0D 00
+   7205  RX:  7E8   Len:   4   42 0D 00 19
+
+RX-CAN:  Std: 7E9   Time:   7208   Len:  8   04 42 0D 00 19 00 00 00
+   7208  Mode 2, PID 0D, Frame 0
+   7200  TX:  7DF   Len:   3   02 0D 00
+   7208  RX:  7E9   Len:   4   42 0D 00 19
+
+RX-CAN:  Std: 7EA   Time:   7211   Len:  8   04 42 0D 00 19 00 00 00
+   7211  Mode 2, PID 0D, Frame 0
+   7200  TX:  7DF   Len:   3   02 0D 00
+   7211  RX:  7EA   Len:   4   42 0D 00 19
+
+RX-CAN:  Std: 7EB   Time:   7214   Len:  8   04 42 0D 00 19 00 00 00
+   7214  Mode 2, PID 0D, Frame 0
+   7200  TX:  7DF   Len:   3   02 0D 00
+   7214  RX:  7EB   Len:   4   42 0D 00 19
+
+TX-CAN:  Std: 7DF   Time:   7300   Len:  8   03 02 0E 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   7314   Len:  8   04 42 0E 00 94 00 00 00
+   7314  Mode 2, PID 0E, Frame 0
+   7300  TX:  7DF   Len:   3   02 0E 00
+   7314  RX:  7EB   Len:   4   42 0E 00 94
+
+TX-CAN:  Std: 7DF   Time:   7400   Len:  8   03 02 0F 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   7405   Len:  8   04 42 0F 00 41 00 00 00
+   7405  Mode 2, PID 0F, Frame 0
+   7400  TX:  7DF   Len:   3   02 0F 00
+   7405  RX:  7E8   Len:   4   42 0F 00 41
+
+TX-CAN:  Std: 7DF   Time:   7500   Len:  8   03 02 10 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   7508   Len:  8   05 42 10 00 03 20 00 00
+   7508  Mode 2, PID 10, Frame 0
+   7500  TX:  7DF   Len:   3   02 10 00
+   7508  RX:  7E9   Len:   5   42 10 00 03 20
+
+TX-CAN:  Std: 7DF   Time:   7600   Len:  8   03 02 11 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   7611   Len:  8   04 42 11 00 30 00 00 00
+   7611  Mode 2, PID 11, Frame 0
+   7600  TX:  7DF   Len:   3   02 11 00
+   7611  RX:  7EA   Len:   4   42 11 00 30
+
+TX-CAN:  Std: 7DF   Time:   7700   Len:  8   03 02 12 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   7714   Len:  8   04 42 12 00 01 00 00 00
+   7714  Mode 2, PID 12, Frame 0
+   7700  TX:  7DF   Len:   3   02 12 00
+   7714  RX:  7EB   Len:   4   42 12 00 01
+
+TX-CAN:  Std: 7DF   Time:   7800   Len:  8   03 02 13 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   7805   Len:  8   04 42 13 00 33 00 00 00
+   7805  Mode 2, PID 13, Frame 0
+   7800  TX:  7DF   Len:   3   02 13 00
+   7805  RX:  7E8   Len:   4   42 13 00 33
+
+TX-CAN:  Std: 7DF   Time:   7900   Len:  8   03 02 14 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   7908   Len:  8   05 42 14 00 90 80 00 00
+   7908  Mode 2, PID 14, Frame 0
+   7900  TX:  7DF   Len:   3   02 14 00
+   7908  RX:  7E9   Len:   5   42 14 00 90 80
+
+TX-CAN:  Std: 7DF   Time:   8000   Len:  8   03 02 15 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   8011   Len:  8   05 42 15 00 85 80 00 00
+   8011  Mode 2, PID 15, Frame 0
+   8000  TX:  7DF   Len:   3   02 15 00
+   8011  RX:  7EA   Len:   5   42 15 00 85 80
+
+TX-CAN:  Std: 7DF   Time:   8100   Len:  8   03 02 18 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   8114   Len:  8   05 42 18 00 90 80 00 00
+   8114  Mode 2, PID 18, Frame 0
+   8100  TX:  7DF   Len:   3   02 18 00
+   8114  RX:  7EB   Len:   5   42 18 00 90 80
+
+TX-CAN:  Std: 7DF   Time:   8200   Len:  8   03 02 19 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   8205   Len:  8   05 42 19 00 85 80 00 00
+   8205  Mode 2, PID 19, Frame 0
+   8200  TX:  7DF   Len:   3   02 19 00
+   8205  RX:  7E8   Len:   5   42 19 00 85 80
+
+TX-CAN:  Std: 7DF   Time:   8300   Len:  8   03 02 1F 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   8308   Len:  8   05 42 1F 00 01 2C 00 00
+   8308  Mode 2, PID 1F, Frame 0
+   8300  TX:  7DF   Len:   3   02 1F 00
+   8308  RX:  7E9   Len:   5   42 1F 00 01 2C
+
+TX-CAN:  Std: 7DF   Time:   8400   Len:  8   03 02 21 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   8411   Len:  8   05 42 21 00 00 02 00 00
+   8411  Mode 2, PID 21, Frame 0
+   8400  TX:  7DF   Len:   3   02 21 00
+   8411  RX:  7EA   Len:   5   42 21 00 00 02
+
+TX-CAN:  Std: 7DF   Time:   8500   Len:  8   03 02 2C 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   8514   Len:  8   04 42 2C 00 00 00 00 00
+   8514  Mode 2, PID 2C, Frame 0
+   8500  TX:  7DF   Len:   3   02 2C 00
+   8514  RX:  7EB   Len:   4   42 2C 00 00
+
+TX-CAN:  Std: 7DF   Time:   8600   Len:  8   03 02 2D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   8605   Len:  8   04 42 2D 00 80 00 00 00
+   8605  Mode 2, PID 2D, Frame 0
+   8600  TX:  7DF   Len:   3   02 2D 00
+   8605  RX:  7E8   Len:   4   42 2D 00 80
+
+TX-CAN:  Std: 7DF   Time:   8700   Len:  8   03 02 2E 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   8708   Len:  8   04 42 2E 00 10 00 00 00
+   8708  Mode 2, PID 2E, Frame 0
+   8700  TX:  7DF   Len:   3   02 2E 00
+   8708  RX:  7E9   Len:   4   42 2E 00 10
+
+TX-CAN:  Std: 7DF   Time:   8800   Len:  8   03 02 2F 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   8811   Len:  8   04 42 2F 00 A0 00 00 00
+   8811  Mode 2, PID 2F, Frame 0
+   8800  TX:  7DF   Len:   3   02 2F 00
+   8811  RX:  7EA   Len:   4   42 2F 00 A0
+
+TX-CAN:  Std: 7DF   Time:   8900   Len:  8   03 02 30 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   8914   Len:  8   04 42 30 00 00 00 00 00
+   8914  Mode 2, PID 30, Frame 0
+   8900  TX:  7DF   Len:   3   02 30 00
+   8914  RX:  7EB   Len:   4   42 30 00 00
+
+TX-CAN:  Std: 7DF   Time:   9000   Len:  8   03 02 31 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   9005   Len:  8   05 42 31 00 00 10 00 00
+   9005  Mode 2, PID 31, Frame 0
+   9000  TX:  7DF   Len:   3   02 31 00
+   9005  RX:  7E8   Len:   5   42 31 00 00 10
+
+TX-CAN:  Std: 7DF   Time:   9100   Len:  8   03 02 32 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   9108   Len:  8   05 42 32 00 00 00 00 00
+   9108  Mode 2, PID 32, Frame 0
+   9100  TX:  7DF   Len:   3   02 32 00
+   9108  RX:  7E9   Len:   5   42 32 00 00 00
+
+TX-CAN:  Std: 7DF   Time:   9200   Len:  8   03 02 33 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   9211   Len:  8   04 42 33 00 64 00 00 00
+   9211  Mode 2, PID 33, Frame 0
+   9200  TX:  7DF   Len:   3   02 33 00
+   9211  RX:  7EA   Len:   4   42 33 00 64
+
+TX-CAN:  Std: 7DF   Time:   9300   Len:  8   03 02 3C 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   9314   Len:  8   05 42 3C 00 17 70 00 00
+   9314  Mode 2, PID 3C, Frame 0
+   9300  TX:  7DF   Len:   3   02 3C 00
+   9314  RX:  7EB   Len:   5   42 3C 00 17 70
+
+TX-CAN:  Std: 7DF   Time:   9400   Len:  8   03 02 3D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   9405   Len:  8   05 42 3D 00 17 70 00 00
+   9405  Mode 2, PID 3D, Frame 0
+   9400  TX:  7DF   Len:   3   02 3D 00
+   9405  RX:  7E8   Len:   5   42 3D 00 17 70
+
+TX-CAN:  Std: 7DF   Time:   9500   Len:  8   03 02 3E 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   9508   Len:  8   05 42 3E 00 17 00 00 00
+   9508  Mode 2, PID 3E, Frame 0
+   9500  TX:  7DF   Len:   3   02 3E 00
+   9508  RX:  7E9   Len:   5   42 3E 00 17 00
+
+TX-CAN:  Std: 7DF   Time:   9600   Len:  8   03 02 3F 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:   9611   Len:  8   05 42 3F 00 17 00 00 00
+   9611  Mode 2, PID 3F, Frame 0
+   9600  TX:  7DF   Len:   3   02 3F 00
+   9611  RX:  7EA   Len:   5   42 3F 00 17 00
+
+TX-CAN:  Std: 7DF   Time:   9700   Len:  8   03 02 42 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:   9714   Len:  8   05 42 42 00 36 B0 00 00
+   9714  Mode 2, PID 42, Frame 0
+   9700  TX:  7DF   Len:   3   02 42 00
+   9714  RX:  7EB   Len:   5   42 42 00 36 B0
+
+TX-CAN:  Std: 7DF   Time:   9800   Len:  8   03 02 43 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:   9805   Len:  8   05 42 43 00 00 32 00 00
+   9805  Mode 2, PID 43, Frame 0
+   9800  TX:  7DF   Len:   3   02 43 00
+   9805  RX:  7E8   Len:   5   42 43 00 00 32
+
+TX-CAN:  Std: 7DF   Time:   9900   Len:  8   03 02 44 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:   9908   Len:  8   05 42 44 00 80 00 00 00
+   9908  Mode 2, PID 44, Frame 0
+   9900  TX:  7DF   Len:   3   02 44 00
+   9908  RX:  7E9   Len:   5   42 44 00 80 00
+
+TX-CAN:  Std: 7DF   Time:  10000   Len:  8   03 02 45 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  10011   Len:  8   04 42 45 00 15 00 00 00
+  10011  Mode 2, PID 45, Frame 0
+  10000  TX:  7DF   Len:   3   02 45 00
+  10011  RX:  7EA   Len:   4   42 45 00 15
+
+TX-CAN:  Std: 7DF   Time:  10100   Len:  8   03 02 46 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  10114   Len:  8   04 42 46 00 41 00 00 00
+  10114  Mode 2, PID 46, Frame 0
+  10100  TX:  7DF   Len:   3   02 46 00
+  10114  RX:  7EB   Len:   4   42 46 00 41
+
+TX-CAN:  Std: 7DF   Time:  10200   Len:  8   03 02 47 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  10205   Len:  8   04 42 47 00 25 00 00 00
+  10205  Mode 2, PID 47, Frame 0
+  10200  TX:  7DF   Len:   3   02 47 00
+  10205  RX:  7E8   Len:   4   42 47 00 25
+
+TX-CAN:  Std: 7DF   Time:  10300   Len:  8   03 02 48 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  10308   Len:  8   04 42 48 00 25 00 00 00
+  10308  Mode 2, PID 48, Frame 0
+  10300  TX:  7DF   Len:   3   02 48 00
+  10308  RX:  7E9   Len:   4   42 48 00 25
+
+TX-CAN:  Std: 7DF   Time:  10400   Len:  8   03 02 49 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  10411   Len:  8   04 42 49 00 20 00 00 00
+  10411  Mode 2, PID 49, Frame 0
+  10400  TX:  7DF   Len:   3   02 49 00
+  10411  RX:  7EA   Len:   4   42 49 00 20
+
+TX-CAN:  Std: 7DF   Time:  10500   Len:  8   03 02 4A 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  10514   Len:  8   04 42 4A 00 20 00 00 00
+  10514  Mode 2, PID 4A, Frame 0
+  10500  TX:  7DF   Len:   3   02 4A 00
+  10514  RX:  7EB   Len:   4   42 4A 00 20
+
+TX-CAN:  Std: 7DF   Time:  10600   Len:  8   03 02 4B 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  10605   Len:  8   04 42 4B 00 20 00 00 00
+  10605  Mode 2, PID 4B, Frame 0
+  10600  TX:  7DF   Len:   3   02 4B 00
+  10605  RX:  7E8   Len:   4   42 4B 00 20
+
+TX-CAN:  Std: 7DF   Time:  10700   Len:  8   03 02 4C 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  10708   Len:  8   04 42 4C 00 22 00 00 00
+  10708  Mode 2, PID 4C, Frame 0
+  10700  TX:  7DF   Len:   3   02 4C 00
+  10708  RX:  7E9   Len:   4   42 4C 00 22
+
+TX-CAN:  Std: 7DF   Time:  10800   Len:  8   03 02 4D 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  10811   Len:  8   05 42 4D 00 00 05 00 00
+  10811  Mode 2, PID 4D, Frame 0
+  10800  TX:  7DF   Len:   3   02 4D 00
+  10811  RX:  7EA   Len:   5   42 4D 00 00 05
+
+TX-CAN:  Std: 7DF   Time:  10900   Len:  8   03 02 4E 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  10914   Len:  8   05 42 4E 00 00 10 00 00
+  10914  Mode 2, PID 4E, Frame 0
+  10900  TX:  7DF   Len:   3   02 4E 00
+  10914  RX:  7EB   Len:   5   42 4E 00 00 10
+
+TX-CAN:  Std: 7DF   Time:  11000   Len:  8   02 01 01 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  11005   Len:  8   06 41 01 01 87 07 00 00
+  11005  Mode 1, PID 01
+  11000  TX:  7DF   Len:   2   01 01
+  11005  RX:  7E8   Len:   6   41 01 01 87 07 00
+
+RX-CAN:  Std: 7E9   Time:  11008   Len:  8   06 41 01 01 87 07 00 00
+  11008  Mode 1, PID 01
+  11000  TX:  7DF   Len:   2   01 01
+  11008  RX:  7E9   Len:   6   41 01 01 87 07 00
+
+RX-CAN:  Std: 7EA   Time:  11011   Len:  8   06 41 01 01 87 07 00 00
+  11011  Mode 1, PID 01
+  11000  TX:  7DF   Len:   2   01 01
+  11011  RX:  7EA   Len:   6   41 01 01 87 07 00
+
+RX-CAN:  Std: 7EB   Time:  11014   Len:  8   06 41 01 01 87 07 00 00
+  11014  Mode 1, PID 01
+  11000  TX:  7DF   Len:   2   01 01
+  11014  RX:  7EB   Len:   6   41 01 01 87 07 00
+
+TX-CAN:  Std: 7DF   Time:  11100   Len:  8   02 01 02 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  11105   Len:  8   04 41 02 03 01 00 00 00
+  11105  Mode 1, PID 02
+  11100  TX:  7DF   Len:   2   01 02
+  11105  RX:  7E8   Len:   4   41 02 03 01
+
+RX-CAN:  Std: 7E9   Time:  11108   Len:  8   04 41 02 03 01 00 00 00
+  11108  Mode 1, PID 02
+  11100  TX:  7DF   Len:   2   01 02
+  11108  RX:  7E9   Len:   4   41 02 03 01
+
+RX-CAN:  Std: 7EA   Time:  11111   Len:  8   04 41 02 03 01 00 00 00
+  11111  Mode 1, PID 02
+  11100  TX:  7DF   Len:   2   01 02
+  11111  RX:  7EA   Len:   4   41 02 03 01
+
+RX-CAN:  Std: 7EB   Time:  11114   Len:  8   04 41 02 03 01 00 00 00
+  11114  Mode 1, PID 02
+  11100  TX:  7DF   Len:   2   01 02
+  11114  RX:  7EB   Len:   4   41 02 03 01
+
+TX-CAN:  Std: 7DF   Time:  11200   Len:  8   02 01 03 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  11211   Len:  8   04 41 03 02 00 00 00 00
+  11211  Mode 1, PID 03
+  11200  TX:  7DF   Len:   2   01 03
+  11211  RX:  7EA   Len:   4   41 03 02 00
+
+TX-CAN:  Std: 7DF   Time:  11300   Len:  8   02 01 04 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  11314   Len:  8   03 41 04 41 00 00 00 00
+  11314  Mode 1, PID 04
+  11300  TX:  7DF   Len:   2   01 04
+  11314  RX:  7EB   Len:   3   41 04 41
+
+TX-CAN:  Std: 7DF   Time:  11400   Len:  8   02 01 05 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  11405   Len:  8   03 41 05 7B 00 00 00 00
+  11405  Mode 1, PID 05
+  11400  TX:  7DF   Len:   2   01 05
+  11405  RX:  7E8   Len:   3   41 05 7B
+
+TX-CAN:  Std: 7DF   Time:  11500   Len:  8   02 01 06 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  11508   Len:  8   03 41 06 80 00 00 00 00
+  11508  Mode 1, PID 06
+  11500  TX:  7DF   Len:   2   01 06
+  11508  RX:  7E9   Len:   3   41 06 80
+
+TX-CAN:  Std: 7DF   Time:  11600   Len:  8   02 01 07 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  11611   Len:  8   03 41 07 7F 00 00 00 00
+  11611  Mode 1, PID 07
+  11600  TX:  7DF   Len:   2   01 07
+  11611  RX:  7EA   Len:   3   41 07 7F
+
+TX-CAN:  Std: 7DF   Time:  11700   Len:  8   02 01 08 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  11714   Len:  8   03 41 08 81 00 00 00 00
+  11714  Mode 1, PID 08
+  11700  TX:  7DF   Len:   2   01 08
+  11714  RX:  7EB   Len:   3   41 08 81
+
+TX-CAN:  Std: 7DF   Time:  11800   Len:  8   02 01 09 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  11805   Len:  8   03 41 09 80 00 00 00 00
+  11805  Mode 1, PID 09
+  11800  TX:  7DF   Len:   2   01 09
+  11805  RX:  7E8   Len:   3   41 09 80
+
+TX-CAN:  Std: 7DF   Time:  11900   Len:  8   02 01 0A 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  11908   Len:  8   03 41 0A 64 00 00 00 00
+  11908  Mode 1, PID 0A
+  11900  TX:  7DF   Len:   2   01 0A
+  11908  RX:  7E9   Len:   3   41 0A 64
+
+TX-CAN:  Std: 7DF   Time:  12000   Len:  8   02 01 0B 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  12011   Len:  8   03 41 0B 24 00 00 00 00
+  12011  Mode 1, PID 0B
+  12000  TX:  7DF   Len:   2   01 0B
+  12011  RX:  7EA   Len:   3   41 0B 24
+
+TX-CAN:  Std: 7DF   Time:  12100   Len:  8   02 01 0C 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  12105   Len:  8   04 41 0C 19 00 00 00 00
+  12105  Mode 1, PID 0C
+  12100  TX:  7DF   Len:   2   01 0C
+  12105  RX:  7E8   Len:   4   41 0C 19 00
+
+RX-CAN:  Std: 7E9   Time:  12108   Len:  8   04 41 0C 19 00 00 00 00
+  12108  Mode 1, PID 0C
+  12100  TX:  7DF   Len:   2   01 0C
+  12108  RX:  7E9   Len:   4   41 0C 19 00
+
+RX-CAN:  Std: 7EA   Time:  12111   Len:  8   04 41 0C 19 00 00 00 00
+  12111  Mode 1, PID 0C
+  12100  TX:  7DF   Len:   2   01 0C
+  12111  RX:  7EA   Len:   4   41 0C 19 00
+
+RX-CAN:  Std: 7EB   Time:  12114   Len:  8   04 41 0C 19 00 00 00 00
+  12114  Mode 1, PID 0C
+  12100  TX:  7DF   Len:   2   01 0C
+  12114  RX:  7EB   Len:   4   41 0C 19 00
+
+TX-CAN:  Std: 7DF   Time:  12200   Len:  8   02 01 0D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  12205   Len:  8   03 41 0D 19 00 00 00 00
+  12205  Mode 1, PID 0D
+  12200  TX:  7DF   Len:   2   01 0D
+  12205  RX:  7E8   Len:   3   41 0D 19
+
+RX-CAN:  Std: 7E9   Time:  12208   Len:  8   03 41 0D 19 00 00 00 00
+  12208  Mode 1, PID 0D
+  12200  TX:  7DF   Len:   2   01 0D
+  12208  RX:  7E9   Len:   3   41 0D 19
+
+RX-CAN:  Std: 7EA   Time:  12211   Len:  8   03 41 0D 19 00 00 00 00
+  12211  Mode 1, PID 0D
+  12200  TX:  7DF   Len:   2   01 0D
+  12211  RX:  7EA   Len:   3   41 0D 19
+
+RX-CAN:  Std: 7EB   Time:  12214   Len:  8   03 41 0D 19 00 00 00 00
+  12214  Mode 1, PID 0D
+  12200  TX:  7DF   Len:   2   01 0D
+  12214  RX:  7EB   Len:   3   41 0D 19
+
+TX-CAN:  Std: 7DF   Time:  12300   Len:  8   02 01 0E 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  12308   Len:  8   03 41 0E 94 00 00 00 00
+  12308  Mode 1, PID 0E
+  12300  TX:  7DF   Len:   2   01 0E
+  12308  RX:  7E9   Len:   3   41 0E 94
+
+TX-CAN:  Std: 7DF   Time:  12400   Len:  8   02 01 0F 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  12411   Len:  8   03 41 0F 41 00 00 00 00
+  12411  Mode 1, PID 0F
+  12400  TX:  7DF   Len:   2   01 0F
+  12411  RX:  7EA   Len:   3   41 0F 41
+
+TX-CAN:  Std: 7DF   Time:  12500   Len:  8   02 01 10 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  12514   Len:  8   04 41 10 03 20 00 00 00
+  12514  Mode 1, PID 10
+  12500  TX:  7DF   Len:   2   01 10
+  12514  RX:  7EB   Len:   4   41 10 03 20
+
+TX-CAN:  Std: 7DF   Time:  12600   Len:  8   02 01 11 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  12605   Len:  8   03 41 11 30 00 00 00 00
+  12605  Mode 1, PID 11
+  12600  TX:  7DF   Len:   2   01 11
+  12605  RX:  7E8   Len:   3   41 11 30
+
+TX-CAN:  Std: 7DF   Time:  12700   Len:  8   02 01 12 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  12708   Len:  8   03 41 12 01 00 00 00 00
+  12708  Mode 1, PID 12
+  12700  TX:  7DF   Len:   2   01 12
+  12708  RX:  7E9   Len:   3   41 12 01
+
+TX-CAN:  Std: 7DF   Time:  12800   Len:  8   02 01 13 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  12811   Len:  8   03 41 13 33 00 00 00 00
+  12811  Mode 1, PID 13
+  12800  TX:  7DF   Len:   2   01 13
+  12811  RX:  7EA   Len:   3   41 13 33
+
+TX-CAN:  Std: 7DF   Time:  12900   Len:  8   02 01 14 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  12914   Len:  8   04 41 14 90 80 00 00 00
+  12914  Mode 1, PID 14
+  12900  TX:  7DF   Len:   2   01 14
+  12914  RX:  7EB   Len:   4   41 14 90 80
+
+TX-CAN:  Std: 7DF   Time:  13000   Len:  8   02 01 15 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  13005   Len:  8   04 41 15 85 80 00 00 00
+  13005  Mode 1, PID 15
+  13000  TX:  7DF   Len:   2   01 15
+  13005  RX:  7E8   Len:   4   41 15 85 80
+
+TX-CAN:  Std: 7DF   Time:  13100   Len:  8   02 01 18 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  13108   Len:  8   04 41 18 90 80 00 00 00
+  13108  Mode 1, PID 18
+  13100  TX:  7DF   Len:   2   01 18
+  13108  RX:  7E9   Len:   4   41 18 90 80
+
+TX-CAN:  Std: 7DF   Time:  13200   Len:  8   02 01 19 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  13211   Len:  8   04 41 19 85 80 00 00 00
+  13211  Mode 1, PID 19
+  13200  TX:  7DF   Len:   2   01 19
+  13211  RX:  7EA   Len:   4   41 19 85 80
+
+TX-CAN:  Std: 7DF   Time:  13300   Len:  8   02 01 1C 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  13314   Len:  8   03 41 1C 06 00 00 00 00
+  13314  Mode 1, PID 1C
+  13300  TX:  7DF   Len:   2   01 1C
+  13314  RX:  7EB   Len:   3   41 1C 06
+
+TX-CAN:  Std: 7DF   Time:  13400   Len:  8   02 01 1F 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  13405   Len:  8   04 41 1F 01 2C 00 00 00
+  13405  Mode 1, PID 1F
+  13400  TX:  7DF   Len:   2   01 1F
+  13405  RX:  7E8   Len:   4   41 1F 01 2C
+
+TX-CAN:  Std: 7DF   Time:  13500   Len:  8   02 01 21 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  13508   Len:  8   04 41 21 00 02 00 00 00
+  13508  Mode 1, PID 21
+  13500  TX:  7DF   Len:   2   01 21
+  13508  RX:  7E9   Len:   4   41 21 00 02
+
+TX-CAN:  Std: 7DF   Time:  13600   Len:  8   02 01 2C 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  13611   Len:  8   03 41 2C 00 00 00 00 00
+  13611  Mode 1, PID 2C
+  13600  TX:  7DF   Len:   2   01 2C
+  13611  RX:  7EA   Len:   3   41 2C 00
+
+TX-CAN:  Std: 7DF   Time:  13700   Len:  8   02 01 2D 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  13714   Len:  8   03 41 2D 80 00 00 00 00
+  13714  Mode 1, PID 2D
+  13700  TX:  7DF   Len:   2   01 2D
+  13714  RX:  7EB   Len:   3   41 2D 80
+
+TX-CAN:  Std: 7DF   Time:  13800   Len:  8   02 01 2E 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  13805   Len:  8   03 41 2E 10 00 00 00 00
+  13805  Mode 1, PID 2E
+  13800  TX:  7DF   Len:   2   01 2E
+  13805  RX:  7E8   Len:   3   41 2E 10
+
+TX-CAN:  Std: 7DF   Time:  13900   Len:  8   02 01 2F 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  13908   Len:  8   03 41 2F A0 00 00 00 00
+  13908  Mode 1, PID 2F
+  13900  TX:  7DF   Len:   2   01 2F
+  13908  RX:  7E9   Len:   3   41 2F A0
+
+TX-CAN:  Std: 7DF   Time:  14000   Len:  8   02 01 30 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  14011   Len:  8   03 41 30 00 00 00 00 00
+  14011  Mode 1, PID 30
+  14000  TX:  7DF   Len:   2   01 30
+  14011  RX:  7EA   Len:   3   41 30 00
+
+TX-CAN:  Std: 7DF   Time:  14100   Len:  8   02 01 31 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  14114   Len:  8   04 41 31 00 10 00 00 00
+  14114  Mode 1, PID 31
+  14100  TX:  7DF   Len:   2   01 31
+  14114  RX:  7EB   Len:   4   41 31 00 10
+
+TX-CAN:  Std: 7DF   Time:  14200   Len:  8   02 01 32 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  14205   Len:  8   04 41 32 00 00 00 00 00
+  14205  Mode 1, PID 32
+  14200  TX:  7DF   Len:   2   01 32
+  14205  RX:  7E8   Len:   4   41 32 00 00
+
+TX-CAN:  Std: 7DF   Time:  14300   Len:  8   02 01 33 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  14308   Len:  8   03 41 33 64 00 00 00 00
+  14308  Mode 1, PID 33
+  14300  TX:  7DF   Len:   2   01 33
+  14308  RX:  7E9   Len:   3   41 33 64
+
+TX-CAN:  Std: 7DF   Time:  14400   Len:  8   02 01 3C 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  14411   Len:  8   04 41 3C 17 70 00 00 00
+  14411  Mode 1, PID 3C
+  14400  TX:  7DF   Len:   2   01 3C
+  14411  RX:  7EA   Len:   4   41 3C 17 70
+
+TX-CAN:  Std: 7DF   Time:  14500   Len:  8   02 01 3D 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  14514   Len:  8   04 41 3D 17 70 00 00 00
+  14514  Mode 1, PID 3D
+  14500  TX:  7DF   Len:   2   01 3D
+  14514  RX:  7EB   Len:   4   41 3D 17 70
+
+TX-CAN:  Std: 7DF   Time:  14600   Len:  8   02 01 3E 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  14605   Len:  8   04 41 3E 17 00 00 00 00
+  14605  Mode 1, PID 3E
+  14600  TX:  7DF   Len:   2   01 3E
+  14605  RX:  7E8   Len:   4   41 3E 17 00
+
+TX-CAN:  Std: 7DF   Time:  14700   Len:  8   02 01 3F 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  14708   Len:  8   04 41 3F 17 00 00 00 00
+  14708  Mode 1, PID 3F
+  14700  TX:  7DF   Len:   2   01 3F
+  14708  RX:  7E9   Len:   4   41 3F 17 00
+
+TX-CAN:  Std: 7DF   Time:  14800   Len:  8   02 01 42 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  14811   Len:  8   04 41 42 36 B0 00 00 00
+  14811  Mode 1, PID 42
+  14800  TX:  7DF   Len:   2   01 42
+  14811  RX:  7EA   Len:   4   41 42 36 B0
+
+TX-CAN:  Std: 7DF   Time:  14900   Len:  8   02 01 43 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  14914   Len:  8   04 41 43 00 32 00 00 00
+  14914  Mode 1, PID 43
+  14900  TX:  7DF   Len:   2   01 43
+  14914  RX:  7EB   Len:   4   41 43 00 32
+
+TX-CAN:  Std: 7DF   Time:  15000   Len:  8   02 01 44 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  15005   Len:  8   04 41 44 80 00 00 00 00
+  15005  Mode 1, PID 44
+  15000  TX:  7DF   Len:   2   01 44
+  15005  RX:  7E8   Len:   4   41 44 80 00
+
+TX-CAN:  Std: 7DF   Time:  15100   Len:  8   02 01 45 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  15108   Len:  8   03 41 45 15 00 00 00 00
+  15108  Mode 1, PID 45
+  15100  TX:  7DF   Len:   2   01 45
+  15108  RX:  7E9   Len:   3   41 45 15
+
+TX-CAN:  Std: 7DF   Time:  15200   Len:  8   02 01 46 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  15211   Len:  8   03 41 46 41 00 00 00 00
+  15211  Mode 1, PID 46
+  15200  TX:  7DF   Len:   2   01 46
+  15211  RX:  7EA   Len:   3   41 46 41
+
+TX-CAN:  Std: 7DF   Time:  15300   Len:  8   02 01 47 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  15314   Len:  8   03 41 47 25 00 00 00 00
+  15314  Mode 1, PID 47
+  15300  TX:  7DF   Len:   2   01 47
+  15314  RX:  7EB   Len:   3   41 47 25
+
+TX-CAN:  Std: 7DF   Time:  15400   Len:  8   02 01 48 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  15405   Len:  8   03 41 48 25 00 00 00 00
+  15405  Mode 1, PID 48
+  15400  TX:  7DF   Len:   2   01 48
+  15405  RX:  7E8   Len:   3   41 48 25
+
+TX-CAN:  Std: 7DF   Time:  15500   Len:  8   02 01 49 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  15508   Len:  8   03 41 49 20 00 00 00 00
+  15508  Mode 1, PID 49
+  15500  TX:  7DF   Len:   2   01 49
+  15508  RX:  7E9   Len:   3   41 49 20
+
+TX-CAN:  Std: 7DF   Time:  15600   Len:  8   02 01 4A 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  15611   Len:  8   03 41 4A 20 00 00 00 00
+  15611  Mode 1, PID 4A
+  15600  TX:  7DF   Len:   2   01 4A
+  15611  RX:  7EA   Len:   3   41 4A 20
+
+TX-CAN:  Std: 7DF   Time:  15700   Len:  8   02 01 4B 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  15714   Len:  8   03 41 4B 20 00 00 00 00
+  15714  Mode 1, PID 4B
+  15700  TX:  7DF   Len:   2   01 4B
+  15714  RX:  7EB   Len:   3   41 4B 20
+
+TX-CAN:  Std: 7DF   Time:  15800   Len:  8   02 01 4C 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  15805   Len:  8   03 41 4C 22 00 00 00 00
+  15805  Mode 1, PID 4C
+  15800  TX:  7DF   Len:   2   01 4C
+  15805  RX:  7E8   Len:   3   41 4C 22
+
+TX-CAN:  Std: 7DF   Time:  15900   Len:  8   02 01 4D 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  15908   Len:  8   04 41 4D 00 05 00 00 00
+  15908  Mode 1, PID 4D
+  15900  TX:  7DF   Len:   2   01 4D
+  15908  RX:  7E9   Len:   4   41 4D 00 05
+
+TX-CAN:  Std: 7DF   Time:  16000   Len:  8   02 01 4E 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  16011   Len:  8   04 41 4E 00 10 00 00 00
+  16011  Mode 1, PID 4E
+  16000  TX:  7DF   Len:   2   01 4E
+  16011  RX:  7EA   Len:   4   41 4E 00 10
+
+TX-CAN:  Std: 7DF   Time:  16100   Len:  8   03 02 02 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  16105   Len:  8   05 42 02 00 03 01 00 00
+  16105  Mode 2, PID 02, Frame 0
+  16100  TX:  7DF   Len:   3   02 02 00
+  16105  RX:  7E8   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7E9   Time:  16108   Len:  8   05 42 02 00 03 01 00 00
+  16108  Mode 2, PID 02, Frame 0
+  16100  TX:  7DF   Len:   3   02 02 00
+  16108  RX:  7E9   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7EA   Time:  16111   Len:  8   05 42 02 00 03 01 00 00
+  16111  Mode 2, PID 02, Frame 0
+  16100  TX:  7DF   Len:   3   02 02 00
+  16111  RX:  7EA   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7EB   Time:  16114   Len:  8   05 42 02 00 03 01 00 00
+  16114  Mode 2, PID 02, Frame 0
+  16100  TX:  7DF   Len:   3   02 02 00
+  16114  RX:  7EB   Len:   5   42 02 00 03 01
+
+TX-CAN:  Std: 7DF   Time:  16200   Len:  8   03 02 03 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  16205   Len:  8   05 42 03 00 02 00 00 00
+  16205  Mode 2, PID 03, Frame 0
+  16200  TX:  7DF   Len:   3   02 03 00
+  16205  RX:  7E8   Len:   5   42 03 00 02 00
+
+TX-CAN:  Std: 7DF   Time:  16300   Len:  8   03 02 04 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  16308   Len:  8   04 42 04 00 41 00 00 00
+  16308  Mode 2, PID 04, Frame 0
+  16300  TX:  7DF   Len:   3   02 04 00
+  16308  RX:  7E9   Len:   4   42 04 00 41
+
+TX-CAN:  Std: 7DF   Time:  16400   Len:  8   03 02 05 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  16411   Len:  8   04 42 05 00 7B 00 00 00
+  16411  Mode 2, PID 05, Frame 0
+  16400  TX:  7DF   Len:   3   02 05 00
+  16411  RX:  7EA   Len:   4   42 05 00 7B
+
+TX-CAN:  Std: 7DF   Time:  16500   Len:  8   03 02 06 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  16514   Len:  8   04 42 06 00 80 00 00 00
+  16514  Mode 2, PID 06, Frame 0
+  16500  TX:  7DF   Len:   3   02 06 00
+  16514  RX:  7EB   Len:   4   42 06 00 80
+
+TX-CAN:  Std: 7DF   Time:  16600   Len:  8   03 02 07 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  16605   Len:  8   04 42 07 00 7F 00 00 00
+  16605  Mode 2, PID 07, Frame 0
+  16600  TX:  7DF   Len:   3   02 07 00
+  16605  RX:  7E8   Len:   4   42 07 00 7F
+
+TX-CAN:  Std: 7DF   Time:  16700   Len:  8   03 02 08 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  16708   Len:  8   04 42 08 00 81 00 00 00
+  16708  Mode 2, PID 08, Frame 0
+  16700  TX:  7DF   Len:   3   02 08 00
+  16708  RX:  7E9   Len:   4   42 08 00 81
+
+TX-CAN:  Std: 7DF   Time:  16800   Len:  8   03 02 09 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  16811   Len:  8   04 42 09 00 80 00 00 00
+  16811  Mode 2, PID 09, Frame 0
+  16800  TX:  7DF   Len:   3   02 09 00
+  16811  RX:  7EA   Len:   4   42 09 00 80
+
+TX-CAN:  Std: 7DF   Time:  16900   Len:  8   03 02 0A 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  16914   Len:  8   04 42 0A 00 64 00 00 00
+  16914  Mode 2, PID 0A, Frame 0
+  16900  TX:  7DF   Len:   3   02 0A 00
+  16914  RX:  7EB   Len:   4   42 0A 00 64
+
+TX-CAN:  Std: 7DF   Time:  17000   Len:  8   03 02 0B 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  17005   Len:  8   04 42 0B 00 24 00 00 00
+  17005  Mode 2, PID 0B, Frame 0
+  17000  TX:  7DF   Len:   3   02 0B 00
+  17005  RX:  7E8   Len:   4   42 0B 00 24
+
+TX-CAN:  Std: 7DF   Time:  17100   Len:  8   03 02 0C 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  17105   Len:  8   05 42 0C 00 19 00 00 00
+  17105  Mode 2, PID 0C, Frame 0
+  17100  TX:  7DF   Len:   3   02 0C 00
+  17105  RX:  7E8   Len:   5   42 0C 00 19 00
+
+RX-CAN:  Std: 7E9   Time:  17108   Len:  8   05 42 0C 00 19 00 00 00
+  17108  Mode 2, PID 0C, Frame 0
+  17100  TX:  7DF   Len:   3   02 0C 00
+  17108  RX:  7E9   Len:   5   42 0C 00 19 00
+
+RX-CAN:  Std: 7EA   Time:  17111   Len:  8   05 42 0C 00 19 00 00 00
+  17111  Mode 2, PID 0C, Frame 0
+  17100  TX:  7DF   Len:   3   02 0C 00
+  17111  RX:  7EA   Len:   5   42 0C 00 19 00
+
+RX-CAN:  Std: 7EB   Time:  17114   Len:  8   05 42 0C 00 19 00 00 00
+  17114  Mode 2, PID 0C, Frame 0
+  17100  TX:  7DF   Len:   3   02 0C 00
+  17114  RX:  7EB   Len:   5   42 0C 00 19 00
+
+TX-CAN:  Std: 7DF   Time:  17200   Len:  8   03 02 0D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  17205   Len:  8   04 42 0D 00 19 00 00 00
+  17205  Mode 2, PID 0D, Frame 0
+  17200  TX:  7DF   Len:   3   02 0D 00
+  17205  RX:  7E8   Len:   4   42 0D 00 19
+
+RX-CAN:  Std: 7E9   Time:  17208   Len:  8   04 42 0D 00 19 00 00 00
+  17208  Mode 2, PID 0D, Frame 0
+  17200  TX:  7DF   Len:   3   02 0D 00
+  17208  RX:  7E9   Len:   4   42 0D 00 19
+
+RX-CAN:  Std: 7EA   Time:  17211   Len:  8   04 42 0D 00 19 00 00 00
+  17211  Mode 2, PID 0D, Frame 0
+  17200  TX:  7DF   Len:   3   02 0D 00
+  17211  RX:  7EA   Len:   4   42 0D 00 19
+
+RX-CAN:  Std: 7EB   Time:  17214   Len:  8   04 42 0D 00 19 00 00 00
+  17214  Mode 2, PID 0D, Frame 0
+  17200  TX:  7DF   Len:   3   02 0D 00
+  17214  RX:  7EB   Len:   4   42 0D 00 19
+
+TX-CAN:  Std: 7DF   Time:  17300   Len:  8   03 02 0E 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  17314   Len:  8   04 42 0E 00 94 00 00 00
+  17314  Mode 2, PID 0E, Frame 0
+  17300  TX:  7DF   Len:   3   02 0E 00
+  17314  RX:  7EB   Len:   4   42 0E 00 94
+
+TX-CAN:  Std: 7DF   Time:  17400   Len:  8   03 02 0F 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  17405   Len:  8   04 42 0F 00 41 00 00 00
+  17405  Mode 2, PID 0F, Frame 0
+  17400  TX:  7DF   Len:   3   02 0F 00
+  17405  RX:  7E8   Len:   4   42 0F 00 41
+
+TX-CAN:  Std: 7DF   Time:  17500   Len:  8   03 02 10 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  17508   Len:  8   05 42 10 00 03 20 00 00
+  17508  Mode 2, PID 10, Frame 0
+  17500  TX:  7DF   Len:   3   02 10 00
+  17508  RX:  7E9   Len:   5   42 10 00 03 20
+
+TX-CAN:  Std: 7DF   Time:  17600   Len:  8   03 02 11 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  17611   Len:  8   04 42 11 00 30 00 00 00
+  17611  Mode 2, PID 11, Frame 0
+  17600  TX:  7DF   Len:   3   02 11 00
+  17611  RX:  7EA   Len:   4   42 11 00 30
+
+TX-CAN:  Std: 7DF   Time:  17700   Len:  8   03 02 12 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  17714   Len:  8   04 42 12 00 01 00 00 00
+  17714  Mode 2, PID 12, Frame 0
+  17700  TX:  7DF   Len:   3   02 12 00
+  17714  RX:  7EB   Len:   4   42 12 00 01
+
+TX-CAN:  Std: 7DF   Time:  17800   Len:  8   03 02 13 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  17805   Len:  8   04 42 13 00 33 00 00 00
+  17805  Mode 2, PID 13, Frame 0
+  17800  TX:  7DF   Len:   3   02 13 00
+  17805  RX:  7E8   Len:   4   42 13 00 33
+
+TX-CAN:  Std: 7DF   Time:  17900   Len:  8   03 02 14 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  17908   Len:  8   05 42 14 00 90 80 00 00
+  17908  Mode 2, PID 14, Frame 0
+  17900  TX:  7DF   Len:   3   02 14 00
+  17908  RX:  7E9   Len:   5   42 14 00 90 80
+
+TX-CAN:  Std: 7DF   Time:  18000   Len:  8   03 02 15 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  18011   Len:  8   05 42 15 00 85 80 00 00
+  18011  Mode 2, PID 15, Frame 0
+  18000  TX:  7DF   Len:   3   02 15 00
+  18011  RX:  7EA   Len:   5   42 15 00 85 80
+
+TX-CAN:  Std: 7DF   Time:  18100   Len:  8   03 02 18 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  18114   Len:  8   05 42 18 00 90 80 00 00
+  18114  Mode 2, PID 18, Frame 0
+  18100  TX:  7DF   Len:   3   02 18 00
+  18114  RX:  7EB   Len:   5   42 18 00 90 80
+
+TX-CAN:  Std: 7DF   Time:  18200   Len:  8   03 02 19 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  18205   Len:  8   05 42 19 00 85 80 00 00
+  18205  Mode 2, PID 19, Frame 0
+  18200  TX:  7DF   Len:   3   02 19 00
+  18205  RX:  7E8   Len:   5   42 19 00 85 80
+
+TX-CAN:  Std: 7DF   Time:  18300   Len:  8   03 02 1F 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  18308   Len:  8   05 42 1F 00 01 2C 00 00
+  18308  Mode 2, PID 1F, Frame 0
+  18300  TX:  7DF   Len:   3   02 1F 00
+  18308  RX:  7E9   Len:   5   42 1F 00 01 2C
+
+TX-CAN:  Std: 7DF   Time:  18400   Len:  8   03 02 21 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  18411   Len:  8   05 42 21 00 00 02 00 00
+  18411  Mode 2, PID 21, Frame 0
+  18400  TX:  7DF   Len:   3   02 21 00
+  18411  RX:  7EA   Len:   5   42 21 00 00 02
+
+TX-CAN:  Std: 7DF   Time:  18500   Len:  8   03 02 2C 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  18514   Len:  8   04 42 2C 00 00 00 00 00
+  18514  Mode 2, PID 2C, Frame 0
+  18500  TX:  7DF   Len:   3   02 2C 00
+  18514  RX:  7EB   Len:   4   42 2C 00 00
+
+TX-CAN:  Std: 7DF   Time:  18600   Len:  8   03 02 2D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  18605   Len:  8   04 42 2D 00 80 00 00 00
+  18605  Mode 2, PID 2D, Frame 0
+  18600  TX:  7DF   Len:   3   02 2D 00
+  18605  RX:  7E8   Len:   4   42 2D 00 80
+
+TX-CAN:  Std: 7DF   Time:  18700   Len:  8   03 02 2E 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  18708   Len:  8   04 42 2E 00 10 00 00 00
+  18708  Mode 2, PID 2E, Frame 0
+  18700  TX:  7DF   Len:   3   02 2E 00
+  18708  RX:  7E9   Len:   4   42 2E 00 10
+
+TX-CAN:  Std: 7DF   Time:  18800   Len:  8   03 02 2F 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  18811   Len:  8   04 42 2F 00 A0 00 00 00
+  18811  Mode 2, PID 2F, Frame 0
+  18800  TX:  7DF   Len:   3   02 2F 00
+  18811  RX:  7EA   Len:   4   42 2F 00 A0
+
+TX-CAN:  Std: 7DF   Time:  18900   Len:  8   03 02 30 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  18914   Len:  8   04 42 30 00 00 00 00 00
+  18914  Mode 2, PID 30, Frame 0
+  18900  TX:  7DF   Len:   3   02 30 00
+  18914  RX:  7EB   Len:   4   42 30 00 00
+
+TX-CAN:  Std: 7DF   Time:  19000   Len:  8   03 02 31 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  19005   Len:  8   05 42 31 00 00 10 00 00
+  19005  Mode 2, PID 31, Frame 0
+  19000  TX:  7DF   Len:   3   02 31 00
+  19005  RX:  7E8   Len:   5   42 31 00 00 10
+
+TX-CAN:  Std: 7DF   Time:  19100   Len:  8   03 02 32 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  19108   Len:  8   05 42 32 00 00 00 00 00
+  19108  Mode 2, PID 32, Frame 0
+  19100  TX:  7DF   Len:   3   02 32 00
+  19108  RX:  7E9   Len:   5   42 32 00 00 00
+
+TX-CAN:  Std: 7DF   Time:  19200   Len:  8   03 02 33 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  19211   Len:  8   04 42 33 00 64 00 00 00
+  19211  Mode 2, PID 33, Frame 0
+  19200  TX:  7DF   Len:   3   02 33 00
+  19211  RX:  7EA   Len:   4   42 33 00 64
+
+TX-CAN:  Std: 7DF   Time:  19300   Len:  8   03 02 3C 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  19314   Len:  8   05 42 3C 00 17 70 00 00
+  19314  Mode 2, PID 3C, Frame 0
+  19300  TX:  7DF   Len:   3   02 3C 00
+  19314  RX:  7EB   Len:   5   42 3C 00 17 70
+
+TX-CAN:  Std: 7DF   Time:  19400   Len:  8   03 02 3D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  19405   Len:  8   05 42 3D 00 17 70 00 00
+  19405  Mode 2, PID 3D, Frame 0
+  19400  TX:  7DF   Len:   3   02 3D 00
+  19405  RX:  7E8   Len:   5   42 3D 00 17 70
+
+TX-CAN:  Std: 7DF   Time:  19500   Len:  8   03 02 3E 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  19508   Len:  8   05 42 3E 00 17 00 00 00
+  19508  Mode 2, PID 3E, Frame 0
+  19500  TX:  7DF   Len:   3   02 3E 00
+  19508  RX:  7E9   Len:   5   42 3E 00 17 00
+
+TX-CAN:  Std: 7DF   Time:  19600   Len:  8   03 02 3F 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  19611   Len:  8   05 42 3F 00 17 00 00 00
+  19611  Mode 2, PID 3F, Frame 0
+  19600  TX:  7DF   Len:   3   02 3F 00
+  19611  RX:  7EA   Len:   5   42 3F 00 17 00
+
+TX-CAN:  Std: 7DF   Time:  19700   Len:  8   03 02 42 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  19714   Len:  8   05 42 42 00 36 B0 00 00
+  19714  Mode 2, PID 42, Frame 0
+  19700  TX:  7DF   Len:   3   02 42 00
+  19714  RX:  7EB   Len:   5   42 42 00 36 B0
+
+TX-CAN:  Std: 7DF   Time:  19800   Len:  8   03 02 43 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  19805   Len:  8   05 42 43 00 00 32 00 00
+  19805  Mode 2, PID 43, Frame 0
+  19800  TX:  7DF   Len:   3   02 43 00
+  19805  RX:  7E8   Len:   5   42 43 00 00 32
+
+TX-CAN:  Std: 7DF   Time:  19900   Len:  8   03 02 44 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  19908   Len:  8   05 42 44 00 80 00 00 00
+  19908  Mode 2, PID 44, Frame 0
+  19900  TX:  7DF   Len:   3   02 44 00
+  19908  RX:  7E9   Len:   5   42 44 00 80 00
+
+TX-CAN:  Std: 7DF   Time:  20000   Len:  8   03 02 45 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  20011   Len:  8   04 42 45 00 15 00 00 00
+  20011  Mode 2, PID 45, Frame 0
+  20000  TX:  7DF   Len:   3   02 45 00
+  20011  RX:  7EA   Len:   4   42 45 00 15
+
+TX-CAN:  Std: 7DF   Time:  20100   Len:  8   03 02 46 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  20114   Len:  8   04 42 46 00 41 00 00 00
+  20114  Mode 2, PID 46, Frame 0
+  20100  TX:  7DF   Len:   3   02 46 00
+  20114  RX:  7EB   Len:   4   42 46 00 41
+
+TX-CAN:  Std: 7DF   Time:  20200   Len:  8   03 02 47 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  20205   Len:  8   04 42 47 00 25 00 00 00
+  20205  Mode 2, PID 47, Frame 0
+  20200  TX:  7DF   Len:   3   02 47 00
+  20205  RX:  7E8   Len:   4   42 47 00 25
+
+TX-CAN:  Std: 7DF   Time:  20300   Len:  8   03 02 48 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  20308   Len:  8   04 42 48 00 25 00 00 00
+  20308  Mode 2, PID 48, Frame 0
+  20300  TX:  7DF   Len:   3   02 48 00
+  20308  RX:  7E9   Len:   4   42 48 00 25
+
+TX-CAN:  Std: 7DF   Time:  20400   Len:  8   03 02 49 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  20411   Len:  8   04 42 49 00 20 00 00 00
+  20411  Mode 2, PID 49, Frame 0
+  20400  TX:  7DF   Len:   3   02 49 00
+  20411  RX:  7EA   Len:   4   42 49 00 20
+
+TX-CAN:  Std: 7DF   Time:  20500   Len:  8   03 02 4A 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  20514   Len:  8   04 42 4A 00 20 00 00 00
+  20514  Mode 2, PID 4A, Frame 0
+  20500  TX:  7DF   Len:   3   02 4A 00
+  20514  RX:  7EB   Len:   4   42 4A 00 20
+
+TX-CAN:  Std: 7DF   Time:  20600   Len:  8   03 02 4B 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  20605   Len:  8   04 42 4B 00 20 00 00 00
+  20605  Mode 2, PID 4B, Frame 0
+  20600  TX:  7DF   Len:   3   02 4B 00
+  20605  RX:  7E8   Len:   4   42 4B 00 20
+
+TX-CAN:  Std: 7DF   Time:  20700   Len:  8   03 02 4C 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  20708   Len:  8   04 42 4C 00 22 00 00 00
+  20708  Mode 2, PID 4C, Frame 0
+  20700  TX:  7DF   Len:   3   02 4C 00
+  20708  RX:  7E9   Len:   4   42 4C 00 22
+
+TX-CAN:  Std: 7DF   Time:  20800   Len:  8   03 02 4D 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  20811   Len:  8   05 42 4D 00 00 05 00 00
+  20811  Mode 2, PID 4D, Frame 0
+  20800  TX:  7DF   Len:   3   02 4D 00
+  20811  RX:  7EA   Len:   5   42 4D 00 00 05
+
+TX-CAN:  Std: 7DF   Time:  20900   Len:  8   03 02 4E 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  20914   Len:  8   05 42 4E 00 00 10 00 00
+  20914  Mode 2, PID 4E, Frame 0
+  20900  TX:  7DF   Len:   3   02 4E 00
+  20914  RX:  7EB   Len:   5   42 4E 00 00 10
+
+TX-CAN:  Std: 7DF   Time:  21000   Len:  8   02 01 01 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  21005   Len:  8   06 41 01 01 87 07 00 00
+  21005  Mode 1, PID 01
+  21000  TX:  7DF   Len:   2   01 01
+  21005  RX:  7E8   Len:   6   41 01 01 87 07 00
+
+RX-CAN:  Std: 7E9   Time:  21008   Len:  8   06 41 01 01 87 07 00 00
+  21008  Mode 1, PID 01
+  21000  TX:  7DF   Len:   2   01 01
+  21008  RX:  7E9   Len:   6   41 01 01 87 07 00
+
+RX-CAN:  Std: 7EA   Time:  21011   Len:  8   06 41 01 01 87 07 00 00
+  21011  Mode 1, PID 01
+  21000  TX:  7DF   Len:   2   01 01
+  21011  RX:  7EA   Len:   6   41 01 01 87 07 00
+
+RX-CAN:  Std: 7EB   Time:  21014   Len:  8   06 41 01 01 87 07 00 00
+  21014  Mode 1, PID 01
+  21000  TX:  7DF   Len:   2   01 01
+  21014  RX:  7EB   Len:   6   41 01 01 87 07 00
+
+TX-CAN:  Std: 7DF   Time:  21100   Len:  8   02 01 02 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  21105   Len:  8   04 41 02 03 01 00 00 00
+  21105  Mode 1, PID 02
+  21100  TX:  7DF   Len:   2   01 02
+  21105  RX:  7E8   Len:   4   41 02 03 01
+
+RX-CAN:  Std: 7E9   Time:  21108   Len:  8   04 41 02 03 01 00 00 00
+  21108  Mode 1, PID 02
+  21100  TX:  7DF   Len:   2   01 02
+  21108  RX:  7E9   Len:   4   41 02 03 01
+
+RX-CAN:  Std: 7EA   Time:  21111   Len:  8   04 41 02 03 01 00 00 00
+  21111  Mode 1, PID 02
+  21100  TX:  7DF   Len:   2   01 02
+  21111  RX:  7EA   Len:   4   41 02 03 01
+
+RX-CAN:  Std: 7EB   Time:  21114   Len:  8   04 41 02 03 01 00 00 00
+  21114  Mode 1, PID 02
+  21100  TX:  7DF   Len:   2   01 02
+  21114  RX:  7EB   Len:   4   41 02 03 01
+
+TX-CAN:  Std: 7DF   Time:  21200   Len:  8   02 01 03 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  21211   Len:  8   04 41 03 02 00 00 00 00
+  21211  Mode 1, PID 03
+  21200  TX:  7DF   Len:   2   01 03
+  21211  RX:  7EA   Len:   4   41 03 02 00
+
+TX-CAN:  Std: 7DF   Time:  21300   Len:  8   02 01 04 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  21314   Len:  8   03 41 04 69 00 00 00 00
+  21314  Mode 1, PID 04
+  21300  TX:  7DF   Len:   2   01 04
+  21314  RX:  7EB   Len:   3   41 04 69
+
+TX-CAN:  Std: 7DF   Time:  21400   Len:  8   02 01 05 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  21405   Len:  8   03 41 05 7E 00 00 00 00
+  21405  Mode 1, PID 05
+  21400  TX:  7DF   Len:   2   01 05
+  21405  RX:  7E8   Len:   3   41 05 7E
+
+TX-CAN:  Std: 7DF   Time:  21500   Len:  8   02 01 06 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  21508   Len:  8   03 41 06 80 00 00 00 00
+  21508  Mode 1, PID 06
+  21500  TX:  7DF   Len:   2   01 06
+  21508  RX:  7E9   Len:   3   41 06 80
+
+TX-CAN:  Std: 7DF   Time:  21600   Len:  8   02 01 07 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  21611   Len:  8   03 41 07 7F 00 00 00 00
+  21611  Mode 1, PID 07
+  21600  TX:  7DF   Len:   2   01 07
+  21611  RX:  7EA   Len:   3   41 07 7F
+
+TX-CAN:  Std: 7DF   Time:  21700   Len:  8   02 01 08 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  21714   Len:  8   03 41 08 81 00 00 00 00
+  21714  Mode 1, PID 08
+  21700  TX:  7DF   Len:   2   01 08
+  21714  RX:  7EB   Len:   3   41 08 81
+
+TX-CAN:  Std: 7DF   Time:  21800   Len:  8   02 01 09 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  21805   Len:  8   03 41 09 80 00 00 00 00
+  21805  Mode 1, PID 09
+  21800  TX:  7DF   Len:   2   01 09
+  21805  RX:  7E8   Len:   3   41 09 80
+
+TX-CAN:  Std: 7DF   Time:  21900   Len:  8   02 01 0A 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  21908   Len:  8   03 41 0A 64 00 00 00 00
+  21908  Mode 1, PID 0A
+  21900  TX:  7DF   Len:   2   01 0A
+  21908  RX:  7E9   Len:   3   41 0A 64
+
+TX-CAN:  Std: 7DF   Time:  22000   Len:  8   02 01 0B 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  22011   Len:  8   03 41 0B 24 00 00 00 00
+  22011  Mode 1, PID 0B
+  22000  TX:  7DF   Len:   2   01 0B
+  22011  RX:  7EA   Len:   3   41 0B 24
+
+TX-CAN:  Std: 7DF   Time:  22100   Len:  8   02 01 0C 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  22105   Len:  8   04 41 0C 25 80 00 00 00
+  22105  Mode 1, PID 0C
+  22100  TX:  7DF   Len:   2   01 0C
+  22105  RX:  7E8   Len:   4   41 0C 25 80
+
+RX-CAN:  Std: 7E9   Time:  22108   Len:  8   04 41 0C 25 80 00 00 00
+  22108  Mode 1, PID 0C
+  22100  TX:  7DF   Len:   2   01 0C
+  22108  RX:  7E9   Len:   4   41 0C 25 80
+
+RX-CAN:  Std: 7EA   Time:  22111   Len:  8   04 41 0C 25 80 00 00 00
+  22111  Mode 1, PID 0C
+  22100  TX:  7DF   Len:   2   01 0C
+  22111  RX:  7EA   Len:   4   41 0C 25 80
+
+RX-CAN:  Std: 7EB   Time:  22114   Len:  8   04 41 0C 25 80 00 00 00
+  22114  Mode 1, PID 0C
+  22100  TX:  7DF   Len:   2   01 0C
+  22114  RX:  7EB   Len:   4   41 0C 25 80
+
+TX-CAN:  Std: 7DF   Time:  22200   Len:  8   02 01 0D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  22205   Len:  8   03 41 0D 32 00 00 00 00
+  22205  Mode 1, PID 0D
+  22200  TX:  7DF   Len:   2   01 0D
+  22205  RX:  7E8   Len:   3   41 0D 32
+
+RX-CAN:  Std: 7E9   Time:  22208   Len:  8   03 41 0D 32 00 00 00 00
+  22208  Mode 1, PID 0D
+  22200  TX:  7DF   Len:   2   01 0D
+  22208  RX:  7E9   Len:   3   41 0D 32
+
+RX-CAN:  Std: 7EA   Time:  22211   Len:  8   03 41 0D 32 00 00 00 00
+  22211  Mode 1, PID 0D
+  22200  TX:  7DF   Len:   2   01 0D
+  22211  RX:  7EA   Len:   3   41 0D 32
+
+RX-CAN:  Std: 7EB   Time:  22214   Len:  8   03 41 0D 32 00 00 00 00
+  22214  Mode 1, PID 0D
+  22200  TX:  7DF   Len:   2   01 0D
+  22214  RX:  7EB   Len:   3   41 0D 32
+
+TX-CAN:  Std: 7DF   Time:  22300   Len:  8   02 01 0E 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  22308   Len:  8   03 41 0E 94 00 00 00 00
+  22308  Mode 1, PID 0E
+  22300  TX:  7DF   Len:   2   01 0E
+  22308  RX:  7E9   Len:   3   41 0E 94
+
+TX-CAN:  Std: 7DF   Time:  22400   Len:  8   02 01 0F 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  22411   Len:  8   03 41 0F 41 00 00 00 00
+  22411  Mode 1, PID 0F
+  22400  TX:  7DF   Len:   2   01 0F
+  22411  RX:  7EA   Len:   3   41 0F 41
+
+TX-CAN:  Std: 7DF   Time:  22500   Len:  8   02 01 10 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  22514   Len:  8   04 41 10 04 B0 00 00 00
+  22514  Mode 1, PID 10
+  22500  TX:  7DF   Len:   2   01 10
+  22514  RX:  7EB   Len:   4   41 10 04 B0
+
+TX-CAN:  Std: 7DF   Time:  22600   Len:  8   02 01 11 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  22605   Len:  8   03 41 11 44 00 00 00 00
+  22605  Mode 1, PID 11
+  22600  TX:  7DF   Len:   2   01 11
+  22605  RX:  7E8   Len:   3   41 11 44
+
+TX-CAN:  Std: 7DF   Time:  22700   Len:  8   02 01 12 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  22708   Len:  8   03 41 12 01 00 00 00 00
+  22708  Mode 1, PID 12
+  22700  TX:  7DF   Len:   2   01 12
+  22708  RX:  7E9   Len:   3   41 12 01
+
+TX-CAN:  Std: 7DF   Time:  22800   Len:  8   02 01 13 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  22811   Len:  8   03 41 13 33 00 00 00 00
+  22811  Mode 1, PID 13
+  22800  TX:  7DF   Len:   2   01 13
+  22811  RX:  7EA   Len:   3   41 13 33
+
+TX-CAN:  Std: 7DF   Time:  22900   Len:  8   02 01 14 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  22914   Len:  8   04 41 14 90 80 00 00 00
+  22914  Mode 1, PID 14
+  22900  TX:  7DF   Len:   2   01 14
+  22914  RX:  7EB   Len:   4   41 14 90 80
+
+TX-CAN:  Std: 7DF   Time:  23000   Len:  8   02 01 15 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  23005   Len:  8   04 41 15 85 80 00 00 00
+  23005  Mode 1, PID 15
+  23000  TX:  7DF   Len:   2   01 15
+  23005  RX:  7E8   Len:   4   41 15 85 80
+
+TX-CAN:  Std: 7DF   Time:  23100   Len:  8   02 01 18 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  23108   Len:  8   04 41 18 90 80 00 00 00
+  23108  Mode 1, PID 18
+  23100  TX:  7DF   Len:   2   01 18
+  23108  RX:  7E9   Len:   4   41 18 90 80
+
+TX-CAN:  Std: 7DF   Time:  23200   Len:  8   02 01 19 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  23211   Len:  8   04 41 19 85 80 00 00 00
+  23211  Mode 1, PID 19
+  23200  TX:  7DF   Len:   2   01 19
+  23211  RX:  7EA   Len:   4   41 19 85 80
+
+TX-CAN:  Std: 7DF   Time:  23300   Len:  8   02 01 1C 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  23314   Len:  8   03 41 1C 06 00 00 00 00
+  23314  Mode 1, PID 1C
+  23300  TX:  7DF   Len:   2   01 1C
+  23314  RX:  7EB   Len:   3   41 1C 06
+
+TX-CAN:  Std: 7DF   Time:  23400   Len:  8   02 01 1F 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  23405   Len:  8   04 41 1F 01 2C 00 00 00
+  23405  Mode 1, PID 1F
+  23400  TX:  7DF   Len:   2   01 1F
+  23405  RX:  7E8   Len:   4   41 1F 01 2C
+
+TX-CAN:  Std: 7DF   Time:  23500   Len:  8   02 01 21 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  23508   Len:  8   04 41 21 00 02 00 00 00
+  23508  Mode 1, PID 21
+  23500  TX:  7DF   Len:   2   01 21
+  23508  RX:  7E9   Len:   4   41 21 00 02
+
+TX-CAN:  Std: 7DF   Time:  23600   Len:  8   02 01 2C 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  23611   Len:  8   03 41 2C 00 00 00 00 00
+  23611  Mode 1, PID 2C
+  23600  TX:  7DF   Len:   2   01 2C
+  23611  RX:  7EA   Len:   3   41 2C 00
+
+TX-CAN:  Std: 7DF   Time:  23700   Len:  8   02 01 2D 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  23714   Len:  8   03 41 2D 80 00 00 00 00
+  23714  Mode 1, PID 2D
+  23700  TX:  7DF   Len:   2   01 2D
+  23714  RX:  7EB   Len:   3   41 2D 80
+
+TX-CAN:  Std: 7DF   Time:  23800   Len:  8   02 01 2E 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  23805   Len:  8   03 41 2E 10 00 00 00 00
+  23805  Mode 1, PID 2E
+  23800  TX:  7DF   Len:   2   01 2E
+  23805  RX:  7E8   Len:   3   41 2E 10
+
+TX-CAN:  Std: 7DF   Time:  23900   Len:  8   02 01 2F 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  23908   Len:  8   03 41 2F A0 00 00 00 00
+  23908  Mode 1, PID 2F
+  23900  TX:  7DF   Len:   2   01 2F
+  23908  RX:  7E9   Len:   3   41 2F A0
+
+TX-CAN:  Std: 7DF   Time:  24000   Len:  8   02 01 30 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  24011   Len:  8   03 41 30 00 00 00 00 00
+  24011  Mode 1, PID 30
+  24000  TX:  7DF   Len:   2   01 30
+  24011  RX:  7EA   Len:   3   41 30 00
+
+TX-CAN:  Std: 7DF   Time:  24100   Len:  8   02 01 31 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  24114   Len:  8   04 41 31 00 10 00 00 00
+  24114  Mode 1, PID 31
+  24100  TX:  7DF   Len:   2   01 31
+  24114  RX:  7EB   Len:   4   41 31 00 10
+
+TX-CAN:  Std: 7DF   Time:  24200   Len:  8   02 01 32 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  24205   Len:  8   04 41 32 00 00 00 00 00
+  24205  Mode 1, PID 32
+  24200  TX:  7DF   Len:   2   01 32
+  24205  RX:  7E8   Len:   4   41 32 00 00
+
+TX-CAN:  Std: 7DF   Time:  24300   Len:  8   02 01 33 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  24308   Len:  8   03 41 33 64 00 00 00 00
+  24308  Mode 1, PID 33
+  24300  TX:  7DF   Len:   2   01 33
+  24308  RX:  7E9   Len:   3   41 33 64
+
+TX-CAN:  Std: 7DF   Time:  24400   Len:  8   02 01 3C 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  24411   Len:  8   04 41 3C 17 70 00 00 00
+  24411  Mode 1, PID 3C
+  24400  TX:  7DF   Len:   2   01 3C
+  24411  RX:  7EA   Len:   4   41 3C 17 70
+
+TX-CAN:  Std: 7DF   Time:  24500   Len:  8   02 01 3D 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  24514   Len:  8   04 41 3D 17 70 00 00 00
+  24514  Mode 1, PID 3D
+  24500  TX:  7DF   Len:   2   01 3D
+  24514  RX:  7EB   Len:   4   41 3D 17 70
+
+TX-CAN:  Std: 7DF   Time:  24600   Len:  8   02 01 3E 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  24605   Len:  8   04 41 3E 17 00 00 00 00
+  24605  Mode 1, PID 3E
+  24600  TX:  7DF   Len:   2   01 3E
+  24605  RX:  7E8   Len:   4   41 3E 17 00
+
+TX-CAN:  Std: 7DF   Time:  24700   Len:  8   02 01 3F 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  24708   Len:  8   04 41 3F 17 00 00 00 00
+  24708  Mode 1, PID 3F
+  24700  TX:  7DF   Len:   2   01 3F
+  24708  RX:  7E9   Len:   4   41 3F 17 00
+
+TX-CAN:  Std: 7DF   Time:  24800   Len:  8   02 01 42 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  24811   Len:  8   04 41 42 36 B0 00 00 00
+  24811  Mode 1, PID 42
+  24800  TX:  7DF   Len:   2   01 42
+  24811  RX:  7EA   Len:   4   41 42 36 B0
+
+TX-CAN:  Std: 7DF   Time:  24900   Len:  8   02 01 43 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  24914   Len:  8   04 41 43 00 32 00 00 00
+  24914  Mode 1, PID 43
+  24900  TX:  7DF   Len:   2   01 43
+  24914  RX:  7EB   Len:   4   41 43 00 32
+
+TX-CAN:  Std: 7DF   Time:  25000   Len:  8   02 01 44 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  25005   Len:  8   04 41 44 80 00 00 00 00
+  25005  Mode 1, PID 44
+  25000  TX:  7DF   Len:   2   01 44
+  25005  RX:  7E8   Len:   4   41 44 80 00
+
+TX-CAN:  Std: 7DF   Time:  25100   Len:  8   02 01 45 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  25108   Len:  8   03 41 45 15 00 00 00 00
+  25108  Mode 1, PID 45
+  25100  TX:  7DF   Len:   2   01 45
+  25108  RX:  7E9   Len:   3   41 45 15
+
+TX-CAN:  Std: 7DF   Time:  25200   Len:  8   02 01 46 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  25211   Len:  8   03 41 46 41 00 00 00 00
+  25211  Mode 1, PID 46
+  25200  TX:  7DF   Len:   2   01 46
+  25211  RX:  7EA   Len:   3   41 46 41
+
+TX-CAN:  Std: 7DF   Time:  25300   Len:  8   02 01 47 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  25314   Len:  8   03 41 47 25 00 00 00 00
+  25314  Mode 1, PID 47
+  25300  TX:  7DF   Len:   2   01 47
+  25314  RX:  7EB   Len:   3   41 47 25
+
+TX-CAN:  Std: 7DF   Time:  25400   Len:  8   02 01 48 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  25405   Len:  8   03 41 48 25 00 00 00 00
+  25405  Mode 1, PID 48
+  25400  TX:  7DF   Len:   2   01 48
+  25405  RX:  7E8   Len:   3   41 48 25
+
+TX-CAN:  Std: 7DF   Time:  25500   Len:  8   02 01 49 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  25508   Len:  8   03 41 49 20 00 00 00 00
+  25508  Mode 1, PID 49
+  25500  TX:  7DF   Len:   2   01 49
+  25508  RX:  7E9   Len:   3   41 49 20
+
+TX-CAN:  Std: 7DF   Time:  25600   Len:  8   02 01 4A 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  25611   Len:  8   03 41 4A 20 00 00 00 00
+  25611  Mode 1, PID 4A
+  25600  TX:  7DF   Len:   2   01 4A
+  25611  RX:  7EA   Len:   3   41 4A 20
+
+TX-CAN:  Std: 7DF   Time:  25700   Len:  8   02 01 4B 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  25714   Len:  8   03 41 4B 20 00 00 00 00
+  25714  Mode 1, PID 4B
+  25700  TX:  7DF   Len:   2   01 4B
+  25714  RX:  7EB   Len:   3   41 4B 20
+
+TX-CAN:  Std: 7DF   Time:  25800   Len:  8   02 01 4C 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  25805   Len:  8   03 41 4C 22 00 00 00 00
+  25805  Mode 1, PID 4C
+  25800  TX:  7DF   Len:   2   01 4C
+  25805  RX:  7E8   Len:   3   41 4C 22
+
+TX-CAN:  Std: 7DF   Time:  25900   Len:  8   02 01 4D 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  25908   Len:  8   04 41 4D 00 05 00 00 00
+  25908  Mode 1, PID 4D
+  25900  TX:  7DF   Len:   2   01 4D
+  25908  RX:  7E9   Len:   4   41 4D 00 05
+
+TX-CAN:  Std: 7DF   Time:  26000   Len:  8   02 01 4E 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  26011   Len:  8   04 41 4E 00 10 00 00 00
+  26011  Mode 1, PID 4E
+  26000  TX:  7DF   Len:   2   01 4E
+  26011  RX:  7EA   Len:   4   41 4E 00 10
+
+TX-CAN:  Std: 7DF   Time:  26100   Len:  8   03 02 02 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  26105   Len:  8   05 42 02 00 03 01 00 00
+  26105  Mode 2, PID 02, Frame 0
+  26100  TX:  7DF   Len:   3   02 02 00
+  26105  RX:  7E8   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7E9   Time:  26108   Len:  8   05 42 02 00 03 01 00 00
+  26108  Mode 2, PID 02, Frame 0
+  26100  TX:  7DF   Len:   3   02 02 00
+  26108  RX:  7E9   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7EA   Time:  26111   Len:  8   05 42 02 00 03 01 00 00
+  26111  Mode 2, PID 02, Frame 0
+  26100  TX:  7DF   Len:   3   02 02 00
+  26111  RX:  7EA   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7EB   Time:  26114   Len:  8   05 42 02 00 03 01 00 00
+  26114  Mode 2, PID 02, Frame 0
+  26100  TX:  7DF   Len:   3   02 02 00
+  26114  RX:  7EB   Len:   5   42 02 00 03 01
+
+TX-CAN:  Std: 7DF   Time:  26200   Len:  8   03 02 03 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  26205   Len:  8   05 42 03 00 02 00 00 00
+  26205  Mode 2, PID 03, Frame 0
+  26200  TX:  7DF   Len:   3   02 03 00
+  26205  RX:  7E8   Len:   5   42 03 00 02 00
+
+TX-CAN:  Std: 7DF   Time:  26300   Len:  8   03 02 04 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  26308   Len:  8   04 42 04 00 41 00 00 00
+  26308  Mode 2, PID 04, Frame 0
+  26300  TX:  7DF   Len:   3   02 04 00
+  26308  RX:  7E9   Len:   4   42 04 00 41
+
+TX-CAN:  Std: 7DF   Time:  26400   Len:  8   03 02 05 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  26411   Len:  8   04 42 05 00 7B 00 00 00
+  26411  Mode 2, PID 05, Frame 0
+  26400  TX:  7DF   Len:   3   02 05 00
+  26411  RX:  7EA   Len:   4   42 05 00 7B
+
+TX-CAN:  Std: 7DF   Time:  26500   Len:  8   03 02 06 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  26514   Len:  8   04 42 06 00 80 00 00 00
+  26514  Mode 2, PID 06, Frame 0
+  26500  TX:  7DF   Len:   3   02 06 00
+  26514  RX:  7EB   Len:   4   42 06 00 80
+
+TX-CAN:  Std: 7DF   Time:  26600   Len:  8   03 02 07 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  26605   Len:  8   04 42 07 00 7F 00 00 00
+  26605  Mode 2, PID 07, Frame 0
+  26600  TX:  7DF   Len:   3   02 07 00
+  26605  RX:  7E8   Len:   4   42 07 00 7F
+
+TX-CAN:  Std: 7DF   Time:  26700   Len:  8   03 02 08 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  26708   Len:  8   04 42 08 00 81 00 00 00
+  26708  Mode 2, PID 08, Frame 0
+  26700  TX:  7DF   Len:   3   02 08 00
+  26708  RX:  7E9   Len:   4   42 08 00 81
+
+TX-CAN:  Std: 7DF   Time:  26800   Len:  8   03 02 09 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  26811   Len:  8   04 42 09 00 80 00 00 00
+  26811  Mode 2, PID 09, Frame 0
+  26800  TX:  7DF   Len:   3   02 09 00
+  26811  RX:  7EA   Len:   4   42 09 00 80
+
+TX-CAN:  Std: 7DF   Time:  26900   Len:  8   03 02 0A 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  26914   Len:  8   04 42 0A 00 64 00 00 00
+  26914  Mode 2, PID 0A, Frame 0
+  26900  TX:  7DF   Len:   3   02 0A 00
+  26914  RX:  7EB   Len:   4   42 0A 00 64
+
+TX-CAN:  Std: 7DF   Time:  27000   Len:  8   03 02 0B 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  27005   Len:  8   04 42 0B 00 24 00 00 00
+  27005  Mode 2, PID 0B, Frame 0
+  27000  TX:  7DF   Len:   3   02 0B 00
+  27005  RX:  7E8   Len:   4   42 0B 00 24
+
+TX-CAN:  Std: 7DF   Time:  27100   Len:  8   03 02 0C 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  27105   Len:  8   05 42 0C 00 19 00 00 00
+  27105  Mode 2, PID 0C, Frame 0
+  27100  TX:  7DF   Len:   3   02 0C 00
+  27105  RX:  7E8   Len:   5   42 0C 00 19 00
+
+RX-CAN:  Std: 7E9   Time:  27108   Len:  8   05 42 0C 00 19 00 00 00
+  27108  Mode 2, PID 0C, Frame 0
+  27100  TX:  7DF   Len:   3   02 0C 00
+  27108  RX:  7E9   Len:   5   42 0C 00 19 00
+
+RX-CAN:  Std: 7EA   Time:  27111   Len:  8   05 42 0C 00 19 00 00 00
+  27111  Mode 2, PID 0C, Frame 0
+  27100  TX:  7DF   Len:   3   02 0C 00
+  27111  RX:  7EA   Len:   5   42 0C 00 19 00
+
+RX-CAN:  Std: 7EB   Time:  27114   Len:  8   05 42 0C 00 19 00 00 00
+  27114  Mode 2, PID 0C, Frame 0
+  27100  TX:  7DF   Len:   3   02 0C 00
+  27114  RX:  7EB   Len:   5   42 0C 00 19 00
+
+TX-CAN:  Std: 7DF   Time:  27200   Len:  8   03 02 0D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  27205   Len:  8   04 42 0D 00 19 00 00 00
+  27205  Mode 2, PID 0D, Frame 0
+  27200  TX:  7DF   Len:   3   02 0D 00
+  27205  RX:  7E8   Len:   4   42 0D 00 19
+
+RX-CAN:  Std: 7E9   Time:  27208   Len:  8   04 42 0D 00 19 00 00 00
+  27208  Mode 2, PID 0D, Frame 0
+  27200  TX:  7DF   Len:   3   02 0D 00
+  27208  RX:  7E9   Len:   4   42 0D 00 19
+
+RX-CAN:  Std: 7EA   Time:  27211   Len:  8   04 42 0D 00 19 00 00 00
+  27211  Mode 2, PID 0D, Frame 0
+  27200  TX:  7DF   Len:   3   02 0D 00
+  27211  RX:  7EA   Len:   4   42 0D 00 19
+
+RX-CAN:  Std: 7EB   Time:  27214   Len:  8   04 42 0D 00 19 00 00 00
+  27214  Mode 2, PID 0D, Frame 0
+  27200  TX:  7DF   Len:   3   02 0D 00
+  27214  RX:  7EB   Len:   4   42 0D 00 19
+
+TX-CAN:  Std: 7DF   Time:  27300   Len:  8   03 02 0E 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  27314   Len:  8   04 42 0E 00 94 00 00 00
+  27314  Mode 2, PID 0E, Frame 0
+  27300  TX:  7DF   Len:   3   02 0E 00
+  27314  RX:  7EB   Len:   4   42 0E 00 94
+
+TX-CAN:  Std: 7DF   Time:  27400   Len:  8   03 02 0F 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  27405   Len:  8   04 42 0F 00 41 00 00 00
+  27405  Mode 2, PID 0F, Frame 0
+  27400  TX:  7DF   Len:   3   02 0F 00
+  27405  RX:  7E8   Len:   4   42 0F 00 41
+
+TX-CAN:  Std: 7DF   Time:  27500   Len:  8   03 02 10 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  27508   Len:  8   05 42 10 00 03 20 00 00
+  27508  Mode 2, PID 10, Frame 0
+  27500  TX:  7DF   Len:   3   02 10 00
+  27508  RX:  7E9   Len:   5   42 10 00 03 20
+
+TX-CAN:  Std: 7DF   Time:  27600   Len:  8   03 02 11 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  27611   Len:  8   04 42 11 00 30 00 00 00
+  27611  Mode 2, PID 11, Frame 0
+  27600  TX:  7DF   Len:   3   02 11 00
+  27611  RX:  7EA   Len:   4   42 11 00 30
+
+TX-CAN:  Std: 7DF   Time:  27700   Len:  8   03 02 12 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  27714   Len:  8   04 42 12 00 01 00 00 00
+  27714  Mode 2, PID 12, Frame 0
+  27700  TX:  7DF   Len:   3   02 12 00
+  27714  RX:  7EB   Len:   4   42 12 00 01
+
+TX-CAN:  Std: 7DF   Time:  27800   Len:  8   03 02 13 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  27805   Len:  8   04 42 13 00 33 00 00 00
+  27805  Mode 2, PID 13, Frame 0
+  27800  TX:  7DF   Len:   3   02 13 00
+  27805  RX:  7E8   Len:   4   42 13 00 33
+
+TX-CAN:  Std: 7DF   Time:  27900   Len:  8   03 02 14 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  27908   Len:  8   05 42 14 00 90 80 00 00
+  27908  Mode 2, PID 14, Frame 0
+  27900  TX:  7DF   Len:   3   02 14 00
+  27908  RX:  7E9   Len:   5   42 14 00 90 80
+
+TX-CAN:  Std: 7DF   Time:  28000   Len:  8   03 02 15 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  28011   Len:  8   05 42 15 00 85 80 00 00
+  28011  Mode 2, PID 15, Frame 0
+  28000  TX:  7DF   Len:   3   02 15 00
+  28011  RX:  7EA   Len:   5   42 15 00 85 80
+
+TX-CAN:  Std: 7DF   Time:  28100   Len:  8   03 02 18 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  28114   Len:  8   05 42 18 00 90 80 00 00
+  28114  Mode 2, PID 18, Frame 0
+  28100  TX:  7DF   Len:   3   02 18 00
+  28114  RX:  7EB   Len:   5   42 18 00 90 80
+
+TX-CAN:  Std: 7DF   Time:  28200   Len:  8   03 02 19 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  28205   Len:  8   05 42 19 00 85 80 00 00
+  28205  Mode 2, PID 19, Frame 0
+  28200  TX:  7DF   Len:   3   02 19 00
+  28205  RX:  7E8   Len:   5   42 19 00 85 80
+
+TX-CAN:  Std: 7DF   Time:  28300   Len:  8   03 02 1F 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  28308   Len:  8   05 42 1F 00 01 2C 00 00
+  28308  Mode 2, PID 1F, Frame 0
+  28300  TX:  7DF   Len:   3   02 1F 00
+  28308  RX:  7E9   Len:   5   42 1F 00 01 2C
+
+TX-CAN:  Std: 7DF   Time:  28400   Len:  8   03 02 21 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  28411   Len:  8   05 42 21 00 00 02 00 00
+  28411  Mode 2, PID 21, Frame 0
+  28400  TX:  7DF   Len:   3   02 21 00
+  28411  RX:  7EA   Len:   5   42 21 00 00 02
+
+TX-CAN:  Std: 7DF   Time:  28500   Len:  8   03 02 2C 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  28514   Len:  8   04 42 2C 00 00 00 00 00
+  28514  Mode 2, PID 2C, Frame 0
+  28500  TX:  7DF   Len:   3   02 2C 00
+  28514  RX:  7EB   Len:   4   42 2C 00 00
+
+TX-CAN:  Std: 7DF   Time:  28600   Len:  8   03 02 2D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  28605   Len:  8   04 42 2D 00 80 00 00 00
+  28605  Mode 2, PID 2D, Frame 0
+  28600  TX:  7DF   Len:   3   02 2D 00
+  28605  RX:  7E8   Len:   4   42 2D 00 80
+
+TX-CAN:  Std: 7DF   Time:  28700   Len:  8   03 02 2E 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  28708   Len:  8   04 42 2E 00 10 00 00 00
+  28708  Mode 2, PID 2E, Frame 0
+  28700  TX:  7DF   Len:   3   02 2E 00
+  28708  RX:  7E9   Len:   4   42 2E 00 10
+
+TX-CAN:  Std: 7DF   Time:  28800   Len:  8   03 02 2F 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  28811   Len:  8   04 42 2F 00 A0 00 00 00
+  28811  Mode 2, PID 2F, Frame 0
+  28800  TX:  7DF   Len:   3   02 2F 00
+  28811  RX:  7EA   Len:   4   42 2F 00 A0
+
+TX-CAN:  Std: 7DF   Time:  28900   Len:  8   03 02 30 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  28914   Len:  8   04 42 30 00 00 00 00 00
+  28914  Mode 2, PID 30, Frame 0
+  28900  TX:  7DF   Len:   3   02 30 00
+  28914  RX:  7EB   Len:   4   42 30 00 00
+
+TX-CAN:  Std: 7DF   Time:  29000   Len:  8   03 02 31 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  29005   Len:  8   05 42 31 00 00 10 00 00
+  29005  Mode 2, PID 31, Frame 0
+  29000  TX:  7DF   Len:   3   02 31 00
+  29005  RX:  7E8   Len:   5   42 31 00 00 10
+
+TX-CAN:  Std: 7DF   Time:  29100   Len:  8   03 02 32 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  29108   Len:  8   05 42 32 00 00 00 00 00
+  29108  Mode 2, PID 32, Frame 0
+  29100  TX:  7DF   Len:   3   02 32 00
+  29108  RX:  7E9   Len:   5   42 32 00 00 00
+
+TX-CAN:  Std: 7DF   Time:  29200   Len:  8   03 02 33 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  29211   Len:  8   04 42 33 00 64 00 00 00
+  29211  Mode 2, PID 33, Frame 0
+  29200  TX:  7DF   Len:   3   02 33 00
+  29211  RX:  7EA   Len:   4   42 33 00 64
+
+TX-CAN:  Std: 7DF   Time:  29300   Len:  8   03 02 3C 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  29314   Len:  8   05 42 3C 00 17 70 00 00
+  29314  Mode 2, PID 3C, Frame 0
+  29300  TX:  7DF   Len:   3   02 3C 00
+  29314  RX:  7EB   Len:   5   42 3C 00 17 70
+
+TX-CAN:  Std: 7DF   Time:  29400   Len:  8   03 02 3D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  29405   Len:  8   05 42 3D 00 17 70 00 00
+  29405  Mode 2, PID 3D, Frame 0
+  29400  TX:  7DF   Len:   3   02 3D 00
+  29405  RX:  7E8   Len:   5   42 3D 00 17 70
+
+TX-CAN:  Std: 7DF   Time:  29500   Len:  8   03 02 3E 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  29508   Len:  8   05 42 3E 00 17 00 00 00
+  29508  Mode 2, PID 3E, Frame 0
+  29500  TX:  7DF   Len:   3   02 3E 00
+  29508  RX:  7E9   Len:   5   42 3E 00 17 00
+
+TX-CAN:  Std: 7DF   Time:  29600   Len:  8   03 02 3F 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  29611   Len:  8   05 42 3F 00 17 00 00 00
+  29611  Mode 2, PID 3F, Frame 0
+  29600  TX:  7DF   Len:   3   02 3F 00
+  29611  RX:  7EA   Len:   5   42 3F 00 17 00
+
+TX-CAN:  Std: 7DF   Time:  29700   Len:  8   03 02 42 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  29714   Len:  8   05 42 42 00 36 B0 00 00
+  29714  Mode 2, PID 42, Frame 0
+  29700  TX:  7DF   Len:   3   02 42 00
+  29714  RX:  7EB   Len:   5   42 42 00 36 B0
+
+TX-CAN:  Std: 7DF   Time:  29800   Len:  8   03 02 43 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  29805   Len:  8   05 42 43 00 00 32 00 00
+  29805  Mode 2, PID 43, Frame 0
+  29800  TX:  7DF   Len:   3   02 43 00
+  29805  RX:  7E8   Len:   5   42 43 00 00 32
+
+TX-CAN:  Std: 7DF   Time:  29900   Len:  8   03 02 44 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  29908   Len:  8   05 42 44 00 80 00 00 00
+  29908  Mode 2, PID 44, Frame 0
+  29900  TX:  7DF   Len:   3   02 44 00
+  29908  RX:  7E9   Len:   5   42 44 00 80 00
+
+TX-CAN:  Std: 7DF   Time:  30000   Len:  8   03 02 45 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  30011   Len:  8   04 42 45 00 15 00 00 00
+  30011  Mode 2, PID 45, Frame 0
+  30000  TX:  7DF   Len:   3   02 45 00
+  30011  RX:  7EA   Len:   4   42 45 00 15
+
+TX-CAN:  Std: 7DF   Time:  30100   Len:  8   03 02 46 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  30114   Len:  8   04 42 46 00 41 00 00 00
+  30114  Mode 2, PID 46, Frame 0
+  30100  TX:  7DF   Len:   3   02 46 00
+  30114  RX:  7EB   Len:   4   42 46 00 41
+
+TX-CAN:  Std: 7DF   Time:  30200   Len:  8   03 02 47 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  30205   Len:  8   04 42 47 00 25 00 00 00
+  30205  Mode 2, PID 47, Frame 0
+  30200  TX:  7DF   Len:   3   02 47 00
+  30205  RX:  7E8   Len:   4   42 47 00 25
+
+TX-CAN:  Std: 7DF   Time:  30300   Len:  8   03 02 48 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  30308   Len:  8   04 42 48 00 25 00 00 00
+  30308  Mode 2, PID 48, Frame 0
+  30300  TX:  7DF   Len:   3   02 48 00
+  30308  RX:  7E9   Len:   4   42 48 00 25
+
+TX-CAN:  Std: 7DF   Time:  30400   Len:  8   03 02 49 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  30411   Len:  8   04 42 49 00 20 00 00 00
+  30411  Mode 2, PID 49, Frame 0
+  30400  TX:  7DF   Len:   3   02 49 00
+  30411  RX:  7EA   Len:   4   42 49 00 20
+
+TX-CAN:  Std: 7DF   Time:  30500   Len:  8   03 02 4A 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  30514   Len:  8   04 42 4A 00 20 00 00 00
+  30514  Mode 2, PID 4A, Frame 0
+  30500  TX:  7DF   Len:   3   02 4A 00
+  30514  RX:  7EB   Len:   4   42 4A 00 20
+
+TX-CAN:  Std: 7DF   Time:  30600   Len:  8   03 02 4B 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  30605   Len:  8   04 42 4B 00 20 00 00 00
+  30605  Mode 2, PID 4B, Frame 0
+  30600  TX:  7DF   Len:   3   02 4B 00
+  30605  RX:  7E8   Len:   4   42 4B 00 20
+
+TX-CAN:  Std: 7DF   Time:  30700   Len:  8   03 02 4C 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  30708   Len:  8   04 42 4C 00 22 00 00 00
+  30708  Mode 2, PID 4C, Frame 0
+  30700  TX:  7DF   Len:   3   02 4C 00
+  30708  RX:  7E9   Len:   4   42 4C 00 22
+
+TX-CAN:  Std: 7DF   Time:  30800   Len:  8   03 02 4D 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  30811   Len:  8   05 42 4D 00 00 05 00 00
+  30811  Mode 2, PID 4D, Frame 0
+  30800  TX:  7DF   Len:   3   02 4D 00
+  30811  RX:  7EA   Len:   5   42 4D 00 00 05
+
+TX-CAN:  Std: 7DF   Time:  30900   Len:  8   03 02 4E 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  30914   Len:  8   05 42 4E 00 00 10 00 00
+  30914  Mode 2, PID 4E, Frame 0
+  30900  TX:  7DF   Len:   3   02 4E 00
+  30914  RX:  7EB   Len:   5   42 4E 00 00 10
+
+TX-CAN:  Std: 7DF   Time:  31000   Len:  8   02 01 01 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  31005   Len:  8   06 41 01 01 87 07 00 00
+  31005  Mode 1, PID 01
+  31000  TX:  7DF   Len:   2   01 01
+  31005  RX:  7E8   Len:   6   41 01 01 87 07 00
+
+RX-CAN:  Std: 7E9   Time:  31008   Len:  8   06 41 01 01 87 07 00 00
+  31008  Mode 1, PID 01
+  31000  TX:  7DF   Len:   2   01 01
+  31008  RX:  7E9   Len:   6   41 01 01 87 07 00
+
+RX-CAN:  Std: 7EA   Time:  31011   Len:  8   06 41 01 01 87 07 00 00
+  31011  Mode 1, PID 01
+  31000  TX:  7DF   Len:   2   01 01
+  31011  RX:  7EA   Len:   6   41 01 01 87 07 00
+
+RX-CAN:  Std: 7EB   Time:  31014   Len:  8   06 41 01 01 87 07 00 00
+  31014  Mode 1, PID 01
+  31000  TX:  7DF   Len:   2   01 01
+  31014  RX:  7EB   Len:   6   41 01 01 87 07 00
+
+TX-CAN:  Std: 7DF   Time:  31100   Len:  8   02 01 02 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  31105   Len:  8   04 41 02 03 01 00 00 00
+  31105  Mode 1, PID 02
+  31100  TX:  7DF   Len:   2   01 02
+  31105  RX:  7E8   Len:   4   41 02 03 01
+
+RX-CAN:  Std: 7E9   Time:  31108   Len:  8   04 41 02 03 01 00 00 00
+  31108  Mode 1, PID 02
+  31100  TX:  7DF   Len:   2   01 02
+  31108  RX:  7E9   Len:   4   41 02 03 01
+
+RX-CAN:  Std: 7EA   Time:  31111   Len:  8   04 41 02 03 01 00 00 00
+  31111  Mode 1, PID 02
+  31100  TX:  7DF   Len:   2   01 02
+  31111  RX:  7EA   Len:   4   41 02 03 01
+
+RX-CAN:  Std: 7EB   Time:  31114   Len:  8   04 41 02 03 01 00 00 00
+  31114  Mode 1, PID 02
+  31100  TX:  7DF   Len:   2   01 02
+  31114  RX:  7EB   Len:   4   41 02 03 01
+
+TX-CAN:  Std: 7DF   Time:  31200   Len:  8   02 01 03 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  31211   Len:  8   04 41 03 02 00 00 00 00
+  31211  Mode 1, PID 03
+  31200  TX:  7DF   Len:   2   01 03
+  31211  RX:  7EA   Len:   4   41 03 02 00
+
+TX-CAN:  Std: 7DF   Time:  31300   Len:  8   02 01 04 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  31314   Len:  8   03 41 04 2D 00 00 00 00
+  31314  Mode 1, PID 04
+  31300  TX:  7DF   Len:   2   01 04
+  31314  RX:  7EB   Len:   3   41 04 2D
+
+TX-CAN:  Std: 7DF   Time:  31400   Len:  8   02 01 05 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  31405   Len:  8   03 41 05 80 00 00 00 00
+  31405  Mode 1, PID 05
+  31400  TX:  7DF   Len:   2   01 05
+  31405  RX:  7E8   Len:   3   41 05 80
+
+TX-CAN:  Std: 7DF   Time:  31500   Len:  8   02 01 06 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  31508   Len:  8   03 41 06 80 00 00 00 00
+  31508  Mode 1, PID 06
+  31500  TX:  7DF   Len:   2   01 06
+  31508  RX:  7E9   Len:   3   41 06 80
+
+TX-CAN:  Std: 7DF   Time:  31600   Len:  8   02 01 07 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  31611   Len:  8   03 41 07 7F 00 00 00 00
+  31611  Mode 1, PID 07
+  31600  TX:  7DF   Len:   2   01 07
+  31611  RX:  7EA   Len:   3   41 07 7F
+
+TX-CAN:  Std: 7DF   Time:  31700   Len:  8   02 01 08 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  31714   Len:  8   03 41 08 81 00 00 00 00
+  31714  Mode 1, PID 08
+  31700  TX:  7DF   Len:   2   01 08
+  31714  RX:  7EB   Len:   3   41 08 81
+
+TX-CAN:  Std: 7DF   Time:  31800   Len:  8   02 01 09 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  31805   Len:  8   03 41 09 80 00 00 00 00
+  31805  Mode 1, PID 09
+  31800  TX:  7DF   Len:   2   01 09
+  31805  RX:  7E8   Len:   3   41 09 80
+
+TX-CAN:  Std: 7DF   Time:  31900   Len:  8   02 01 0A 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  31908   Len:  8   03 41 0A 64 00 00 00 00
+  31908  Mode 1, PID 0A
+  31900  TX:  7DF   Len:   2   01 0A
+  31908  RX:  7E9   Len:   3   41 0A 64
+
+TX-CAN:  Std: 7DF   Time:  32000   Len:  8   02 01 0B 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  32011   Len:  8   03 41 0B 24 00 00 00 00
+  32011  Mode 1, PID 0B
+  32000  TX:  7DF   Len:   2   01 0B
+  32011  RX:  7EA   Len:   3   41 0B 24
+
+TX-CAN:  Std: 7DF   Time:  32100   Len:  8   02 01 0C 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  32105   Len:  8   04 41 0C 12 C0 00 00 00
+  32105  Mode 1, PID 0C
+  32100  TX:  7DF   Len:   2   01 0C
+  32105  RX:  7E8   Len:   4   41 0C 12 C0
+
+RX-CAN:  Std: 7E9   Time:  32108   Len:  8   04 41 0C 12 C0 00 00 00
+  32108  Mode 1, PID 0C
+  32100  TX:  7DF   Len:   2   01 0C
+  32108  RX:  7E9   Len:   4   41 0C 12 C0
+
+RX-CAN:  Std: 7EA   Time:  32111   Len:  8   04 41 0C 12 C0 00 00 00
+  32111  Mode 1, PID 0C
+  32100  TX:  7DF   Len:   2   01 0C
+  32111  RX:  7EA   Len:   4   41 0C 12 C0
+
+RX-CAN:  Std: 7EB   Time:  32114   Len:  8   04 41 0C 12 C0 00 00 00
+  32114  Mode 1, PID 0C
+  32100  TX:  7DF   Len:   2   01 0C
+  32114  RX:  7EB   Len:   4   41 0C 12 C0
+
+TX-CAN:  Std: 7DF   Time:  32200   Len:  8   02 01 0D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  32205   Len:  8   03 41 0D 14 00 00 00 00
+  32205  Mode 1, PID 0D
+  32200  TX:  7DF   Len:   2   01 0D
+  32205  RX:  7E8   Len:   3   41 0D 14
+
+RX-CAN:  Std: 7E9   Time:  32208   Len:  8   03 41 0D 14 00 00 00 00
+  32208  Mode 1, PID 0D
+  32200  TX:  7DF   Len:   2   01 0D
+  32208  RX:  7E9   Len:   3   41 0D 14
+
+RX-CAN:  Std: 7EA   Time:  32211   Len:  8   03 41 0D 14 00 00 00 00
+  32211  Mode 1, PID 0D
+  32200  TX:  7DF   Len:   2   01 0D
+  32211  RX:  7EA   Len:   3   41 0D 14
+
+RX-CAN:  Std: 7EB   Time:  32214   Len:  8   03 41 0D 14 00 00 00 00
+  32214  Mode 1, PID 0D
+  32200  TX:  7DF   Len:   2   01 0D
+  32214  RX:  7EB   Len:   3   41 0D 14
+
+TX-CAN:  Std: 7DF   Time:  32300   Len:  8   02 01 0E 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  32308   Len:  8   03 41 0E 94 00 00 00 00
+  32308  Mode 1, PID 0E
+  32300  TX:  7DF   Len:   2   01 0E
+  32308  RX:  7E9   Len:   3   41 0E 94
+
+TX-CAN:  Std: 7DF   Time:  32400   Len:  8   02 01 0F 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  32411   Len:  8   03 41 0F 41 00 00 00 00
+  32411  Mode 1, PID 0F
+  32400  TX:  7DF   Len:   2   01 0F
+  32411  RX:  7EA   Len:   3   41 0F 41
+
+TX-CAN:  Std: 7DF   Time:  32500   Len:  8   02 01 10 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  32514   Len:  8   04 41 10 02 58 00 00 00
+  32514  Mode 1, PID 10
+  32500  TX:  7DF   Len:   2   01 10
+  32514  RX:  7EB   Len:   4   41 10 02 58
+
+TX-CAN:  Std: 7DF   Time:  32600   Len:  8   02 01 11 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  32605   Len:  8   03 41 11 26 00 00 00 00
+  32605  Mode 1, PID 11
+  32600  TX:  7DF   Len:   2   01 11
+  32605  RX:  7E8   Len:   3   41 11 26
+
+TX-CAN:  Std: 7DF   Time:  32700   Len:  8   02 01 12 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  32708   Len:  8   03 41 12 01 00 00 00 00
+  32708  Mode 1, PID 12
+  32700  TX:  7DF   Len:   2   01 12
+  32708  RX:  7E9   Len:   3   41 12 01
+
+TX-CAN:  Std: 7DF   Time:  32800   Len:  8   02 01 13 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  32811   Len:  8   03 41 13 33 00 00 00 00
+  32811  Mode 1, PID 13
+  32800  TX:  7DF   Len:   2   01 13
+  32811  RX:  7EA   Len:   3   41 13 33
+
+TX-CAN:  Std: 7DF   Time:  32900   Len:  8   02 01 14 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  32914   Len:  8   04 41 14 90 80 00 00 00
+  32914  Mode 1, PID 14
+  32900  TX:  7DF   Len:   2   01 14
+  32914  RX:  7EB   Len:   4   41 14 90 80
+
+TX-CAN:  Std: 7DF   Time:  33000   Len:  8   02 01 15 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  33005   Len:  8   04 41 15 85 80 00 00 00
+  33005  Mode 1, PID 15
+  33000  TX:  7DF   Len:   2   01 15
+  33005  RX:  7E8   Len:   4   41 15 85 80
+
+TX-CAN:  Std: 7DF   Time:  33100   Len:  8   02 01 18 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  33108   Len:  8   04 41 18 90 80 00 00 00
+  33108  Mode 1, PID 18
+  33100  TX:  7DF   Len:   2   01 18
+  33108  RX:  7E9   Len:   4   41 18 90 80
+
+TX-CAN:  Std: 7DF   Time:  33200   Len:  8   02 01 19 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  33211   Len:  8   04 41 19 85 80 00 00 00
+  33211  Mode 1, PID 19
+  33200  TX:  7DF   Len:   2   01 19
+  33211  RX:  7EA   Len:   4   41 19 85 80
+
+TX-CAN:  Std: 7DF   Time:  33300   Len:  8   02 01 1C 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  33314   Len:  8   03 41 1C 06 00 00 00 00
+  33314  Mode 1, PID 1C
+  33300  TX:  7DF   Len:   2   01 1C
+  33314  RX:  7EB   Len:   3   41 1C 06
+
+TX-CAN:  Std: 7DF   Time:  33400   Len:  8   02 01 1F 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  33405   Len:  8   04 41 1F 01 2C 00 00 00
+  33405  Mode 1, PID 1F
+  33400  TX:  7DF   Len:   2   01 1F
+  33405  RX:  7E8   Len:   4   41 1F 01 2C
+
+TX-CAN:  Std: 7DF   Time:  33500   Len:  8   02 01 21 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  33508   Len:  8   04 41 21 00 02 00 00 00
+  33508  Mode 1, PID 21
+  33500  TX:  7DF   Len:   2   01 21
+  33508  RX:  7E9   Len:   4   41 21 00 02
+
+TX-CAN:  Std: 7DF   Time:  33600   Len:  8   02 01 2C 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  33611   Len:  8   03 41 2C 00 00 00 00 00
+  33611  Mode 1, PID 2C
+  33600  TX:  7DF   Len:   2   01 2C
+  33611  RX:  7EA   Len:   3   41 2C 00
+
+TX-CAN:  Std: 7DF   Time:  33700   Len:  8   02 01 2D 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  33714   Len:  8   03 41 2D 80 00 00 00 00
+  33714  Mode 1, PID 2D
+  33700  TX:  7DF   Len:   2   01 2D
+  33714  RX:  7EB   Len:   3   41 2D 80
+
+TX-CAN:  Std: 7DF   Time:  33800   Len:  8   02 01 2E 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  33805   Len:  8   03 41 2E 10 00 00 00 00
+  33805  Mode 1, PID 2E
+  33800  TX:  7DF   Len:   2   01 2E
+  33805  RX:  7E8   Len:   3   41 2E 10
+
+TX-CAN:  Std: 7DF   Time:  33900   Len:  8   02 01 2F 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  33908   Len:  8   03 41 2F A0 00 00 00 00
+  33908  Mode 1, PID 2F
+  33900  TX:  7DF   Len:   2   01 2F
+  33908  RX:  7E9   Len:   3   41 2F A0
+
+TX-CAN:  Std: 7DF   Time:  34000   Len:  8   02 01 30 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  34011   Len:  8   03 41 30 00 00 00 00 00
+  34011  Mode 1, PID 30
+  34000  TX:  7DF   Len:   2   01 30
+  34011  RX:  7EA   Len:   3   41 30 00
+
+TX-CAN:  Std: 7DF   Time:  34100   Len:  8   02 01 31 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  34114   Len:  8   04 41 31 00 10 00 00 00
+  34114  Mode 1, PID 31
+  34100  TX:  7DF   Len:   2   01 31
+  34114  RX:  7EB   Len:   4   41 31 00 10
+
+TX-CAN:  Std: 7DF   Time:  34200   Len:  8   02 01 32 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  34205   Len:  8   04 41 32 00 00 00 00 00
+  34205  Mode 1, PID 32
+  34200  TX:  7DF   Len:   2   01 32
+  34205  RX:  7E8   Len:   4   41 32 00 00
+
+TX-CAN:  Std: 7DF   Time:  34300   Len:  8   02 01 33 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  34308   Len:  8   03 41 33 64 00 00 00 00
+  34308  Mode 1, PID 33
+  34300  TX:  7DF   Len:   2   01 33
+  34308  RX:  7E9   Len:   3   41 33 64
+
+TX-CAN:  Std: 7DF   Time:  34400   Len:  8   02 01 3C 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  34411   Len:  8   04 41 3C 17 70 00 00 00
+  34411  Mode 1, PID 3C
+  34400  TX:  7DF   Len:   2   01 3C
+  34411  RX:  7EA   Len:   4   41 3C 17 70
+
+TX-CAN:  Std: 7DF   Time:  34500   Len:  8   02 01 3D 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  34514   Len:  8   04 41 3D 17 70 00 00 00
+  34514  Mode 1, PID 3D
+  34500  TX:  7DF   Len:   2   01 3D
+  34514  RX:  7EB   Len:   4   41 3D 17 70
+
+TX-CAN:  Std: 7DF   Time:  34600   Len:  8   02 01 3E 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  34605   Len:  8   04 41 3E 17 00 00 00 00
+  34605  Mode 1, PID 3E
+  34600  TX:  7DF   Len:   2   01 3E
+  34605  RX:  7E8   Len:   4   41 3E 17 00
+
+TX-CAN:  Std: 7DF   Time:  34700   Len:  8   02 01 3F 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  34708   Len:  8   04 41 3F 17 00 00 00 00
+  34708  Mode 1, PID 3F
+  34700  TX:  7DF   Len:   2   01 3F
+  34708  RX:  7E9   Len:   4   41 3F 17 00
+
+TX-CAN:  Std: 7DF   Time:  34800   Len:  8   02 01 42 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  34811   Len:  8   04 41 42 36 B0 00 00 00
+  34811  Mode 1, PID 42
+  34800  TX:  7DF   Len:   2   01 42
+  34811  RX:  7EA   Len:   4   41 42 36 B0
+
+TX-CAN:  Std: 7DF   Time:  34900   Len:  8   02 01 43 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  34914   Len:  8   04 41 43 00 32 00 00 00
+  34914  Mode 1, PID 43
+  34900  TX:  7DF   Len:   2   01 43
+  34914  RX:  7EB   Len:   4   41 43 00 32
+
+TX-CAN:  Std: 7DF   Time:  35000   Len:  8   02 01 44 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  35005   Len:  8   04 41 44 80 00 00 00 00
+  35005  Mode 1, PID 44
+  35000  TX:  7DF   Len:   2   01 44
+  35005  RX:  7E8   Len:   4   41 44 80 00
+
+TX-CAN:  Std: 7DF   Time:  35100   Len:  8   02 01 45 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  35108   Len:  8   03 41 45 15 00 00 00 00
+  35108  Mode 1, PID 45
+  35100  TX:  7DF   Len:   2   01 45
+  35108  RX:  7E9   Len:   3   41 45 15
+
+TX-CAN:  Std: 7DF   Time:  35200   Len:  8   02 01 46 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  35211   Len:  8   03 41 46 41 00 00 00 00
+  35211  Mode 1, PID 46
+  35200  TX:  7DF   Len:   2   01 46
+  35211  RX:  7EA   Len:   3   41 46 41
+
+TX-CAN:  Std: 7DF   Time:  35300   Len:  8   02 01 47 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  35314   Len:  8   03 41 47 25 00 00 00 00
+  35314  Mode 1, PID 47
+  35300  TX:  7DF   Len:   2   01 47
+  35314  RX:  7EB   Len:   3   41 47 25
+
+TX-CAN:  Std: 7DF   Time:  35400   Len:  8   02 01 48 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  35405   Len:  8   03 41 48 25 00 00 00 00
+  35405  Mode 1, PID 48
+  35400  TX:  7DF   Len:   2   01 48
+  35405  RX:  7E8   Len:   3   41 48 25
+
+TX-CAN:  Std: 7DF   Time:  35500   Len:  8   02 01 49 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  35508   Len:  8   03 41 49 20 00 00 00 00
+  35508  Mode 1, PID 49
+  35500  TX:  7DF   Len:   2   01 49
+  35508  RX:  7E9   Len:   3   41 49 20
+
+TX-CAN:  Std: 7DF   Time:  35600   Len:  8   02 01 4A 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  35611   Len:  8   03 41 4A 20 00 00 00 00
+  35611  Mode 1, PID 4A
+  35600  TX:  7DF   Len:   2   01 4A
+  35611  RX:  7EA   Len:   3   41 4A 20
+
+TX-CAN:  Std: 7DF   Time:  35700   Len:  8   02 01 4B 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  35714   Len:  8   03 41 4B 20 00 00 00 00
+  35714  Mode 1, PID 4B
+  35700  TX:  7DF   Len:   2   01 4B
+  35714  RX:  7EB   Len:   3   41 4B 20
+
+TX-CAN:  Std: 7DF   Time:  35800   Len:  8   02 01 4C 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  35805   Len:  8   03 41 4C 22 00 00 00 00
+  35805  Mode 1, PID 4C
+  35800  TX:  7DF   Len:   2   01 4C
+  35805  RX:  7E8   Len:   3   41 4C 22
+
+TX-CAN:  Std: 7DF   Time:  35900   Len:  8   02 01 4D 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  35908   Len:  8   04 41 4D 00 05 00 00 00
+  35908  Mode 1, PID 4D
+  35900  TX:  7DF   Len:   2   01 4D
+  35908  RX:  7E9   Len:   4   41 4D 00 05
+
+TX-CAN:  Std: 7DF   Time:  36000   Len:  8   02 01 4E 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  36011   Len:  8   04 41 4E 00 10 00 00 00
+  36011  Mode 1, PID 4E
+  36000  TX:  7DF   Len:   2   01 4E
+  36011  RX:  7EA   Len:   4   41 4E 00 10
+
+TX-CAN:  Std: 7DF   Time:  36100   Len:  8   03 02 02 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  36105   Len:  8   05 42 02 00 03 01 00 00
+  36105  Mode 2, PID 02, Frame 0
+  36100  TX:  7DF   Len:   3   02 02 00
+  36105  RX:  7E8   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7E9   Time:  36108   Len:  8   05 42 02 00 03 01 00 00
+  36108  Mode 2, PID 02, Frame 0
+  36100  TX:  7DF   Len:   3   02 02 00
+  36108  RX:  7E9   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7EA   Time:  36111   Len:  8   05 42 02 00 03 01 00 00
+  36111  Mode 2, PID 02, Frame 0
+  36100  TX:  7DF   Len:   3   02 02 00
+  36111  RX:  7EA   Len:   5   42 02 00 03 01
+
+RX-CAN:  Std: 7EB   Time:  36114   Len:  8   05 42 02 00 03 01 00 00
+  36114  Mode 2, PID 02, Frame 0
+  36100  TX:  7DF   Len:   3   02 02 00
+  36114  RX:  7EB   Len:   5   42 02 00 03 01
+
+TX-CAN:  Std: 7DF   Time:  36200   Len:  8   03 02 03 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  36205   Len:  8   05 42 03 00 02 00 00 00
+  36205  Mode 2, PID 03, Frame 0
+  36200  TX:  7DF   Len:   3   02 03 00
+  36205  RX:  7E8   Len:   5   42 03 00 02 00
+
+TX-CAN:  Std: 7DF   Time:  36300   Len:  8   03 02 04 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  36308   Len:  8   04 42 04 00 41 00 00 00
+  36308  Mode 2, PID 04, Frame 0
+  36300  TX:  7DF   Len:   3   02 04 00
+  36308  RX:  7E9   Len:   4   42 04 00 41
+
+TX-CAN:  Std: 7DF   Time:  36400   Len:  8   03 02 05 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  36411   Len:  8   04 42 05 00 7B 00 00 00
+  36411  Mode 2, PID 05, Frame 0
+  36400  TX:  7DF   Len:   3   02 05 00
+  36411  RX:  7EA   Len:   4   42 05 00 7B
+
+TX-CAN:  Std: 7DF   Time:  36500   Len:  8   03 02 06 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  36514   Len:  8   04 42 06 00 80 00 00 00
+  36514  Mode 2, PID 06, Frame 0
+  36500  TX:  7DF   Len:   3   02 06 00
+  36514  RX:  7EB   Len:   4   42 06 00 80
+
+TX-CAN:  Std: 7DF   Time:  36600   Len:  8   03 02 07 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  36605   Len:  8   04 42 07 00 7F 00 00 00
+  36605  Mode 2, PID 07, Frame 0
+  36600  TX:  7DF   Len:   3   02 07 00
+  36605  RX:  7E8   Len:   4   42 07 00 7F
+
+TX-CAN:  Std: 7DF   Time:  36700   Len:  8   03 02 08 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  36708   Len:  8   04 42 08 00 81 00 00 00
+  36708  Mode 2, PID 08, Frame 0
+  36700  TX:  7DF   Len:   3   02 08 00
+  36708  RX:  7E9   Len:   4   42 08 00 81
+
+TX-CAN:  Std: 7DF   Time:  36800   Len:  8   03 02 09 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  36811   Len:  8   04 42 09 00 80 00 00 00
+  36811  Mode 2, PID 09, Frame 0
+  36800  TX:  7DF   Len:   3   02 09 00
+  36811  RX:  7EA   Len:   4   42 09 00 80
+
+TX-CAN:  Std: 7DF   Time:  36900   Len:  8   03 02 0A 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  36914   Len:  8   04 42 0A 00 64 00 00 00
+  36914  Mode 2, PID 0A, Frame 0
+  36900  TX:  7DF   Len:   3   02 0A 00
+  36914  RX:  7EB   Len:   4   42 0A 00 64
+
+TX-CAN:  Std: 7DF   Time:  37000   Len:  8   03 02 0B 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  37005   Len:  8   04 42 0B 00 24 00 00 00
+  37005  Mode 2, PID 0B, Frame 0
+  37000  TX:  7DF   Len:   3   02 0B 00
+  37005  RX:  7E8   Len:   4   42 0B 00 24
+
+TX-CAN:  Std: 7DF   Time:  37100   Len:  8   03 02 0C 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  37105   Len:  8   05 42 0C 00 19 00 00 00
+  37105  Mode 2, PID 0C, Frame 0
+  37100  TX:  7DF   Len:   3   02 0C 00
+  37105  RX:  7E8   Len:   5   42 0C 00 19 00
+
+RX-CAN:  Std: 7E9   Time:  37108   Len:  8   05 42 0C 00 19 00 00 00
+  37108  Mode 2, PID 0C, Frame 0
+  37100  TX:  7DF   Len:   3   02 0C 00
+  37108  RX:  7E9   Len:   5   42 0C 00 19 00
+
+RX-CAN:  Std: 7EA   Time:  37111   Len:  8   05 42 0C 00 19 00 00 00
+  37111  Mode 2, PID 0C, Frame 0
+  37100  TX:  7DF   Len:   3   02 0C 00
+  37111  RX:  7EA   Len:   5   42 0C 00 19 00
+
+RX-CAN:  Std: 7EB   Time:  37114   Len:  8   05 42 0C 00 19 00 00 00
+  37114  Mode 2, PID 0C, Frame 0
+  37100  TX:  7DF   Len:   3   02 0C 00
+  37114  RX:  7EB   Len:   5   42 0C 00 19 00
+
+TX-CAN:  Std: 7DF   Time:  37200   Len:  8   03 02 0D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  37205   Len:  8   04 42 0D 00 19 00 00 00
+  37205  Mode 2, PID 0D, Frame 0
+  37200  TX:  7DF   Len:   3   02 0D 00
+  37205  RX:  7E8   Len:   4   42 0D 00 19
+
+RX-CAN:  Std: 7E9   Time:  37208   Len:  8   04 42 0D 00 19 00 00 00
+  37208  Mode 2, PID 0D, Frame 0
+  37200  TX:  7DF   Len:   3   02 0D 00
+  37208  RX:  7E9   Len:   4   42 0D 00 19
+
+RX-CAN:  Std: 7EA   Time:  37211   Len:  8   04 42 0D 00 19 00 00 00
+  37211  Mode 2, PID 0D, Frame 0
+  37200  TX:  7DF   Len:   3   02 0D 00
+  37211  RX:  7EA   Len:   4   42 0D 00 19
+
+RX-CAN:  Std: 7EB   Time:  37214   Len:  8   04 42 0D 00 19 00 00 00
+  37214  Mode 2, PID 0D, Frame 0
+  37200  TX:  7DF   Len:   3   02 0D 00
+  37214  RX:  7EB   Len:   4   42 0D 00 19
+
+TX-CAN:  Std: 7DF   Time:  37300   Len:  8   03 02 0E 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  37314   Len:  8   04 42 0E 00 94 00 00 00
+  37314  Mode 2, PID 0E, Frame 0
+  37300  TX:  7DF   Len:   3   02 0E 00
+  37314  RX:  7EB   Len:   4   42 0E 00 94
+
+TX-CAN:  Std: 7DF   Time:  37400   Len:  8   03 02 0F 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  37405   Len:  8   04 42 0F 00 41 00 00 00
+  37405  Mode 2, PID 0F, Frame 0
+  37400  TX:  7DF   Len:   3   02 0F 00
+  37405  RX:  7E8   Len:   4   42 0F 00 41
+
+TX-CAN:  Std: 7DF   Time:  37500   Len:  8   03 02 10 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  37508   Len:  8   05 42 10 00 03 20 00 00
+  37508  Mode 2, PID 10, Frame 0
+  37500  TX:  7DF   Len:   3   02 10 00
+  37508  RX:  7E9   Len:   5   42 10 00 03 20
+
+TX-CAN:  Std: 7DF   Time:  37600   Len:  8   03 02 11 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  37611   Len:  8   04 42 11 00 30 00 00 00
+  37611  Mode 2, PID 11, Frame 0
+  37600  TX:  7DF   Len:   3   02 11 00
+  37611  RX:  7EA   Len:   4   42 11 00 30
+
+TX-CAN:  Std: 7DF   Time:  37700   Len:  8   03 02 12 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  37714   Len:  8   04 42 12 00 01 00 00 00
+  37714  Mode 2, PID 12, Frame 0
+  37700  TX:  7DF   Len:   3   02 12 00
+  37714  RX:  7EB   Len:   4   42 12 00 01
+
+TX-CAN:  Std: 7DF   Time:  37800   Len:  8   03 02 13 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  37805   Len:  8   04 42 13 00 33 00 00 00
+  37805  Mode 2, PID 13, Frame 0
+  37800  TX:  7DF   Len:   3   02 13 00
+  37805  RX:  7E8   Len:   4   42 13 00 33
+
+TX-CAN:  Std: 7DF   Time:  37900   Len:  8   03 02 14 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  37908   Len:  8   05 42 14 00 90 80 00 00
+  37908  Mode 2, PID 14, Frame 0
+  37900  TX:  7DF   Len:   3   02 14 00
+  37908  RX:  7E9   Len:   5   42 14 00 90 80
+
+TX-CAN:  Std: 7DF   Time:  38000   Len:  8   03 02 15 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  38011   Len:  8   05 42 15 00 85 80 00 00
+  38011  Mode 2, PID 15, Frame 0
+  38000  TX:  7DF   Len:   3   02 15 00
+  38011  RX:  7EA   Len:   5   42 15 00 85 80
+
+TX-CAN:  Std: 7DF   Time:  38100   Len:  8   03 02 18 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  38114   Len:  8   05 42 18 00 90 80 00 00
+  38114  Mode 2, PID 18, Frame 0
+  38100  TX:  7DF   Len:   3   02 18 00
+  38114  RX:  7EB   Len:   5   42 18 00 90 80
+
+TX-CAN:  Std: 7DF   Time:  38200   Len:  8   03 02 19 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  38205   Len:  8   05 42 19 00 85 80 00 00
+  38205  Mode 2, PID 19, Frame 0
+  38200  TX:  7DF   Len:   3   02 19 00
+  38205  RX:  7E8   Len:   5   42 19 00 85 80
+
+TX-CAN:  Std: 7DF   Time:  38300   Len:  8   03 02 1F 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  38308   Len:  8   05 42 1F 00 01 2C 00 00
+  38308  Mode 2, PID 1F, Frame 0
+  38300  TX:  7DF   Len:   3   02 1F 00
+  38308  RX:  7E9   Len:   5   42 1F 00 01 2C
+
+TX-CAN:  Std: 7DF   Time:  38400   Len:  8   03 02 21 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  38411   Len:  8   05 42 21 00 00 02 00 00
+  38411  Mode 2, PID 21, Frame 0
+  38400  TX:  7DF   Len:   3   02 21 00
+  38411  RX:  7EA   Len:   5   42 21 00 00 02
+
+TX-CAN:  Std: 7DF   Time:  38500   Len:  8   03 02 2C 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  38514   Len:  8   04 42 2C 00 00 00 00 00
+  38514  Mode 2, PID 2C, Frame 0
+  38500  TX:  7DF   Len:   3   02 2C 00
+  38514  RX:  7EB   Len:   4   42 2C 00 00
+
+TX-CAN:  Std: 7DF   Time:  38600   Len:  8   03 02 2D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  38605   Len:  8   04 42 2D 00 80 00 00 00
+  38605  Mode 2, PID 2D, Frame 0
+  38600  TX:  7DF   Len:   3   02 2D 00
+  38605  RX:  7E8   Len:   4   42 2D 00 80
+
+TX-CAN:  Std: 7DF   Time:  38700   Len:  8   03 02 2E 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  38708   Len:  8   04 42 2E 00 10 00 00 00
+  38708  Mode 2, PID 2E, Frame 0
+  38700  TX:  7DF   Len:   3   02 2E 00
+  38708  RX:  7E9   Len:   4   42 2E 00 10
+
+TX-CAN:  Std: 7DF   Time:  38800   Len:  8   03 02 2F 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  38811   Len:  8   04 42 2F 00 A0 00 00 00
+  38811  Mode 2, PID 2F, Frame 0
+  38800  TX:  7DF   Len:   3   02 2F 00
+  38811  RX:  7EA   Len:   4   42 2F 00 A0
+
+TX-CAN:  Std: 7DF   Time:  38900   Len:  8   03 02 30 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  38914   Len:  8   04 42 30 00 00 00 00 00
+  38914  Mode 2, PID 30, Frame 0
+  38900  TX:  7DF   Len:   3   02 30 00
+  38914  RX:  7EB   Len:   4   42 30 00 00
+
+TX-CAN:  Std: 7DF   Time:  39000   Len:  8   03 02 31 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  39005   Len:  8   05 42 31 00 00 10 00 00
+  39005  Mode 2, PID 31, Frame 0
+  39000  TX:  7DF   Len:   3   02 31 00
+  39005  RX:  7E8   Len:   5   42 31 00 00 10
+
+TX-CAN:  Std: 7DF   Time:  39100   Len:  8   03 02 32 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  39108   Len:  8   05 42 32 00 00 00 00 00
+  39108  Mode 2, PID 32, Frame 0
+  39100  TX:  7DF   Len:   3   02 32 00
+  39108  RX:  7E9   Len:   5   42 32 00 00 00
+
+TX-CAN:  Std: 7DF   Time:  39200   Len:  8   03 02 33 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  39211   Len:  8   04 42 33 00 64 00 00 00
+  39211  Mode 2, PID 33, Frame 0
+  39200  TX:  7DF   Len:   3   02 33 00
+  39211  RX:  7EA   Len:   4   42 33 00 64
+
+TX-CAN:  Std: 7DF   Time:  39300   Len:  8   03 02 3C 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  39314   Len:  8   05 42 3C 00 17 70 00 00
+  39314  Mode 2, PID 3C, Frame 0
+  39300  TX:  7DF   Len:   3   02 3C 00
+  39314  RX:  7EB   Len:   5   42 3C 00 17 70
+
+TX-CAN:  Std: 7DF   Time:  39400   Len:  8   03 02 3D 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  39405   Len:  8   05 42 3D 00 17 70 00 00
+  39405  Mode 2, PID 3D, Frame 0
+  39400  TX:  7DF   Len:   3   02 3D 00
+  39405  RX:  7E8   Len:   5   42 3D 00 17 70
+
+TX-CAN:  Std: 7DF   Time:  39500   Len:  8   03 02 3E 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  39508   Len:  8   05 42 3E 00 17 00 00 00
+  39508  Mode 2, PID 3E, Frame 0
+  39500  TX:  7DF   Len:   3   02 3E 00
+  39508  RX:  7E9   Len:   5   42 3E 00 17 00
+
+TX-CAN:  Std: 7DF   Time:  39600   Len:  8   03 02 3F 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  39611   Len:  8   05 42 3F 00 17 00 00 00
+  39611  Mode 2, PID 3F, Frame 0
+  39600  TX:  7DF   Len:   3   02 3F 00
+  39611  RX:  7EA   Len:   5   42 3F 00 17 00
+
+TX-CAN:  Std: 7DF   Time:  39700   Len:  8   03 02 42 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  39714   Len:  8   05 42 42 00 36 B0 00 00
+  39714  Mode 2, PID 42, Frame 0
+  39700  TX:  7DF   Len:   3   02 42 00
+  39714  RX:  7EB   Len:   5   42 42 00 36 B0
+
+TX-CAN:  Std: 7DF   Time:  39800   Len:  8   03 02 43 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  39805   Len:  8   05 42 43 00 00 32 00 00
+  39805  Mode 2, PID 43, Frame 0
+  39800  TX:  7DF   Len:   3   02 43 00
+  39805  RX:  7E8   Len:   5   42 43 00 00 32
+
+TX-CAN:  Std: 7DF   Time:  39900   Len:  8   03 02 44 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  39908   Len:  8   05 42 44 00 80 00 00 00
+  39908  Mode 2, PID 44, Frame 0
+  39900  TX:  7DF   Len:   3   02 44 00
+  39908  RX:  7E9   Len:   5   42 44 00 80 00
+
+TX-CAN:  Std: 7DF   Time:  40000   Len:  8   03 02 45 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  40011   Len:  8   04 42 45 00 15 00 00 00
+  40011  Mode 2, PID 45, Frame 0
+  40000  TX:  7DF   Len:   3   02 45 00
+  40011  RX:  7EA   Len:   4   42 45 00 15
+
+TX-CAN:  Std: 7DF   Time:  40100   Len:  8   03 02 46 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  40114   Len:  8   04 42 46 00 41 00 00 00
+  40114  Mode 2, PID 46, Frame 0
+  40100  TX:  7DF   Len:   3   02 46 00
+  40114  RX:  7EB   Len:   4   42 46 00 41
+
+TX-CAN:  Std: 7DF   Time:  40200   Len:  8   03 02 47 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  40205   Len:  8   04 42 47 00 25 00 00 00
+  40205  Mode 2, PID 47, Frame 0
+  40200  TX:  7DF   Len:   3   02 47 00
+  40205  RX:  7E8   Len:   4   42 47 00 25
+
+TX-CAN:  Std: 7DF   Time:  40300   Len:  8   03 02 48 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  40308   Len:  8   04 42 48 00 25 00 00 00
+  40308  Mode 2, PID 48, Frame 0
+  40300  TX:  7DF   Len:   3   02 48 00
+  40308  RX:  7E9   Len:   4   42 48 00 25
+
+TX-CAN:  Std: 7DF   Time:  40400   Len:  8   03 02 49 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  40411   Len:  8   04 42 49 00 20 00 00 00
+  40411  Mode 2, PID 49, Frame 0
+  40400  TX:  7DF   Len:   3   02 49 00
+  40411  RX:  7EA   Len:   4   42 49 00 20
+
+TX-CAN:  Std: 7DF   Time:  40500   Len:  8   03 02 4A 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  40514   Len:  8   04 42 4A 00 20 00 00 00
+  40514  Mode 2, PID 4A, Frame 0
+  40500  TX:  7DF   Len:   3   02 4A 00
+  40514  RX:  7EB   Len:   4   42 4A 00 20
+
+TX-CAN:  Std: 7DF   Time:  40600   Len:  8   03 02 4B 00 00 00 00 00
+RX-CAN:  Std: 7E8   Time:  40605   Len:  8   04 42 4B 00 20 00 00 00
+  40605  Mode 2, PID 4B, Frame 0
+  40600  TX:  7DF   Len:   3   02 4B 00
+  40605  RX:  7E8   Len:   4   42 4B 00 20
+
+TX-CAN:  Std: 7DF   Time:  40700   Len:  8   03 02 4C 00 00 00 00 00
+RX-CAN:  Std: 7E9   Time:  40708   Len:  8   04 42 4C 00 22 00 00 00
+  40708  Mode 2, PID 4C, Frame 0
+  40700  TX:  7DF   Len:   3   02 4C 00
+  40708  RX:  7E9   Len:   4   42 4C 00 22
+
+TX-CAN:  Std: 7DF   Time:  40800   Len:  8   03 02 4D 00 00 00 00 00
+RX-CAN:  Std: 7EA   Time:  40811   Len:  8   05 42 4D 00 00 05 00 00
+  40811  Mode 2, PID 4D, Frame 0
+  40800  TX:  7DF   Len:   3   02 4D 00
+  40811  RX:  7EA   Len:   5   42 4D 00 00 05
+
+TX-CAN:  Std: 7DF   Time:  40900   Len:  8   03 02 4E 00 00 00 00 00
+RX-CAN:  Std: 7EB   Time:  40914   Len:  8   05 42 4E 00 00 10 00 00
+  40914  Mode 2, PID 4E, Frame 0
+  40900  TX:  7DF   Len:   3   02 4E 00
+  40914  RX:  7EB   Len:   5   42 4E 00 00 10
+
+  41000  Connection closed
