@@ -1210,6 +1210,17 @@ void loop(){
         }else if(discovery.busy()&&!closing){
           bool refresh=discovery.refreshingMaps();
           discovery.finishTransaction();
+          // A completely silent start has its own probe and full rescan.
+          // Never add a third base request to that recovery path.
+          if(!refresh&&!discovery.busy()&&!obdClockStarted&&!stopRequested&&discovery.count){
+            uint16_t modes=0;
+            if(config.automaticRequests)modes=(1u<<1)|(1u<<2)|(1u<<6)|(1u<<9);
+            else for(size_t i=0;i<config.count;++i){
+              const uint8_t service=config.jobs[i].bytes[0];
+              if(service<16)modes|=uint16_t(1u<<service);
+            }
+            discovery.retryMissingModes(modes);
+          }
           if(refresh&&!discovery.busy()){
             automatic::enableSnapshotJobs(discovery,config);
             requestSummary.snapshot(config,discovery);
@@ -1245,6 +1256,7 @@ void loop(){
           if(!diagnostics.busy()&&capturePending()==0){
             uint8_t request[3];size_t length=discovery.request(request);++transaction;
             char b[96];snprintf(b,sizeof b,"mode=%02X range=%02X attempt=%u",request[0],request[1],discovery.attemptNumber());
+            if(discovery.retryingBase()&&!discovery.probingSnapshot())note("COMM_DISCOVERY_RETRY",b);
             note("DISCOVERY_SEND",b);
             if(!startRequest(request,length))beginCommunicationRecovery("Discovery transmission failed");
           }
