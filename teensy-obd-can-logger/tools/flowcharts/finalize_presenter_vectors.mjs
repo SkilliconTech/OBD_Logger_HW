@@ -15,7 +15,7 @@ const result=await finalizePresentation({
  coverOmissionRequestQuote:'Ok dont redesign just edit it',
  explicitTotalSlideCount:41,
  fontPolicy:{basis:'reference',families:['Arial'],
-   referencePath:path.resolve(root,'../teensy-obd-sd-logger/docs/SkiDrive — Complete Firmware Code Flowcharts.pdf'),
+   referencePath:path.resolve(root,'docs/flowcharts/SkiDrive — Complete Firmware Code Flowcharts.pdf'),
    referenceSha256:'176256525b9c0b7993d7a94a53e07a48dccef9f9f44569d40e7effbc59bbc36c'},
  verifyArtifactToolImport:true,
  receiptPath:path.join(root,'build/flowchart-edit-dec02/pptx-validation-editable.json')

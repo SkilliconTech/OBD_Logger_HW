@@ -1,7 +1,7 @@
 # SkiDrive flowcharts: presentation wording revision
 
-This revision follows the user's edited 41-page PDF in the old OBD project:
-`teensy-obd-sd-logger/docs/SkiDrive — Complete Firmware Code Flowcharts.pdf`.
+This revision follows the user's edited 41-page PDF in this project:
+`teensy-obd-can-logger/docs/flowcharts/SkiDrive — Complete Firmware Code Flowcharts.pdf`.
 The source PDF and original Canva document are preserved.
 
 The same pages, node positions, colours, branch directions and connector routes

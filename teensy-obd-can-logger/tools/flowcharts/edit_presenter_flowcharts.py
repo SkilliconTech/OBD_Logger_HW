@@ -16,7 +16,7 @@ CACHE = PROJECT / 'build/flowchart-edit-dec02'
 sys.path.insert(0, str(CACHE / 'python-deps'))
 import pymupdf as fitz
 
-SOURCE = ROOT / 'teensy-obd-sd-logger/docs/SkiDrive — Complete Firmware Code Flowcharts.pdf'
+SOURCE = PROJECT / 'docs/flowcharts/SkiDrive — Complete Firmware Code Flowcharts.pdf'
 OUTPUT = PROJECT / 'output/pdf/SkiDrive_Flowcharts_Clear_Wording.pdf'
 RECORD = PROJECT / 'docs/flowcharts/presenter-revision-2026-12-02'
 

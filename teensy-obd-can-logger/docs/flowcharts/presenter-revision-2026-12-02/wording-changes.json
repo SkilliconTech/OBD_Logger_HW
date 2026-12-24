@@ -1,5 +1,5 @@
 {
-  "source": "teensy-obd-sd-logger\\docs\\SkiDrive — Complete Firmware Code Flowcharts.pdf",
+  "source": "teensy-obd-can-logger\\docs\\flowcharts\\SkiDrive — Complete Firmware Code Flowcharts.pdf",
   "source_sha256": "176256525b9c0b7993d7a94a53e07a48dccef9f9f44569d40e7effbc59bbc36c",
   "output": "teensy-obd-can-logger\\output\\pdf\\SkiDrive_Flowcharts_Clear_Wording.pdf",
   "page_count": 41,
