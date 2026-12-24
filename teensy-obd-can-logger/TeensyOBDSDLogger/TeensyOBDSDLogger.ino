@@ -20,6 +20,9 @@
 #include "UsbUpdateProtocol.h"
 #include "UpdatePreparation.h"
 #include "ModeSelection.h"
+#include "RecordingGuard.h"
+recovery::RecordingGuard recordingGuard;
+bool resumingRun=false,recoveryError=false,recoverySplash=false;
 #include "AscComments.h"
 #include "LogTimebase.h"
 #include "CommunicationRecovery.h"
@@ -271,7 +274,10 @@ void prepareLogBatch(size_t pending){
     ++sdFailures;sdGood=false;loggingFault=true;queueConsole("LOG_ROTATION_FLUSH_FAILED\n");return;
   }
   obdfile.close();sdGood=openLogSegment();
-  if(sdGood)sdGood=writeHeaders();
+  if(sdGood){
+    recordingGuard.rotated(nextLogIndex-1);
+    sdGood=writeHeaders();
+  }
   if(!sdGood){++sdFailures;loggingFault=true;queueConsole("LOG_ROTATION_FAILED\n");return;}
   queueConsole("LOG_SEGMENT_START ");queueConsole(obdName);queueConsole("\n");
 }
@@ -302,6 +308,16 @@ bool writeHeaders(){
       config.bitrate,configFingerprint,config.address.extended,config.address.tx,config.address.rx,
       config.automaticRequests,config.count,config.roundDelaySec);
   if(!valid)return false;
+  if(resumingRun){
+    const auto &previous=recordingGuard.previous();
+    char prior[48];
+    if(!automatic::formatLogPath(prior,sizeof prior,previous.index,loggerName,canMode()))return false;
+    const size_t used=strlen(header);
+    const int n=snprintf(header+used,sizeof header-used,
+      "%sWATCHDOG_RESET previous=%s INTERRUPTED mode=%s resets_in_300s=%u; new session, possible data gap\n",
+      canMode()?"// ":"",prior,canMode()?"CAN":"OBD",unsigned(previous.count));
+    if(n<0||size_t(n)>=sizeof header-used)return false;
+  }
   size_t n=strlen(header),written=obdfile.write((const uint8_t*)header,n);
   storageUsed+=written;if(written!=n)return false;
   return true;
@@ -580,6 +596,7 @@ bool openLogSegment(){
     if(!automatic::formatLogPath(obdName,sizeof obdName,nextLogIndex,loggerName,canMode()))return false;
     if(!automatic::logSequenceUsed(SD,obdName,canMode())){
       obdfile=SD.open(obdName,FILE_WRITE);++nextLogIndex;
+      if(obdfile&&obdfile.size()){obdfile.close();return false;}
       if(obdfile){canFooterWritten=false;return true;}
       closeFiles();return false;
     }
@@ -598,6 +615,7 @@ void updateStatus(){
 }
 void startSelectedMode(bool passiveCan);
 void enterSdMode(){
+  recordingGuard.cancel();recoveryError=false;
   exitConfirmation.dismiss();menuAfterClose=false;
   modeSelection.active=false;sdAccessRequested=true;switchRequested=false;
   if(!finished){
@@ -648,6 +666,7 @@ void pollUserButton(){
     if(events&automatic::UserButton::ShortPress)
       note("EXIT_CHOICE",exitConfirmation.yes?"YES selected; hold 1 second to confirm":"NO selected; hold 1 second to keep recording");
     if(result==automatic::ExitConfirmation::ConfirmExit){
+      recordingGuard.cancel();
       menuAfterClose=true;switchRequested=false;sdAccessRequested=false;stopRequested=true;
       note("EXIT_CONFIRMED","Saving and closing before returning to CAN/OBD/SD selection");
     }else if(result==automatic::ExitConfirmation::Cancel||result==automatic::ExitConfirmation::Timeout){
@@ -669,6 +688,7 @@ void pollUserButton(){
         if(!canStarted&&!configGood)startSelectedMode(targetCan);
         else if(finished)startSelectedMode(targetCan);
         else if(targetCan!=canMode()){
+          recordingGuard.cancel();
           switchToCan=targetCan;switchRequested=true;stopRequested=true;
           note("MODE_SWITCH_REQUESTED",targetCan?"Saving before CAN mode":"Saving before OBD mode");
         }
@@ -703,6 +723,7 @@ void pollStop(){
       if(!overflow&&(!strcmp(command,"stop")||!strcmp(command,"close"))){enterSdMode();}
       if(!overflow && (!strcmp(command,"device_info") || !strcmp(command,"update_status")))updateStatus();
       if(!overflow && !strcmp(command,"prepare_update")){
+        recordingGuard.cancel();recoveryError=false;
         sdExitPending=false;cancelMtpReturnToMenu();
         exitConfirmation.dismiss();menuAfterClose=false;
         modeSelection.active=false;
@@ -789,7 +810,22 @@ void startSelectedMode(bool passiveCan){
   const char *path=namedConfigs?automatic::modeConfigPath(passiveCan):automatic::configPath(SD);
   if(sdMounted&&storageDirectoriesGood)loadConfiguration(path,true,passiveCan);
   else {loggingFault=true;lastStopReason="SD card or required folders unavailable";}
-  if(configGood && sdMounted && storageDirectoriesGood && openLogSegment())sdGood=writeHeaders();
+  if(resumingRun&&configGood){
+    const auto &previous=recordingGuard.previous();
+    if(!previous.matches(canMode(),configFingerprint)){
+      configGood=false;configurationRejected=true;loggingFault=true;
+      lastStopReason="Recovery refused: configuration changed";
+      queueConsole("RECOVERY_BLOCKED CONFIG_CHANGED\n");
+    }else nextLogIndex=previous.index+1;
+  }
+  if(configGood && sdMounted && storageDirectoriesGood && openLogSegment()){
+    sdGood=writeHeaders();
+    if(sdGood){obdfile.flush();sdGood=!fileWriteError();}
+  }
+  if(resumingRun){
+    recoverySplash=configGood&&sdGood;
+    resumingRun=false;
+  }
   if(!sdGood)queueConsole("SD_INIT_FAILED; requests disabled\n");
   if(configGood&&!captureTimerReady){
     note("CAPTURE_TIMER_ERROR","GPT2 unavailable or PERCLK unexpected; CAN disabled");
@@ -817,6 +853,7 @@ void startSelectedMode(bool passiveCan){
   }
   if(configGood&&captureMemory)capturePipeline.begin(stagingMemory,STAGING_CAPACITY,captureMemory,CAPTURE_CAPACITY);
   if(configGood&&sdGood){
+    recordingGuard.start(canMode(),configFingerprint,nextLogIndex-1);
     addressing=config.address;configuredRate=config.bitrate;
     diagnostics.setResponseWindow(config.responseTimeout);
     diagnostics.setFixedInitialWindow(true);
@@ -833,9 +870,11 @@ void startSelectedMode(bool passiveCan){
     note("CONFIG",b);
   }
   setupAt=millis();
-  if(!configGood||!sdGood){closing=true;canStopGuard.begin(canStarted,millis());}
+  if(!configGood||!sdGood){recordingGuard.cancel();closing=true;canStopGuard.begin(canStarted,millis());}
 }
 void setup(){
+  const auto bootAction=recordingGuard.boot();
+  recoveryError=bootAction==recovery::Action::Blocked||bootAction==recovery::Action::Invalid;
   captureTimerReady=captureTimer.begin();
   Serial.begin(115200);pinMode(MODE4_BUTTON_PIN,INPUT_PULLUP);
   MTP.PrintStream(&mtpDebug);MTP.begin();Wire.begin();
@@ -867,6 +906,18 @@ void setup(){
       }
       if(legacy)legacy.close();
     }
+  }
+  if(recoveryError){
+    loggingFault=true;finished=true;
+    lastStopReason=bootAction==recovery::Action::Blocked?"Watchdog reset limit":"Invalid recovery record";
+    queueConsole("SYSTEM ERROR: ");queueConsole(lastStopReason);queueConsole("\n");
+    return;
+  }
+  if(bootAction==recovery::Action::Resume){
+    resumingRun=true;
+    queueConsole("WATCHDOG_RESET checking previous recording\n");
+    startSelectedMode(recordingGuard.previous().passive);
+    return;
   }
   openModeMenu();
 }
@@ -906,6 +957,7 @@ void summary(){
   }
 }
 void stopRun(const char *reason){
+  recordingGuard.cancel();
   if(closing||finished)return;
   finishTimeoutTiming(millis(),false);
   exitConfirmation.dismiss();
@@ -1004,6 +1056,7 @@ void updateDisplay(){
   if(configurationRejected)status="CONFIG ERROR";
   if(sdMode)status=fileTransferActive?"SD ACCESS":"NO SD CARD";
   if(sdExitPending)status="USB BUSY";
+  if(recoveryError)status="SYSTEM ERROR";
 
   oled.clearDisplay();
   oled.setTextWrap(false);
@@ -1040,6 +1093,9 @@ void updateDisplay(){
     oled.setCursor(47,14);oled.print("OBD");oled.setCursor(96,14);oled.print("SD");
     if(!modeSelection.available(automatic::MenuMode::Can))oled.drawLine(3,20,36,20,SSD1306_WHITE);
     if(!modeSelection.available(automatic::MenuMode::Obd))oled.drawLine(47,20,80,20,SSD1306_WHITE);
+  }else if(showSplash&&recoverySplash){
+    oled.setTextSize(2);oled.setCursor(4,2);oled.print("RESTARTING");
+    oled.setTextSize(1);oled.setCursor(12,22);oled.print(canMode()?"CAN - NEW LOG":"OBD - NEW LOG");
   }else if(showSplash){
     oled.setTextSize(2);oled.setCursor(16,1);oled.print(SKIDRIVE_PRODUCT);
     const char *numericId=skidriveNumericId(loggerName);
@@ -1089,6 +1145,9 @@ void updateDisplay(){
 }
 
 void loop(){
+  // Feed from foreground progress only. CAN interrupts must never mask a hang.
+  if(stopRequested||closing||loggingFault||firmwareUpdateRequested)recordingGuard.cancel();
+  recordingGuard.service();
   captureNowUs(); // Extend the independent 1 MHz counter even on a silent bus.
   const uint32_t loopNow=captureTimer.now();
   if(loopTimingStarted){

@@ -6,6 +6,10 @@ $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
   New-Item -ItemType Directory -Force build | Out-Null
+  & g++ -std=c++11 -Wall -Wextra -Werror tests/test_recording_recovery.cpp -o build/test_recording_recovery.exe
+  if ($LASTEXITCODE) { throw 'Recording recovery compilation failed' }
+  & ./build/test_recording_recovery.exe
+  if ($LASTEXITCODE) { throw 'Recording recovery tests failed' }
   # Neutral executable names avoid Windows' legacy installer-name heuristic.
   & g++ -std=c++11 -Wall -Wextra -Werror tests/test_update_preparation.cpp -o build/qa_preparation.exe
   if ($LASTEXITCODE) { throw 'Update preparation compilation failed' }
