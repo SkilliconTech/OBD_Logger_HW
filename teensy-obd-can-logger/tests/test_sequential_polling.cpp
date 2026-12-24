@@ -19,6 +19,43 @@ int main(){
   static Fake sink;static obd::DiagnosticCore core(sink);obd::Address address;
   core.setResponseWindow(70);core.setFixedInitialWindow(true);
   uint32_t ids[]={0x7e8,0x7e9};const uint8_t rpm[]={1,12};
+  {
+    struct DelayedMailbox:Fake{
+      bool sendRequest(const obd::Frame &f,uint32_t &stamp)override{
+        stamp+=900u; // Request preparation must not consume the response window.
+        return send(f);
+      }
+    };
+    static DelayedMailbox bus;
+    static obd::DiagnosticCore precise(bus);
+    precise.setResponseWindow(70);precise.setFixedInitialWindow(true);
+    const auto reply=frame(ids[0],{4,0x41,12,0,0});
+    for(uint32_t start:{100000u,0xfffff000u}){
+      const uint32_t submitted=start+900u;
+      for(uint32_t delay:{69030u,69200u,69540u,69970u,69999u,70000u,70001u}){
+        bus.events.clear();
+        assert(precise.startUs(rpm,2,address,start,ids,1));
+        precise.receiveUs(reply,submitted-1);
+        assert(!bus.saw("POSITIVE"));
+        precise.tickUs(submitted+69000u);
+        assert(precise.busy());
+        // Drain by capture time, then check the timeout at a later loop time.
+        precise.receiveUs(reply,submitted+delay);
+        precise.tickUs(submitted+81000u);
+        assert(!precise.busy());
+        assert(bus.saw("POSITIVE")== (delay<70000u));
+        assert(bus.saw("LATE_INITIAL_RESPONSE")== (delay>=70000u));
+        assert(bus.saw("EXPECTED_RESPONSE_MISSING")== (delay>=70000u));
+      }
+      bus.events.clear();
+      assert(precise.startUs(rpm,2,address,start,ids,2));
+      precise.receiveUs(reply,submitted+5000u);
+      precise.tickUs(submitted+69999u);assert(precise.busy());
+      precise.tickUs(submitted+70000u);
+      assert(!precise.busy()&&bus.saw("EXPECTED_RESPONSE_MISSING"));
+    }
+    puts("PASS: submission clock, four near-deadline delays, 69999/70000/70001 us, delayed drain and rollover");
+  }
   assert(core.start(rpm,2,address,0,ids,1));
   core.receive(frame(ids[0],{4,0x41,12,0,0}),6);core.tick(6);assert(!core.busy());
   assert(core.start(rpm,2,address,6,ids,1)); // No forced 10 ms gap.

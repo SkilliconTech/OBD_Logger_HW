@@ -234,8 +234,7 @@ void finishTimeoutTiming(uint32_t at,bool hasNext){
   }
   timeoutTiming.tracking=timeoutTiming.timedOut=false;
 }
-void raw(const char *kind,const obd::Frame &f,uint32_t when){
-  const uint64_t captured=captureNowUs();
+void raw(const char *kind,const obd::Frame &f,uint32_t when,uint64_t captured){
   if(!strcmp(kind,"TX_SUBMIT")){logTimebase.start(captured,when);traceRequestAt=when;}
   uint64_t elapsed=0;if(!logElapsed(captured,elapsed))return;
   char line[128];
@@ -400,8 +399,13 @@ void traceExchangeRequest(uint32_t now){
   traceExchangeShown=true;
 }
 class HardwareSink:public obd::Sink{
+  uint32_t requestUs=0;
+  bool timeoutReported=false;
 public:
-  bool send(const obd::Frame &f)override{
+  uint32_t checkedUs=0;
+  bool send(const obd::Frame &f)override{return submit(f,nullptr);}
+  bool sendRequest(const obd::Frame &f,uint32_t &atUs)override{return submit(f,&atUs);}
+  bool submit(const obd::Frame &f,uint32_t *atUs){
     if(canMode() || !configGood || !ready || !sdGood || loggingFault)return false;
     CAN_message_t msg;msg.id=f.id;msg.flags.extended=f.extended;msg.len=f.len;
     memcpy(msg.buf,f.data,8);msg.seq=false;
@@ -415,18 +419,31 @@ public:
         accepted=can.write((FLEXCAN_MAILBOX)i,msg);break;
       }
     }
+    // Same GPT2 sample for the log and the deadline, before RX can interrupt.
+    const uint64_t captured=accepted==1?captureClock.sample(captureTimer.now()):0;
     const uint32_t criticalCycles=ARM_DWT_CYCCNT-criticalStart;
     if(criticalCycles>txCriticalMaxCycles)txCriticalMaxCycles=criticalCycles;
     interrupts();
     if(accepted==1){
       const uint32_t submitted=millis();
-      raw(f.data[0]==0x30?"FLOW_TX_SUBMIT":"TX_SUBMIT",f,submitted);
-      if(f.data[0]!=0x30)finishTimeoutTiming(submitted,true);
+      raw(atUs?"TX_SUBMIT":"FLOW_TX_SUBMIT",f,submitted,captured);
+      if(atUs){
+        *atUs=requestUs=uint32_t(captured);
+        timeoutReported=false;
+        finishTimeoutTiming(submitted,true);
+      }
       return true;
     }
     note("TX_FAILED","No free hardware mailbox");return false;
   }
   void event(const char *kind,uint32_t id,const uint8_t *p,size_t n)override{
+    if(!timeoutReported&&(!strcmp(kind,"NO_RESPONSE_TIMEOUT")||!strcmp(kind,"EXPECTED_RESPONSE_MISSING"))){
+      timeoutReported=true;
+      char timing[110];
+      snprintf(timing,sizeof timing,"OBD_TIMEOUT initial_window_us=%lu elapsed_at_check_us=%lu",
+        (unsigned long)(config.responseTimeout*1000u),(unsigned long)(checkedUs-requestUs));
+      obdStatus(timing);
+    }
     const bool newResponder=requestSummary.event(kind,id);
     if(n&&(!strcmp(kind,"POSITIVE")||!strcmp(kind,"NEGATIVE")||!strcmp(kind,"RESPONSE_PENDING"))){
       lastContact=millis();missedProbes=0;probeNeeded=false;
@@ -544,13 +561,12 @@ void pollCommunicationRecovery(){
 }
 bool startRequest(const uint8_t *p,size_t n){
   if(canMode()||!configGood)return false;
-  uint32_t now=millis();
   uint32_t expected[8];size_t count=snapshotProbe?0:discovery.expected(p,n,expected,true);
   char detail[100];snprintf(detail,sizeof detail,"min_gap_ms=0 initial_timeout_ms=70 expected_ecus=%u early_completion=%u",unsigned(count),unsigned(count>0||addressing.rx!=0));
   note("REQUEST_TIMING",detail);
-  memcpy(traceRequestBytes,p,n);traceRequestLength=n;traceRequestAt=now;traceExchangeShown=false;
-  if(!diagnostics.start(p,n,addressing,now,expected,count))return false;
-  timeoutTiming.begin(now,config.responseTimeout,p,uint8_t(n));
+  memcpy(traceRequestBytes,p,n);traceRequestLength=n;traceExchangeShown=false;
+  if(!diagnostics.startUs(p,n,addressing,uint32_t(captureNowUs()),expected,count))return false;
+  timeoutTiming.begin(traceRequestAt,config.responseTimeout,p,uint8_t(n));
   return true;
 }
 
@@ -1121,7 +1137,7 @@ void loop(){
       } // OBD keeps matching raw frames, including late/unmatched/malformed ones.
       ++captureDrained;
       if(c.frame.flags.overrun){note("CAN_OVERRUN","Hardware receive overrun");loggingFault=true;}
-      if(!canMode()&&!closing&&!c.frame.flags.remote)diagnostics.receive(f,c.ms);
+      if(!canMode()&&!closing&&!c.frame.flags.remote)diagnostics.receiveUs(f,uint32_t(c.atUs));
     }
     if(captureDrops!=reportedCaptureDrops){reportedCaptureDrops=captureDrops;note("RX_QUEUE_OVERFLOW","Capture lost");loggingFault=true;}
     if(logDrops!=reportedLogDrops){reportedLogDrops=logDrops;queueConsole("LOG_QUEUE_OVERFLOW\n");}
@@ -1164,9 +1180,19 @@ void loop(){
     }
     else {
       if(stopRequested&&!running&&!diagnostics.busy())stopRun(menuAfterClose?"User confirmed exit to menu":switchRequested?"Mode switch requested":"User stopped during startup/discovery");
-      const uint32_t pending=capturePending(),checkedAt=millis();
-      if(timeoutTiming.tracking)timeoutTiming.observeQueue(checkedAt,pending,true);
-      if(!pending)diagnostics.tick(checkedAt);
+      if(diagnostics.busy()){
+        // Sample time BEFORE checking both receive queues and the hardware FIFO.
+        // Anything captured after this snapshot cannot precede an expired deadline.
+        // Keep all callbacks, formatting and SD activity outside the critical section.
+        uint32_t pending;
+        ATOMIC_BLOCK(ATOMIC_RESTORESTATE){
+          sink.checkedUs=uint32_t(captureClock.sample(captureTimer.now()));
+          pending=capturePending();
+          if(FLEXCANb_IFLAG1(CAN1)&FLEXCAN_IFLAG1_BUF5I)++pending;
+        }
+        if(timeoutTiming.tracking)timeoutTiming.observeQueue(millis(),pending,true);
+        if(!pending)diagnostics.tickUs(sink.checkedUs);
+      }
       if(transactionEnded){
         transactionEnded=false;
         if(txPending()){
