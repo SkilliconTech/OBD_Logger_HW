@@ -1,23 +1,13 @@
-# SkiDrive logger projects
+# SkiDrive OBD/CAN logger
 
-This workspace contains two independent projects. Each has its own sketch, tests,
-configuration, documentation, firmware-package tools and OLED demo.
+The [combined firmware](teensy-obd-can-logger/README.md) runs on one Teensy 4.1 CAN channel.
+Choose active OBD polling, passive Classical CAN recording or USB access to the SD card.
 
-- [OBD Logger - previous project](teensy-obd-sd-logger/README.md): restored OBD-only
-  source from commit `7021f2f`, firmware `1.1.0-dev6-folders`. It includes CONFIG/LOGS
-  folders and the original manual OBD tester. Use version-1 OBD configurations.
-- [OBD CAN Logger - new project](teensy-obd-can-logger/README.md): current two-mode
-  firmware `1.2.0-dev4-idle-sd`. A selected configuration
-  chooses OBD polling or passive Classical CAN capture; examples are included.
+- [Firmware sketch](teensy-obd-can-logger/TeensyOBDSDLogger/TeensyOBDSDLogger.ino)
+- [Configuration guide](teensy-obd-can-logger/config-generator.md)
+- [Software flowchart](teensy-obd-can-logger/docs/flowcharts/OBD-CAN_Software-Flowchart.pdf)
+- [Test reports](teensy-obd-can-logger/docs/test-reports)
+- [Build and regression checks](teensy-obd-can-logger/test.ps1)
 
-Open the sketch inside the chosen project; both intentionally retain the Arduino
-folder/sketch name `TeensyOBDSDLogger`. Do not mix headers or configs between them.
-Run each project's own `test.ps1` from its folder. See each README for USB type,
-dependencies, recording format and the limits of hardware validation.
-
-Shared hardware material stays in `Schematics/`; the existing third-party reference
-datasets under `New folder/` are preserved. These are not either firmware project.
-The two retired STM32 simulator directories have been removed as requested.
-
-This reorganization does not flash a logger or alter its SD card. Build outputs,
-credentials and private keys are excluded from Git. Original source history is retained.
+Check [ProductIdentity.h](teensy-obd-can-logger/TeensyOBDSDLogger/ProductIdentity.h) for the firmware version in this checkout.
+Dated reports and flowcharts describe the builds they were prepared for.
