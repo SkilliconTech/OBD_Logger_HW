@@ -2,7 +2,7 @@
 
 ## Setting for the Windows configuration software
 
-Add the optional top-level field `round_delay_sec` to OBD configurations only. It is a whole number from 0 to 86400 seconds. Omitted or 0 means continuous polling, preserving dev20 behaviour. CAN rejects this OBD-only key; do not add it to config_can.json. Config versions, the independent 32 KiB file limits and 256 OBD entry limit are unchanged.
+Add the optional top-level field `round_delay_sec` to OBD configurations only. It is a whole number from 0 to 86400 seconds. Omitted or 0 means continuous polling, preserving dev20 behaviour. CAN rejects this OBD-only key; do not add it to config_can.json. From dev35, allow 64 KiB per file and up to 992 explicit OBD requests.
 
 Recommended UI label: **Wait between OBD rounds (seconds)**.
 

@@ -702,7 +702,7 @@ void loadConfiguration(const char *configPath,bool enforceMode,bool passiveCan){
           if(ch!=' '&&ch!='\t'&&ch!='\r'&&ch!='\n'){configGood=false;reason="Trailing data after JSON";break;}
         }
       }
-    }else if(file)reason=file.isDirectory()?"config.json is a directory":"config.json exceeds 32768 bytes";
+    }else if(file)reason=file.isDirectory()?"config.json is a directory":"Configuration exceeds 65536 bytes";
     if(file)file.close();
     if(configGood&&enforceMode&&canMode()!=passiveCan){configGood=false;reason="Configuration mode does not match its filename";}
     modeKnown=configGood;
@@ -1220,9 +1220,9 @@ void loop(){
             }
           }
           if(automaticReady&&!closing){
-            // Automatic entries already have positive evidence. Avoid emitting an
-            // ECU-by-job debug matrix for a potentially 992-entry generated list.
-            if(!config.automaticRequests)for(size_t e=0;e<discovery.count;++e)for(size_t j=0;j<config.count;++j){
+            // Keep the legacy console matrix only for small manual lists.
+            // Larger lists still log every PID_FILTER decision without flooding USB.
+            if(!config.automaticRequests && config.count<=256)for(size_t e=0;e<discovery.count;++e)for(size_t j=0;j<config.count;++j){
               const auto &job=config.jobs[j];auto support=discovery.support(e,job.bytes[0],job.length>1?job.bytes[1]:0,job.length>2?job.bytes[2]:0);
               snprintf(b,sizeof b,"job=%u mode=%02X identifier=%02X frame=%02X status=%s",unsigned(j+1),job.bytes[0],job.length>1?job.bytes[1]:0,job.length>2?job.bytes[2]:0,automatic::Discovery::name(support));
               recordAt(millis(),"DISCOVERY_SUPPORT",discovery.ecus[e].id,b);

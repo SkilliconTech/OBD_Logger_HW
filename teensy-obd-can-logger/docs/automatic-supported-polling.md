@@ -4,7 +4,7 @@
 
 A valid OBD configuration with `"requests": []`, or with requests omitted, selects automatic polling. The existing CAN/OBD/SD startup menu and two-second confirmation remain. Missing/invalid configuration files, malformed JSON, invalid addressing/timing, null/string/object requests, or malformed nonempty entries remain CONFIG ERROR and do not silently start automatic polling. CAN configurations still omit requests and reject an OBD requests field.
 
-A nonempty explicit list retains its existing behaviour: up to 256 unique JSON request entries, filtered conservatively against discovered support; unknown support remains enabled. Automatic polling does not add identifiers to a nonempty explicit list or overwrite the user's SD file.
+A nonempty explicit list retains its existing behaviour: up to 992 unique JSON request entries, filtered conservatively against discovered support; unknown support remains enabled. Automatic polling does not add identifiers to a nonempty explicit list or overwrite the user's SD file.
 
 Example: copy `config.obd.auto.example.json` as `/CONFIG/config_obd.json`, preserving suitable addressing/bitrate/startup settings. It uses a 100-second delay after each saved automatic round. Set round_delay_sec to 0 for continuous rounds. Omitting requests has the same automatic meaning as an empty array; `requests: null` does not.
 
@@ -20,7 +20,7 @@ Advertised support is not a guarantee that a currently available usable measurem
 
 ## Capacity and memory
 
-Each JSON file still has its independent 32768-byte maximum. Explicit JSON lists still have a 256-entry maximum.
+From dev35, each JSON file has its independent 65536-byte maximum. Explicit JSON lists have a maximum of 992 entries.
 
 The runtime job array now accommodates **992 automatic entries**: four service identifier spaces, each with 248 non-map identifiers in 01..FF. This is a structural bound on the generated namespace, not a claim that any vehicle supports 992 PIDs. The generator counts required entries before writing the list; insufficient capacity is a hard failure, never a silently truncated list. The bounded job array reserves more internal RAM even for explicit/CAN configurations; the final link report measures the increase. PSRAM capture/text queue capacities are unchanged.
 

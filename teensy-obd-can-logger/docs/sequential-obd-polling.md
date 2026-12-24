@@ -28,12 +28,12 @@ module in a vehicle has been discovered. This remains an eight-responder design.
 New JSON examples omit interval_ms. For migration, well-formed old interval_ms
 values are accepted but do not delay polling; malformed values are rejected.
 The optional response_timeout_ms must be 70 if supplied. Config versions remain
-1 (legacy OBD) and 2 (explicit operating_mode). No limit was raised: each selected
-file independently has a 32768-byte cap and OBD allows 256 unique request entries.
+1 (legacy OBD) and 2 (explicit operating_mode). From dev35, each selected
+file independently has a 65536-byte cap and OBD allows 992 unique request entries.
 
 Host tests cover 6/15 ms early replies, waiting for two ECUs, an exact 70 ms initial
 deadline, late arrival before timer servicing, long VIN and pending responses,
-256-entry cyclic order, disabled requests and JSON migration. Real ECU acceptance
+992-entry cyclic order, disabled requests and JSON migration. Real ECU acceptance
 and throughput require traffic tests; immediate scheduling is not a guarantee of
 a particular per-PID update rate or standards certification.
 
