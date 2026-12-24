@@ -3,18 +3,36 @@
 #include <util/atomic.h>
 
 namespace recovery {
+// One cache line in RAM2, outside the startup zero-fill range. No constructor
+// or initializer. A power cycle or ordinary reset never resumes this record.
+struct alignas(32) WarmSlot {
+  Record record;
+  uint32_t reserved[4];
+};
+static_assert(sizeof(WarmSlot)==32,"Recovery must own a complete cache line");
+DMAMEM static WarmSlot warmSlot;
+
 class RecordingGuard {
   Session session;
   bool armed=false,enabled=false,fast=false;
   uint32_t serviced=0;
-  void store(){
-    const Record r=session.encode();
-    SNVS_LPGPR3=0;
-    SNVS_LPGPR0=r.fingerprint;
-    SNVS_LPGPR1=r.latest;
-    SNVS_LPGPR2=r.packed;
-    SNVS_LPGPR3=r.check;
-    asm volatile("dsb" ::: "memory");
+  static Record readBack(){
+    arm_dcache_delete(&warmSlot,sizeof warmSlot);
+    return warmSlot.record;
+  }
+  static void clearSlot(){
+    warmSlot.record.check=0;
+    arm_dcache_flush_delete(&warmSlot,sizeof warmSlot);
+  }
+  bool store(){
+    // Invalidate the old record before replacing it. A torn record must never
+    // authorize resume with stale mode, file number or reset count.
+    clearSlot();
+    warmSlot.record=session.encode();
+    arm_dcache_flush_delete(&warmSlot,sizeof warmSlot);
+    if(session.verified(readBack()))return true;
+    clearSlot();
+    return false;
   }
   void kick(){
     ATOMIC_BLOCK(ATOMIC_RESTORESTATE){
@@ -38,28 +56,35 @@ public:
     CCM_CCGR3|=CCM_CCGR3_WDOG1(3);
     const uint32_t reason=SRC_SRSR;
     SRC_SRSR=reason; // acknowledge sticky reset flags before the next run
-    const Record r={SNVS_LPGPR0,SNVS_LPGPR1,SNVS_LPGPR2,SNVS_LPGPR3};
+    const Record r=readBack();
     const bool timeout=(reason&0x1ffu)==SRC_SRSR_WDOG_RST_B;
     const Action action=session.boot(timeout,r,Teensy3Clock.get());
     if(action==Action::Resume){
-      armed=true;
-      store(); // count this boot before SD/OLED initialization can hang again
+      if(!store())return Action::Invalid;
+      armed=true; // count this boot before SD/OLED initialization can hang again
       setTimeout(true);
-    }else SNVS_LPGPR3=0;
+    }else clearSlot();
     return action;
   }
-  void start(bool can,uint32_t hash,uint32_t file){
+  bool start(bool can,uint32_t hash,uint32_t file){
     session.passive=can;session.fingerprint=hash;session.index=file;
-    armed=true;store();setTimeout(true);
+    if(!store()){cancel();return false;}
+    armed=true;setTimeout(true);
+    return true;
   }
-  void rotated(uint32_t file){
-    if(armed){session.index=file;store();}
+  bool rotated(uint32_t file){
+    if(!armed)return true; // final drain after cancellation
+    session.index=file;
+    if(store())return true;
+    cancel();
+    return false;
   }
+  bool verified()const{return armed && session.verified(readBack());}
+  uint32_t marker()const{return readBack().check;}
   const Session &previous()const{return session;}
   void cancel(){
     if(!armed)return;
-    SNVS_LPGPR3=0;
-    asm volatile("dsb" ::: "memory");
+    clearSlot();
     armed=false;
     setTimeout(false);
   }

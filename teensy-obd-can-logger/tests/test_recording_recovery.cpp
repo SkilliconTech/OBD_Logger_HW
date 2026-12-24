@@ -10,6 +10,17 @@ int main(){
     Session a,b,c,d;
     a.index=17;a.passive=passive;a.fingerprint=0xaabbccddu;
     auto r=a.encode();
+    assert(a.verified(r));
+    assert(!a.verified(Record{}));
+    Record stale=r;
+    ++stale.packed;stale.check=Session::checksum(stale);
+    assert(!a.verified(stale)); // valid checksum for a different file
+    for(unsigned bit=0;bit<32;++bit){
+      Record bad=r;bad.check^=1u<<bit;assert(!a.verified(bad));
+      bad=r;bad.latest^=1u<<bit;assert(!a.verified(bad));
+      bad=r;bad.packed^=1u<<bit;assert(!a.verified(bad));
+      bad=r;bad.fingerprint^=1u<<bit;assert(!a.verified(bad));
+    }
     assert(b.boot(false,r,100)==Action::Menu);
     assert(b.boot(true,Record{},100)==Action::Menu);
     for(unsigned i=0;i<32;++i){

@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 namespace recovery {
-// Four retained SNVS registers, independent of the SD filesystem and EEPROM.
+// Warm-reset state only. Accept a record exclusively on watchdog restart.
 // The active record contains no request, payload, button or clear-fault state.
 struct Record {
   uint32_t fingerprint, latest, packed, check;
@@ -28,6 +28,13 @@ struct Session {
     Record r={fingerprint,latest,index|(uint32_t(passive)<<20)|(count<<21)|(gap<<23),0};
     r.check=checksum(r);
     return r;
+  }
+
+  bool verified(const Record &actual) const {
+    const Record expected=encode();
+    return index && actual.check && actual.check==expected.check &&
+           actual.fingerprint==expected.fingerprint &&
+           actual.latest==expected.latest && actual.packed==expected.packed;
   }
 
   Action boot(bool watchdog,const Record &r,uint32_t now){

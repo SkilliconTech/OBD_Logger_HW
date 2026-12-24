@@ -275,7 +275,10 @@ void prepareLogBatch(size_t pending){
   }
   obdfile.close();sdGood=openLogSegment();
   if(sdGood){
-    recordingGuard.rotated(nextLogIndex-1);
+    if(!recordingGuard.rotated(nextLogIndex-1)){
+      loggingFault=true;
+      queueConsole("RECOVERY_RECORD_ERROR rotation\n");
+    }
     sdGood=writeHeaders();
   }
   if(!sdGood){++sdFailures;loggingFault=true;queueConsole("LOG_ROTATION_FAILED\n");return;}
@@ -853,7 +856,13 @@ void startSelectedMode(bool passiveCan){
   }
   if(configGood&&captureMemory)capturePipeline.begin(stagingMemory,STAGING_CAPACITY,captureMemory,CAPTURE_CAPACITY);
   if(configGood&&sdGood){
-    recordingGuard.start(canMode(),configFingerprint,nextLogIndex-1);
+    if(!recordingGuard.start(canMode(),configFingerprint,nextLogIndex-1)){
+      loggingFault=true;configGood=false;
+      lastStopReason="Recovery memory verification failed";
+      queueConsole("RECOVERY_RECORD_ERROR start\n");
+    }
+  }
+  if(configGood&&sdGood){
     addressing=config.address;configuredRate=config.bitrate;
     diagnostics.setResponseWindow(config.responseTimeout);
     diagnostics.setFixedInitialWindow(true);
