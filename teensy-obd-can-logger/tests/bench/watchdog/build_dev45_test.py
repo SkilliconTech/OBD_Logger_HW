@@ -1,4 +1,4 @@
-"""Build the isolated SkiDrive dev45 watchdog bench image. No upload."""
+"""Build the isolated SkiDrive dev45 watchdog diagnostic bench image. No upload."""
 import hashlib
 import io
 from pathlib import Path
@@ -9,17 +9,40 @@ import zipfile
 PROJECT = Path(__file__).resolve().parents[3]
 SKETCH = "TeensyOBDSDLogger"
 TREE = "80dab75bbf0b719c4a39a705534eabfd22dbafbf"
-OUT = PROJECT / "build" / "dev45-test"
+OUT = PROJECT / "build" / "dev45-test2"
 CLI = Path(r"C:\Program Files\Arduino IDE\resources\app\lib\backend\resources\arduino-cli.exe")
 
-INJECT = r'''      if(!overflow && length==6 && memcmp(command,"freeze",6)==0){
-        // Do not persist the trigger. Only a fresh command can stall another run.
-        if(running && canStarted && captureEnabled && configGood && sdGood && obdfile &&
-           !finished && !closing && !stopRequested && !loggingFault && !recoveryError &&
-           !fileTransferActive && !sdMode && !sdAccessRequested && !firmwareUpdateRequested &&
-           !modeSelection.active && !exitConfirmation.active && !mode4Requested &&
-           !mode4Feedback.occupied() && !communicationRecovery.active() &&
-           !userButton.holding() && (WDOG1_WCR & WDOG_WCR_WDE) && SNVS_LPGPR3!=0){
+INJECT = r'''      const bool checkOnly=!overflow && length==12 && memcmp(command,"freeze_check",12)==0;
+      if(checkOnly || (!overflow && length==6 && memcmp(command,"freeze",6)==0)){
+        const char *failure=nullptr;
+        if(!(running))failure="recording not running";
+        else if(!(canStarted))failure="CAN not started";
+        else if(!(captureEnabled))failure="capture disabled";
+        else if(!(configGood))failure="invalid configuration";
+        else if(!(sdGood))failure="SD unavailable";
+        else if(!(obdfile))failure="log file closed";
+        else if(!(!finished))failure="finished";
+        else if(!(!closing))failure="closing";
+        else if(!(!stopRequested))failure="stop requested";
+        else if(!(!loggingFault))failure="logging fault";
+        else if(!(!recoveryError))failure="recovery error";
+        else if(!(!fileTransferActive))failure="USB transfer";
+        else if(!(!sdMode))failure="SD mode";
+        else if(!(!sdAccessRequested))failure="SD handoff";
+        else if(!(!firmwareUpdateRequested))failure="firmware update";
+        else if(!(!modeSelection.active))failure="menu open";
+        else if(!(!exitConfirmation.active))failure="exit confirmation";
+        else if(!(!mode4Requested))failure="Mode 04 queued";
+        else if(!(!mode4Feedback.occupied()))failure="Mode 04 busy";
+        else if(!(!communicationRecovery.active()))failure="controller recovering";
+        else if(!(!userButton.holding()))failure="button held";
+        else if(!((WDOG1_WCR & WDOG_WCR_WDE)))failure="WDOG1 disabled";
+        else if(!(SNVS_LPGPR3!=0))failure="recovery marker missing";
+        if(checkOnly || failure){
+          Serial.printf("BENCH %s: %s; WCR=%04X marker=%08lX running=%u capture=%u\n",
+            failure?"FREEZE REJECTED":"READY",failure?failure:"freeze permitted",
+            unsigned(WDOG1_WCR),(unsigned long)SNVS_LPGPR3,unsigned(running),unsigned(captureEnabled));
+        }else{
           Serial.println("BENCH FREEZE: waiting for WDOG1");
           Serial.send_now();
           // No watchdog service, software reboot or interrupt masking.
@@ -29,7 +52,7 @@ INJECT = r'''      if(!overflow && length==6 && memcmp(command,"freeze",6)==0){
           Serial.println("BENCH FAIL: watchdog did not reset in 20 seconds");
           loggingFault=true;
           stopRun("Bench watchdog did not reset");
-        }else Serial.println("BENCH FREEZE REJECTED: active recording required");
+        }
         length=0;overflow=false;
         return;
       }
@@ -52,8 +75,8 @@ def build():
                 raise ValueError(f"Unexpected files in bench sketch: {extra}")
         z.extractall(dst)
     identity = dst / "ProductIdentity.h"
-    replace_once(identity, '"-dev45"', '"-dev45-test"')
-    replace_once(identity, '"V" SKIDRIVE_FIRMWARE_BASE_VERSION', '"TEST45"')
+    replace_once(identity, '"-dev45"', '"-dev45-test2"')
+    replace_once(identity, '"V" SKIDRIVE_FIRMWARE_BASE_VERSION', '"DIAG45"')
     marker = "      command[length]=0;\n"
     replace_once(dst / (SKETCH + ".ino"), marker, marker + INJECT)
     output = OUT / "teensy41"
