@@ -61,7 +61,8 @@ bool traceExchangeShown=false;
 automatic::Config config;
 automatic::Schedule schedule;
 automatic::RoundDelay roundDelay;
-automatic::ObdRequestSummary requestSummary;
+// Keep the per-request ECU lists in RAM2, away from the stack.
+DMAMEM automatic::ObdRequestSummary requestSummary;
 bool scheduledRequest=false,scheduledLast=false;
 uint32_t completedRounds=0;
 bool modeKnown=false,configurationRejected=false;
@@ -424,7 +425,7 @@ public:
     note("TX_FAILED","No free hardware mailbox");return false;
   }
   void event(const char *kind,uint32_t id,const uint8_t *p,size_t n)override{
-    const bool newlyConfirmed=requestSummary.event(kind,id);
+    const bool newResponder=requestSummary.event(kind,id);
     if(n&&(!strcmp(kind,"POSITIVE")||!strcmp(kind,"NEGATIVE")||!strcmp(kind,"RESPONSE_PENDING"))){
       lastContact=millis();missedProbes=0;probeNeeded=false;
       lastObdReplyAt=lastContact;obdReplySeen=true;
@@ -474,7 +475,7 @@ public:
       }
       traceExchangeRequest(millis());
       automatic::traceObdPayload(obdWriteReserved,"RX",id,logMilliseconds(millis()),p,n);
-      if(newlyConfirmed){
+      if(newResponder){
         char line[96];
         if(requestSummary.confirmationLine(line,sizeof line,config,requestSummary.activeKey,true)){
           char stamped[128];
@@ -738,7 +739,7 @@ void resetRunState(){
   communicationRecovery=automatic::CommunicationRecovery();
   watchSnapshot=snapshotProbe=snapshotFound=false;
   roundDelay.reset();scheduledRequest=scheduledLast=false;completedRounds=0;
-  requestSummary=automatic::ObdRequestSummary();
+  new (&requestSummary) automatic::ObdRequestSummary(); // reset in place, no large temporary
   mode4Requested=false;mode4Feedback=automatic::Mode4Feedback();
   discovery=automatic::Discovery();schedule=automatic::Schedule();
   canStopGuard=automatic::CanStopGuard();

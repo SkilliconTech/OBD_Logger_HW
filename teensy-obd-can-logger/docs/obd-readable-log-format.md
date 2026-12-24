@@ -36,10 +36,13 @@ The second section spans all scheduled polling during the run, including redisco
 
 ## Individual confirmations from dev38
 
-Search for PID_CONFIRMED to see the first matching positive reply that changed each scheduled request from unknown to supported. The marker follows the assembled RX payload and includes elapsed milliseconds, mode, identifier, freeze-frame number (Mode 02 only) and the first confirming ECU ID. Additional ECU replies remain in the trace. Example:
+Search for PID_CONFIRMED to see the first matching positive reply that changed each scheduled request from unknown to supported. The marker follows the assembled RX payload and includes elapsed milliseconds, mode, identifier, freeze-frame number (Mode 02 only) and the first confirming ECU ID. From dev39, every additional distinct ECU with a matching positive response gets one PID_CONFIRMED marker labelled ADDITIONAL RESPONDER. Repeat replies remain in the raw trace. Example:
 
 ```text
    1250  PID_CONFIRMED Mode=01 PID=2F Frame=-- ECU=7E8 UNKNOWN -> SUPPORTED
+   1255  PID_CONFIRMED Mode=01 PID=2F Frame=-- ECU=7E9 ADDITIONAL RESPONDER
 ```
 
 After a normal stop, search the final segment for PIDs CONFIRMED DURING POLLING. The table contains one row per distinct change in this run, even if later discovery identifies the same request as supported. Its historical total can therefore exceed the summary's Confirmed during polling count after a map refresh. Zero changes produce an empty table and a zero total. The next run starts a new list.
+
+From dev39, each row lists up to eight unique positive ECU IDs in order of receipt across polling rounds. For example, 7E8, 7E9 and another reply from 7E8 produce one row with 7E8, 7E9. The total counts requests once. Negative and pending replies do not add IDs. The logger marks a row [INCOMPLETE] if it detects responder overflow during a scheduled request. These IDs reflect accepted responses within the existing reply window.

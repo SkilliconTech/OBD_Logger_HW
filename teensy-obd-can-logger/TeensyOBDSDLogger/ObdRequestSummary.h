@@ -11,7 +11,9 @@ struct ObdRequestSummary {
   uint8_t seen[128]={},unknownKeys[128]={},confirmedKeys[128]={};
   size_t activeKey=0;
   unsigned pollingConfirmed=0,confirmationCount=0;
-  uint32_t firstResponder[1024]={};
+  static constexpr unsigned responderLimit=8;
+  uint32_t responders[1024][responderLimit]={};
+  uint8_t responderCount[1024]={},incomplete[128]={};
 
   static size_t requestKey(const Config &cfg,size_t index){
     if(!cfg.automaticRequests)return index;
@@ -58,20 +60,27 @@ struct ObdRequestSummary {
     ++total;active=true;timedOut=false;
   }
 
-  // True once per request per run, regardless of repeated or multi-ECU replies.
+  // True once per distinct (confirmed request, replying ECU) in this run.
   bool event(const char *kind,uint32_t ecu=0){
     if(!active)return false;
     if(!strcmp(kind,"POSITIVE")){
       ++positive;
       // DiagnosticCore emits POSITIVE only after matching and payload checks.
-      if(has(unknownKeys,activeKey)&&!has(confirmedKeys,activeKey)){
+      if(!has(confirmedKeys,activeKey)){
+        if(!has(unknownKeys,activeKey))return false;
         mark(confirmedKeys,activeKey);
-        firstResponder[activeKey]=ecu;
         ++confirmationCount;
         --unknown;++supported;++pollingConfirmed;
-        return true;
       }
+      // Keep collecting after a refreshed discovery map confirms the same PID.
+      auto &count=responderCount[activeKey];
+      auto &ids=responders[activeKey];
+      for(unsigned i=0;i<count;++i)if(ids[i]==ecu)return false;
+      if(count==responderLimit){mark(incomplete,activeKey);return false;}
+      ids[count++]=ecu;
+      return true;
     }
+    else if(!strcmp(kind,"TOO_MANY_RESPONDERS"))mark(incomplete,activeKey);
     else if(!strcmp(kind,"NEGATIVE"))++negative;
     else if(!strcmp(kind,"CANCELLED")){++cancelled;active=false;}
     else if(!strcmp(kind,"REQUEST_END"))active=false;
@@ -95,20 +104,34 @@ struct ObdRequestSummary {
     unsigned pid=cfg.automaticRequests?key%256:cfg.jobs[key].bytes[1];
     char frame[3]="--";
     if(mode==2)snprintf(frame,sizeof frame,"%02X",cfg.automaticRequests?0u:unsigned(cfg.jobs[key].bytes[2]));
-    int n=snprintf(out,capacity,immediate?
-      "PID_CONFIRMED Mode=%02X PID=%02X Frame=%s ECU=%0*lX UNKNOWN -> SUPPORTED\n":
-      "%02X    %02X    %s     %0*lX  UNKNOWN -> SUPPORTED\n",
-      mode,pid,frame,cfg.address.extended?8:3,(unsigned long)firstResponder[key]);
+    const unsigned count=responderCount[key];
+    if(!count)return false;
+    const int width=cfg.address.extended?8:3;
+    if(immediate){
+      int n=snprintf(out,capacity,"PID_CONFIRMED Mode=%02X PID=%02X Frame=%s ECU=%0*lX %s\n",
+        mode,pid,frame,width,(unsigned long)responders[key][count-1],
+        count==1?"UNKNOWN -> SUPPORTED":"ADDITIONAL RESPONDER");
+      return n>=0&&size_t(n)<capacity;
+    }
+    char ids[responderLimit*10+1];
+    size_t used=0;
+    for(unsigned i=0;i<count;++i){
+      int n=snprintf(ids+used,sizeof ids-used,"%s%0*lX",i?", ":"",width,(unsigned long)responders[key][i]);
+      if(n<0||size_t(n)>=sizeof ids-used)return false;
+      used+=size_t(n);
+    }
+    int n=snprintf(out,capacity,"%02X    %02X    %s     %s%s  UNKNOWN -> SUPPORTED\n",
+      mode,pid,frame,ids,has(incomplete,key)?" [INCOMPLETE]":"");
     return n>=0&&size_t(n)<capacity;
   }
 
   bool writeFinal(const Config &cfg,void (*write)(const char *,size_t))const{
-    char report[768],line[96];
+    char report[768],line[160];
     if(!format(report,sizeof report,cfg))return false;
     // Reserve both sections together before the first fragment for file rotation.
-    write(report,strlen(report)+192+confirmationCount*sizeof line);
+    write(report,strlen(report)+224+confirmationCount*sizeof line);
     write("\n======= PIDs CONFIRMED DURING POLLING =======\n"
-          "Mode  PID   Frame  First ECU  Change\n",0);
+          "Mode  PID   Frame  Responding ECU IDs  Change\n",0);
     for(size_t key=0;key<1024;++key){
       if(!has(confirmedKeys,key))continue;
       if(!confirmationLine(line,sizeof line,cfg,key,false))return false;
